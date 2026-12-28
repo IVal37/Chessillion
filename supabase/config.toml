@@ -1,0 +1,46 @@
+# Settings for `supabase start` and `supabase config push`. See README.md.
+project_id = "chessillion"
+
+[db]
+major_version = 17
+
+[db.migrations]
+enabled = true
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]
+
+[auth]
+enabled = true
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["http://localhost:3000/auth/callback"]
+enable_signup = true
+enable_anonymous_sign_ins = true
+# Lets a guest attach a Google identity to the same account.
+enable_manual_linking = true
+
+[auth.rate_limit]
+# Per address and hour. Starting a game is separately limited by the app.
+anonymous_users = 30
+email_sent = 30
+token_verifications = 30
+
+[auth.email]
+enable_signup = true
+double_confirm_changes = false
+enable_confirmations = true
+otp_length = 6
+otp_expiry = 3600
+
+[auth.email.template.magic_link]
+subject = "Your Chessillion code"
+content_path = "./supabase/templates/code.html"
+
+[auth.email.template.email_change]
+subject = "Your Chessillion code"
+content_path = "./supabase/templates/email-change.html"
+
+[auth.email.template.confirmation]
+subject = "Your Chessillion code"
+content_path = "./supabase/templates/code.html"

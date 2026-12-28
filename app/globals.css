@@ -1,0 +1,258 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #243b2e;
+  --color-forest-deep: #1b2d23;
+  --color-moss: #748b6a;
+  --color-ivory: #f5f0e4;
+  --color-ink: #202820;
+  --color-ink-soft: #515a50;
+  --color-gold: #c5a66b;
+  --color-gold-deep: #7d6130;
+  --color-stone: #d8d5c9;
+  --color-brick: #96402c;
+  /* Surfaces and lines that change with the theme. Ivory and gold stay the same in both. */
+  --color-page: #f5f0e4;
+  --color-button: #243b2e;
+  --color-button-hover: #2e4a3a;
+  --color-accent: #243b2e;
+  /* The pawn and the king in the name. */
+  --color-piece: #a8741f;
+  --font-serif: "Libre Caslon Text", Georgia, serif;
+  --font-display: "Jersey 15", "Hanken Grotesk Variable", system-ui, sans-serif;
+  --font-sans: "Hanken Grotesk Variable", system-ui, sans-serif;
+  --breakpoint-xs: 26rem;
+}
+
+@layer base {
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    --color-page: #141a16;
+    --color-forest: #1d2f25;
+    --color-forest-deep: #0f1712;
+    --color-ink: #ece7d9;
+    --color-ink-soft: #a9b1a5;
+    --color-stone: #39443c;
+    --color-gold-deep: #d2b57d;
+    --color-brick: #ec9a84;
+    --color-button: #3a5c48;
+    --color-button-hover: #466c56;
+    --color-accent: #9dba90;
+    --color-piece: #e0b04f;
+  }
+  html {
+    background: var(--color-page);
+    color: var(--color-ink);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-family: var(--font-sans);
+    min-height: 100dvh;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  button,
+  [role="tab"] {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+@layer components {
+  /* The art is drawn at one pixel per --px, always a whole number so that it stays crisp. */
+  .title-page {
+    --px: 2px;
+    --letter: min(5px, calc((100vw - 1.5rem) / 115));
+    --sky: #2b6352;
+    --ground: #1d3527;
+    --art: url("./title/day.png");
+    background: var(--sky);
+  }
+  html[data-theme="dark"] .title-page {
+    --sky: #0f1a14;
+    --ground: #0f1a14;
+    --art: url("./title/night.png");
+  }
+  @media (min-width: 48rem) and (min-height: 760px) {
+    .title-page {
+      --px: 3px;
+      --letter: 6px;
+    }
+  }
+  @media (min-width: 50rem) and (min-height: 940px) {
+    .title-page {
+      --px: 4px;
+      --letter: min(8px, calc((100vw - 3rem) / 115));
+    }
+  }
+  .title-name {
+    width: calc(115 * var(--letter));
+    margin-top: clamp(0.5rem, 5vh, 3rem);
+  }
+  /* With the menu in the corners, the name can rise between them. */
+  @media (min-width: 64rem) {
+    .title-name {
+      margin-top: clamp(-2rem, calc(9vh - 5.5rem), 1rem);
+    }
+  }
+  /* 330 is the picture's height, and 96 what lies below the pawn's feet. */
+  .title-scene {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    min-height: calc(142 * var(--px));
+  }
+  .title-scene::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: auto 0 calc(-96 * var(--px) - 20rem);
+    height: calc(330 * var(--px) + 20rem);
+    background: var(--art) top center / calc(720 * var(--px)) no-repeat var(--ground);
+    image-rendering: pixelated;
+  }
+  .title-pawn {
+    position: absolute;
+    bottom: 0;
+    left: calc(50% - 10.5 * var(--px));
+    width: calc(21 * var(--px));
+    height: calc(28 * var(--px));
+    background: url("./title/pawn.png") center / 100% 100%;
+    image-rendering: pixelated;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .title-pawn {
+      animation: pawn-hop 2.8s steps(1) infinite;
+    }
+  }
+  .prose-link {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+  }
+  .prose-link:hover {
+    text-decoration-thickness: 2px;
+  }
+  /* A flat pixel button: a stepped frame, lit along the top and shaded along the bottom. */
+  .btn {
+    --frame: #0d1711;
+    --lit: rgb(255 255 255 / 0.22);
+    --shaded: rgb(0 0 0 / 0.28);
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1.5rem 0.6rem;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    line-height: 1.1;
+    box-shadow:
+      inset 0 3px 0 var(--lit),
+      inset 0 -4px 0 var(--shaded),
+      0 -3px 0 var(--frame),
+      0 3px 0 var(--frame),
+      -3px 0 0 var(--frame),
+      3px 0 0 var(--frame);
+  }
+  .btn:focus-visible {
+    outline-offset: 5px;
+    border-radius: 0;
+  }
+  .btn:active:not(:disabled) {
+    padding-block: 0.65rem 0.45rem;
+    box-shadow:
+      inset 0 4px 0 var(--shaded),
+      0 -3px 0 var(--frame),
+      0 3px 0 var(--frame),
+      -3px 0 0 var(--frame),
+      3px 0 0 var(--frame);
+  }
+  .btn-primary {
+    background: var(--color-button);
+    color: var(--color-ivory);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--color-button-hover);
+  }
+  .btn-gold {
+    --lit: #ffe9a8;
+    --shaded: #c98a22;
+    background: #ffc651;
+    color: #202820;
+  }
+  .btn-gold:hover:not(:disabled) {
+    background: #ffd67d;
+  }
+  .btn-quiet {
+    --frame: color-mix(in srgb, currentColor 40%, var(--color-page));
+    --lit: transparent;
+    --shaded: transparent;
+    background: var(--color-page);
+  }
+  .btn-quiet:hover:not(:disabled) {
+    background: color-mix(in srgb, currentColor 8%, var(--color-page));
+  }
+  .btn:disabled {
+    opacity: 0.45;
+  }
+  .field {
+    width: 100%;
+    min-height: 3rem;
+    border: 0;
+    border-bottom: 2px solid var(--color-ink);
+    background: transparent;
+    padding: 0.5rem 0.125rem;
+  }
+  .field::placeholder {
+    color: #6d746b;
+  }
+  .field:focus-visible {
+    outline: none;
+    border-color: var(--color-gold-deep);
+    box-shadow: 0 2px 0 var(--color-gold-deep);
+  }
+}
+
+@keyframes pawn-hop {
+  0%,
+  78%,
+  100% {
+    transform: none;
+  }
+  81%,
+  93% {
+    transform: translateY(calc(-2 * var(--px)));
+  }
+  84%,
+  90% {
+    transform: translateY(calc(-4 * var(--px)));
+  }
+  87% {
+    transform: translateY(calc(-5 * var(--px)));
+  }
+  96% {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

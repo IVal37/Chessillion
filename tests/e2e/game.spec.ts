@@ -1,0 +1,276 @@
+import { expect, test } from "@playwright/test";
+import {
+  advanceServer,
+  answerFor,
+  answerText,
+  begin,
+  DAY_ONE,
+  DAY_TWO,
+  expectReveal,
+  field,
+  game,
+  missAll,
+  next,
+  setServerTime,
+} from "./helpers";
+
+test.beforeEach(async ({ context }) => void (await setServerTime(context, DAY_ONE)));
+
+test("a guest plays a whole challenge and shares the result", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Chessillion" })).toBeVisible();
+  await page.getByRole("link", { name: /Play today/ }).click();
+  await page.getByRole("button", { name: "Begin" }).click();
+
+  await expect(page.getByTestId("question-number")).toContainText("1");
+  await answerText(page, answerFor(0, "queen").toLowerCase());
+  await expect(page.getByTestId("reveal")).toContainText(answerFor(0, "queen"));
+  await expectReveal(page, "queen");
+  // The board has the screen to itself, and so does the next question.
+  await expect(field(page)).toHaveCount(0);
+  await next(page).click();
+
+  // A wrong answer is marked wrong and can be replaced.
+  await expect(field(page)).toBeVisible();
+  await expect(page.getByTestId("progression")).toHaveCount(0);
+  await answerText(page, "nonsense");
+  await expect(page.getByTestId("wrong")).toHaveText("nonsense Try again");
+  await expect(field(page)).toHaveValue("");
+  await expect(field(page)).toBeFocused();
+  // The clock is the only way past a question.
+  await expect(page.getByRole("button", { name: /skip/i })).toHaveCount(0);
+  await advanceServer(context, 23_000);
+  await page.reload();
+  await expect(page.getByTestId("reveal")).toHaveText("Out of timenonsense", { timeout: 6_000 });
+  await expectReveal(page, "miss");
+  await next(page).click();
+
+  await answerText(page, answerFor(2, "pawn").toUpperCase());
+  await expectReveal(page, "pawn");
+  await next(page).click();
+
+  await answerText(page, answerFor(3, "knight"));
+  await expectReveal(page, "knight");
+  await next(page).click();
+
+  // Moves are typed too.
+  await expect(page.getByLabel("Your move")).toBeFocused();
+  await answerText(page, answerFor(4, "queen"));
+  await expectReveal(page, "queen");
+  await next(page).click();
+
+  await expect(page).toHaveURL(/\/results/);
+  await expect(page.getByTestId("total")).toHaveText("195");
+  await expect(page.getByTestId("answer-row")).toHaveCount(5);
+  await expect(page.getByTestId("distribution")).toContainText("Estimated");
+  await expect(page.getByTestId("percentile")).toHaveText("98%");
+  await page.getByRole("button", { name: "Share result" }).click();
+  await expect(page.getByRole("button", { name: "Copied" })).toBeVisible();
+  const shared = (await page.evaluate(() => navigator.clipboard.readText())).replaceAll(
+    "\r\n",
+    "\n",
+  );
+  expect(shared).toBe("Chessillion #001\n195/500\n♛ · \u265F\uFE0E ♞ ♛");
+
+  // The day is over: playing again leads back to the same result.
+  await page.goto("/play");
+  await expect(page).toHaveURL(/\/results/);
+  await expect(page.getByTestId("total")).toHaveText("195");
+  await page.goto("/");
+  await expect(page.getByRole("link", { name: /See today/ })).toBeVisible();
+});
+
+test("refreshing keeps the original deadline, and time runs out on schedule", async ({
+  page,
+  context,
+}) => {
+  await begin(page);
+  const deadline = async () =>
+    (await (await page.request.get("/api/game/session")).json()).session.active?.deadlineAt as
+      string | undefined;
+  const before = await deadline();
+  expect(before).toBeTruthy();
+  await advanceServer(context, 10_000);
+  await page.reload();
+  await expect(game(page)).toHaveAttribute("data-state", "QUESTION_ACTIVE");
+  expect(await deadline()).toBe(before);
+  expect(Number(await page.getByTestId("timer").textContent())).toBeLessThanOrEqual(15);
+
+  await advanceServer(context, 12_500);
+  await page.reload();
+  await expect(page.getByTestId("reveal")).toContainText("Out of time", { timeout: 6_000 });
+  await expectReveal(page, "miss");
+});
+
+test("a question that expired while the page was closed is not offered again", async ({
+  page,
+  context,
+}) => {
+  await begin(page);
+  await page.goto("/how-to-play");
+  await advanceServer(context, 60_000);
+  await page.goto("/play");
+  await expect(page.getByRole("heading", { name: "Welcome back" })).toBeVisible();
+  await expect(page.getByText("Question 2 of 5")).toBeVisible();
+});
+
+test("the answer survives a dropped connection without being counted twice", async ({ page }) => {
+  await begin(page);
+  let calls = 0;
+  await page.route("**/api/game/answer", async (route) => {
+    // The first response is lost after the server has already processed it.
+    if (++calls === 1) {
+      await route.fetch();
+      return route.abort("connectionreset");
+    }
+    return route.continue();
+  });
+  await answerText(page, answerFor(0, "knight"));
+  await expectReveal(page, "knight");
+  expect(calls).toBe(2);
+});
+
+test("double submission scores once", async ({ page }) => {
+  await begin(page);
+  await page.getByLabel("Your answer").fill(answerFor(0, "pawn"));
+  await page.evaluate(() => {
+    const form = document.querySelector("form")!;
+    form.requestSubmit();
+    form.requestSubmit();
+  });
+  await expectReveal(page, "pawn");
+});
+
+test("a second tab catches up instead of scoring again", async ({ page, context }) => {
+  await begin(page);
+  const other = await context.newPage();
+  await other.goto("/play");
+  await expect(game(other)).toHaveAttribute("data-state", "QUESTION_ACTIVE");
+  await answerText(page, answerFor(0, "pawn"));
+  await expectReveal(page, "pawn");
+  await answerText(other, answerFor(0, "queen"));
+  await expect(other.getByTestId("reveal")).toContainText(answerFor(0, "pawn"));
+  await expectReveal(other, "pawn");
+});
+
+test("a player can keep guessing until one counts", async ({ page }) => {
+  await begin(page);
+  for (const guess of ["wrong one", "wrong two"]) {
+    await answerText(page, guess);
+    await expect(page.getByTestId("wrong")).toHaveText(`${guess} Try again`);
+  }
+  await answerText(page, answerFor(0, "bishop"));
+  await expectReveal(page, "bishop");
+});
+
+test("time runs out after a wrong guess", async ({ page, context }) => {
+  await begin(page);
+  await answerText(page, "wrong one");
+  await expect(page.getByTestId("wrong")).toBeVisible();
+  await advanceServer(context, 23_000);
+  await page.reload();
+  await expect(page.getByTestId("reveal")).toHaveText("Out of timewrong one", { timeout: 6_000 });
+  await expectReveal(page, "miss");
+});
+
+test("a described position is shown as a picture, and points add up", async ({ page, context }) => {
+  await setServerTime(context, DAY_TWO);
+  await begin(page);
+  await expect(page.getByTestId("position")).toHaveCount(0);
+  await missAll(page, 4);
+  await expect(page.getByRole("heading")).toHaveText("Name a White move that gives check.");
+  await expect(
+    page.getByRole("img", { name: /^White has a king on g1, a rook on e2/ }),
+  ).toBeVisible();
+  await answerText(page, "rook to e8");
+  await expect(page.getByTestId("position")).toHaveCount(0);
+  await expect(page.getByTestId("score")).toHaveText("0");
+  await expectReveal(page, "pawn");
+  await expect(page.getByTestId("score")).toHaveText("10");
+});
+
+test("text that is not a move does not use up the attempt", async ({ page }) => {
+  await begin(page);
+  await missAll(page, 4);
+  await answerText(page, "no idea");
+  await expect(page.getByRole("alert").filter({ hasText: "not a chess move" })).toBeVisible();
+  await answerText(page, answerFor(4, "pawn"));
+  await expectReveal(page, "pawn");
+});
+
+test("notation help opens during a question and hands the keyboard back", async ({ page }) => {
+  await begin(page);
+  await field(page).fill("half an ans");
+  await page.getByRole("button", { name: "Chess notation" }).click();
+  const help = page.getByRole("dialog", { name: "Chess notation" });
+  await expect(help).toContainText("Knight to f3");
+  await expect(help.getByRole("button", { name: "Close" })).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(help).toBeHidden();
+  await expect(field(page)).toBeFocused();
+  await expect(field(page)).toHaveValue("half an ans");
+});
+
+test("the keyboard alone is enough to play", async ({ page }) => {
+  await page.goto("/play");
+  await expect(page.getByRole("button", { name: "Begin" })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.getByLabel("Your answer")).toBeFocused();
+  await page.keyboard.type("Capablanca");
+  await page.keyboard.press("Enter");
+  await expect(next(page)).toBeFocused({ timeout: 10_000 });
+  await page.keyboard.press("Enter");
+  await expect(page.getByTestId("question-number")).toContainText("2");
+});
+
+test("reduced motion reaches the same result", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await begin(page);
+  await answerText(page, answerFor(0, "king"));
+  await expectReveal(page, "king");
+});
+
+test("a player can report an answer, rename themselves and see their statistics", async ({
+  page,
+}) => {
+  await begin(page);
+  await answerText(page, "Someone Else");
+  await expect(page.getByTestId("wrong")).toBeVisible();
+  await missAll(page, 5);
+  await page.getByRole("button", { name: "This should have counted" }).click();
+  await page.getByLabel(/Why should it count/).fill("They were a real player");
+  await page.getByRole("button", { name: "Send" }).click();
+  await expect(page.getByText("We will review it")).toBeVisible();
+
+  await page.goto("/auth");
+  await page.getByLabel("Shown on leaderboards").fill("Morphy Fan");
+  await page.getByRole("button", { name: "Save name" }).click();
+  await expect(page.getByText("Saved.")).toBeVisible();
+  await page.goto("/leaderboard");
+  await expect(page.getByRole("row", { name: /Morphy Fan You/ })).toBeVisible();
+  await expect(page.getByText("Only games played on this device")).toBeVisible();
+  await page.getByRole("link", { name: "Overall" }).click();
+  await expect(page.getByRole("columnheader", { name: "Average" })).toBeVisible();
+  await page.goto("/stats");
+  await expect(page.getByText("Morphy Fan")).toBeVisible();
+  await page.getByRole("link", { name: /#001/ }).click();
+  await expect(page.getByTestId("answer-row")).toHaveCount(5);
+});
+
+test("a lost connection can be resumed", async ({ page }) => {
+  await page.goto("/play");
+  await page.getByRole("button", { name: "Begin" }).waitFor();
+  await page.route("**/api/game/question/open", (route) =>
+    route.fulfill({
+      status: 409,
+      json: { error: { code: "WRONG_QUESTION", message: "Out of step." } },
+    }),
+  );
+  await page.getByRole("button", { name: "Begin" }).click();
+  await expect(page.getByRole("heading", { name: "The game paused" })).toBeVisible();
+  await page.unroute("**/api/game/question/open");
+  await page.getByRole("button", { name: "Reconnect" }).click();
+  await page.getByRole("button", { name: "Begin" }).click();
+  await expect(page.getByLabel("Your answer")).toBeVisible();
+});

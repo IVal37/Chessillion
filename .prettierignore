@@ -1,0 +1,12 @@
+.next
+out
+node_modules
+package-lock.json
+data/fixtures
+data/questions/bank.json
+supabase/seed.sql
+test-results
+playwright-report
+.chessillion
+*.md
+data/challenges

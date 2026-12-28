@@ -1,0 +1,221 @@
+{
+ "snapshotDate": "2026-12-28",
+ "chesscomRapid": {
+  "source": "https://www.chess.com/news/view/published-data-api",
+  "note": "Latest rapid rating of members drawn at random from the public country lists. Ratings only, no names.",
+  "countries": [
+   "BR",
+   "IN",
+   "GB",
+   "DE",
+   "FR",
+   "PH",
+   "CA"
+  ],
+  "players": 399,
+  "mean": 592,
+  "median": 474,
+  "sd": 399,
+  "histogram": [
+   {
+    "from": 100,
+    "players": 56
+   },
+   {
+    "from": 200,
+    "players": 50
+   },
+   {
+    "from": 300,
+    "players": 56
+   },
+   {
+    "from": 400,
+    "players": 50
+   },
+   {
+    "from": 500,
+    "players": 26
+   },
+   {
+    "from": 600,
+    "players": 30
+   },
+   {
+    "from": 700,
+    "players": 24
+   },
+   {
+    "from": 800,
+    "players": 23
+   },
+   {
+    "from": 900,
+    "players": 19
+   },
+   {
+    "from": 1000,
+    "players": 18
+   },
+   {
+    "from": 1100,
+    "players": 9
+   },
+   {
+    "from": 1200,
+    "players": 10
+   },
+   {
+    "from": 1300,
+    "players": 11
+   },
+   {
+    "from": 1400,
+    "players": 5
+   },
+   {
+    "from": 1500,
+    "players": 4
+   },
+   {
+    "from": 1600,
+    "players": 3
+   },
+   {
+    "from": 1700,
+    "players": 2
+   },
+   {
+    "from": 1800,
+    "players": 1
+   },
+   {
+    "from": 2100,
+    "players": 1
+   },
+   {
+    "from": 2200,
+    "players": 1
+   }
+  ]
+ },
+ "lichessRapid": {
+  "source": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-11.pgn.zst",
+  "license": "CC0-1.0",
+  "note": "Distinct players in the first 60 MB of the month. A more active crowd on a higher scale; for comparison only.",
+  "players": 24296,
+  "mean": 1443,
+  "median": 1454,
+  "sd": 370,
+  "histogram": [
+   {
+    "from": 400,
+    "players": 41
+   },
+   {
+    "from": 500,
+    "players": 118
+   },
+   {
+    "from": 600,
+    "players": 281
+   },
+   {
+    "from": 700,
+    "players": 520
+   },
+   {
+    "from": 800,
+    "players": 868
+   },
+   {
+    "from": 900,
+    "players": 1212
+   },
+   {
+    "from": 1000,
+    "players": 1572
+   },
+   {
+    "from": 1100,
+    "players": 1872
+   },
+   {
+    "from": 1200,
+    "players": 2097
+   },
+   {
+    "from": 1300,
+    "players": 2364
+   },
+   {
+    "from": 1400,
+    "players": 2225
+   },
+   {
+    "from": 1500,
+    "players": 2691
+   },
+   {
+    "from": 1600,
+    "players": 2237
+   },
+   {
+    "from": 1700,
+    "players": 1988
+   },
+   {
+    "from": 1800,
+    "players": 1636
+   },
+   {
+    "from": 1900,
+    "players": 1135
+   },
+   {
+    "from": 2000,
+    "players": 690
+   },
+   {
+    "from": 2100,
+    "players": 404
+   },
+   {
+    "from": 2200,
+    "players": 167
+   },
+   {
+    "from": 2300,
+    "players": 66
+   },
+   {
+    "from": 2400,
+    "players": 33
+   },
+   {
+    "from": 2500,
+    "players": 21
+   },
+   {
+    "from": 2600,
+    "players": 7
+   },
+   {
+    "from": 2700,
+    "players": 10
+   },
+   {
+    "from": 2800,
+    "players": 13
+   },
+   {
+    "from": 2900,
+    "players": 22
+   },
+   {
+    "from": 3000,
+    "players": 6
+   }
+  ]
+ }
+}

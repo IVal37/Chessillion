@@ -1,0 +1,472 @@
+[
+ {
+  "slot": 1,
+  "questionIds": [
+   "surname-c",
+   "queen-blind-spots",
+   "openings-letter-c",
+   "champions-before-1980",
+   "good-kings-knight"
+  ]
+ },
+ {
+  "slot": 2,
+  "questionIds": [
+   "countries-many-gms",
+   "terms-a",
+   "gambits-d4",
+   "women-players",
+   "check-three-pieces"
+  ]
+ },
+ {
+  "slot": 3,
+  "questionIds": [
+   "played-before-1990",
+   "promotion-pieces",
+   "openings-flank",
+   "number-one",
+   "aim-at-f7"
+  ]
+ },
+ {
+  "slot": 4,
+  "questionIds": [
+   "chess-twitch-kick",
+   "queen-and-bishop-share",
+   "openings-nationality",
+   "won-norway-or-sinquefield",
+   "pawn-reply-to-e4"
+  ]
+ },
+ {
+  "slot": 5,
+  "questionIds": [
+   "chess-authors",
+   "terms-p",
+   "openings-indian",
+   "gm-british-isles",
+   "good-slav"
+  ]
+ },
+ {
+  "slot": 6,
+  "questionIds": [
+   "online-variants",
+   "mating-material",
+   "rook-and-bishop-share",
+   "born-since-2000",
+   "mate-queen-rook"
+  ]
+ },
+ {
+  "slot": 7,
+  "questionIds": [
+   "historical-players",
+   "terms-s",
+   "italian-variations",
+   "famous-games",
+   "defend-e5-from-queen"
+  ]
+ },
+ {
+  "slot": 8,
+  "questionIds": [
+   "chess-computers",
+   "knight-full-range",
+   "defenses-to-e4",
+   "surname-f",
+   "reply-to-d4"
+  ]
+ },
+ {
+  "slot": 9,
+  "questionIds": [
+   "world-champions",
+   "parts-of-the-game",
+   "openings-d4-nf6",
+   "women-americas-west",
+   "good-three-knights"
+  ]
+ },
+ {
+  "slot": 10,
+  "questionIds": [
+   "blitz-medalists",
+   "terms-m",
+   "openings-letter-h",
+   "chess-streamers",
+   "mate-many-ways"
+  ]
+ },
+ {
+  "slot": 11,
+  "questionIds": [
+   "gm-nordic",
+   "knight-short-range",
+   "gambits",
+   "club-2750",
+   "move-a-pawn"
+  ]
+ },
+ {
+  "slot": 12,
+  "questionIds": [
+   "prodigies",
+   "endgame-ideas",
+   "rook-from-a1",
+   "played-before-1950",
+   "reply-to-e4"
+  ]
+ },
+ {
+  "slot": 13,
+  "questionIds": [
+   "fictional-players",
+   "terms-t",
+   "sicilian-variations",
+   "countries-2700",
+   "good-italian"
+  ]
+ },
+ {
+  "slot": 14,
+  "questionIds": [
+   "surname-b",
+   "rook-from-d5",
+   "openings-champions",
+   "chess-relatives",
+   "mate-close-queen"
+  ]
+ },
+ {
+  "slot": 15,
+  "questionIds": [
+   "champions-since-2000",
+   "checkmate-patterns",
+   "openings-attack-system",
+   "women-champions",
+   "answer-bishop-check"
+  ]
+ },
+ {
+  "slot": 16,
+  "questionIds": [
+   "influencer-not-grandmasters",
+   "terms-q",
+   "openings-e4",
+   "won-world-blitz",
+   "reply-to-f4"
+  ]
+ },
+ {
+  "slot": 17,
+  "questionIds": [
+   "gm-india",
+   "e2-to-e4",
+   "openings-letter-s",
+   "club-2800",
+   "good-open-sicilian"
+  ]
+ },
+ {
+  "slot": 18,
+  "questionIds": [
+   "teenage-grandmasters",
+   "special-moves",
+   "queen-and-knight-share",
+   "played-before-1975",
+   "threaten-mate"
+  ]
+ },
+ {
+  "slot": 19,
+  "questionIds": [
+   "chess-on-screen",
+   "terms-g",
+   "kings-gambit-vienna-variations",
+   "chess-sites",
+   "stop-scholars-mate"
+  ]
+ },
+ {
+  "slot": 20,
+  "questionIds": [
+   "surname-a",
+   "knight-from-c3",
+   "openings-animals",
+   "celebrities",
+   "reply-to-c4"
+  ]
+ },
+ {
+  "slot": 21,
+  "questionIds": [
+   "champion-countries",
+   "borrowed-words",
+   "gambits-e4",
+   "champions-soviet",
+   "good-english"
+  ]
+ },
+ {
+  "slot": 22,
+  "questionIds": [
+   "won-us-championship",
+   "terms-d",
+   "openings-d4",
+   "women-asia",
+   "pin-the-rook"
+  ]
+ },
+ {
+  "slot": 23,
+  "questionIds": [
+   "players-europe-west",
+   "bishop-to-h7",
+   "openings-letter-q",
+   "chess-books",
+   "answer-queen-check"
+  ]
+ },
+ {
+  "slot": 24,
+  "questionIds": [
+   "club-2700",
+   "ways-to-draw",
+   "center-squares",
+   "born-1970s-1980s",
+   "first-move"
+  ]
+ },
+ {
+  "slot": 25,
+  "questionIds": [
+   "chess-youtubers",
+   "terms-c",
+   "french-variations",
+   "chess-in-stories",
+   "good-scandinavian"
+  ]
+ },
+ {
+  "slot": 26,
+  "questionIds": [
+   "surname-n-o",
+   "queen-from-h5",
+   "openings-defense",
+   "no-longer-alive",
+   "fork-the-rooks"
+  ]
+ },
+ {
+  "slot": 27,
+  "questionIds": [
+   "chess-variants",
+   "ways-to-end",
+   "defenses-to-d4",
+   "title-match-losers",
+   "move-a-knight"
+  ]
+ },
+ {
+  "slot": 28,
+  "questionIds": [
+   "won-candidates",
+   "bishop-from-e4",
+   "openings-e4-e5",
+   "women-grandmasters",
+   "reply-to-nf3"
+  ]
+ },
+ {
+  "slot": 29,
+  "questionIds": [
+   "gm-russia",
+   "speeds",
+   "openings-letter-l",
+   "olympiad-golds",
+   "good-sicilian"
+  ]
+ },
+ {
+  "slot": 30,
+  "questionIds": [
+   "born-since-2005",
+   "pawn-terms",
+   "pawn-starts",
+   "club-2700-asia",
+   "skewer-the-rook"
+  ]
+ },
+ {
+  "slot": 31,
+  "questionIds": [
+   "surname-k",
+   "knight-from-d4",
+   "anti-sicilians",
+   "influencer-grandmasters",
+   "defend-e5"
+  ]
+ },
+ {
+  "slot": 32,
+  "questionIds": [
+   "chess-films",
+   "move-ratings",
+   "openings-people",
+   "played-before-1900",
+   "first-move-unusual"
+  ]
+ },
+ {
+  "slot": 33,
+  "questionIds": [
+   "champions-elsewhere",
+   "pawnless-squares",
+   "gambits-k-z",
+   "won-world-junior",
+   "good-french-d4"
+  ]
+ },
+ {
+  "slot": 34,
+  "questionIds": [
+   "gm-asia",
+   "everyday-words",
+   "openings-d4-systems",
+   "women-world-titles",
+   "check-queen"
+  ]
+ },
+ {
+  "slot": 35,
+  "questionIds": [
+   "born-1990s",
+   "pawn-from-e2",
+   "openings-game-opening",
+   "surname-d-e",
+   "defend-e4"
+  ]
+ },
+ {
+  "slot": 36,
+  "questionIds": [
+   "gm-usa",
+   "tournament-objects",
+   "king-from-e4",
+   "won-world-cup",
+   "good-caro"
+  ]
+ },
+ {
+  "slot": 37,
+  "questionIds": [
+   "title-match-players",
+   "long-diagonals",
+   "caro-kann-variations",
+   "women-east-europe",
+   "first-move-pawn"
+  ]
+ },
+ {
+  "slot": 38,
+  "questionIds": [
+   "surname-p",
+   "pieces",
+   "openings-letter-e",
+   "gm-france-low-countries",
+   "capture-anything"
+  ]
+ },
+ {
+  "slot": 39,
+  "questionIds": [
+   "won-tata-steel",
+   "bishop-from-c1",
+   "gambits-a-j",
+   "faced-magnus-or-garry",
+   "move-the-queen"
+  ]
+ },
+ {
+  "slot": 40,
+  "questionIds": [
+   "women-born-since-1990",
+   "titles",
+   "openings-knight-f3",
+   "gm-southern-europe",
+   "good-pirc"
+  ]
+ },
+ {
+  "slot": 41,
+  "questionIds": [
+   "surname-q-r",
+   "knight-from-e5",
+   "openings-places",
+   "won-world-rapid",
+   "promote"
+  ]
+ },
+ {
+  "slot": 42,
+  "questionIds": [
+   "gm-china",
+   "opening-goals",
+   "knight-to-f7",
+   "surname-i-j",
+   "attack-queen"
+  ]
+ },
+ {
+  "slot": 43,
+  "questionIds": [
+   "gm-central-europe",
+   "queen-from-d1",
+   "queens-gambit-variations",
+   "surname-s",
+   "good-queens-pawn"
+  ]
+ },
+ {
+  "slot": 44,
+  "questionIds": [
+   "surname-g-h",
+   "tactical-motifs",
+   "openings-letter-a",
+   "players-latin-america",
+   "move-a-bishop"
+  ]
+ },
+ {
+  "slot": 45,
+  "questionIds": [
+   "surname-m",
+   "light-squares",
+   "openings-king-queen",
+   "gm-balkans",
+   "good-queens-gambit"
+  ]
+ },
+ {
+  "slot": 46,
+  "questionIds": [
+   "surname-l",
+   "castling-obstacles",
+   "openings-d4-d5",
+   "players-se-asia-pacific",
+   "good-indian"
+  ]
+ },
+ {
+  "slot": 47,
+  "questionIds": [
+   "surname-t-u",
+   "knight-two-jumps",
+   "ruy-lopez-variations",
+   "gm-ukraine-baltics",
+   "good-bishops-opening"
+  ]
+ }
+]

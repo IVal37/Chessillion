@@ -1,0 +1,4692 @@
+{
+ "dataset": {
+  "name": "Lichess open database, standard rated games, 2013-01",
+  "label": "Lichess games, January 2013",
+  "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2013-01.pgn.zst",
+  "license": "CC0-1.0",
+  "filters": {
+   "variant": "standard",
+   "rated": "true",
+   "ratings": "all",
+   "timeControls": "all",
+   "match": "exact move order"
+  },
+  "totalGames": 121332,
+  "complete": true,
+  "snapshotDate": "2026-12-28",
+  "sha256": "aa40b3671fa3cf1072eb182892cd90b0e1e003a4a5943492f64b77e7f3fd1635"
+ },
+ "positions": {
+  "": {
+   "line": [],
+   "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+   "total": 121332,
+   "moves": [
+    {
+     "uci": "e2e4",
+     "san": "e4",
+     "count": 72488
+    },
+    {
+     "uci": "d2d4",
+     "san": "d4",
+     "count": 29067
+    },
+    {
+     "uci": "e2e3",
+     "san": "e3",
+     "count": 4409
+    },
+    {
+     "uci": "c2c4",
+     "san": "c4",
+     "count": 3861
+    },
+    {
+     "uci": "g1f3",
+     "san": "Nf3",
+     "count": 3079
+    },
+    {
+     "uci": "g2g3",
+     "san": "g3",
+     "count": 2795
+    },
+    {
+     "uci": "b2b3",
+     "san": "b3",
+     "count": 1359
+    },
+    {
+     "uci": "f2f4",
+     "san": "f4",
+     "count": 1200
+    },
+    {
+     "uci": "d2d3",
+     "san": "d3",
+     "count": 865
+    },
+    {
+     "uci": "c2c3",
+     "san": "c3",
+     "count": 612
+    },
+    {
+     "uci": "b1c3",
+     "san": "Nc3",
+     "count": 427
+    },
+    {
+     "uci": "b2b4",
+     "san": "b4",
+     "count": 425
+    },
+    {
+     "uci": "h2h4",
+     "san": "h4",
+     "count": 196
+    },
+    {
+     "uci": "g2g4",
+     "san": "g4",
+     "count": 184
+    },
+    {
+     "uci": "f2f3",
+     "san": "f3",
+     "count": 145
+    },
+    {
+     "uci": "a2a3",
+     "san": "a3",
+     "count": 101
+    },
+    {
+     "uci": "h2h3",
+     "san": "h3",
+     "count": 50
+    },
+    {
+     "uci": "a2a4",
+     "san": "a4",
+     "count": 48
+    },
+    {
+     "uci": "g1h3",
+     "san": "Nh3",
+     "count": 17
+    },
+    {
+     "uci": "b1a3",
+     "san": "Na3",
+     "count": 4
+    }
+   ]
+  },
+  "1. e4": {
+   "line": [
+    "e4"
+   ],
+   "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+   "total": 72488,
+   "moves": [
+    {
+     "uci": "e7e5",
+     "san": "e5",
+     "count": 32825
+    },
+    {
+     "uci": "c7c5",
+     "san": "c5",
+     "count": 11466
+    },
+    {
+     "uci": "e7e6",
+     "san": "e6",
+     "count": 7756
+    },
+    {
+     "uci": "d7d5",
+     "san": "d5",
+     "count": 6096
+    },
+    {
+     "uci": "b7b6",
+     "san": "b6",
+     "count": 3312
+    },
+    {
+     "uci": "c7c6",
+     "san": "c6",
+     "count": 3105
+    },
+    {
+     "uci": "d7d6",
+     "san": "d6",
+     "count": 2278
+    },
+    {
+     "uci": "g7g6",
+     "san": "g6",
+     "count": 1976
+    },
+    {
+     "uci": "b8c6",
+     "san": "Nc6",
+     "count": 1699
+    },
+    {
+     "uci": "g8f6",
+     "san": "Nf6",
+     "count": 1239
+    },
+    {
+     "uci": "a7a6",
+     "san": "a6",
+     "count": 276
+    },
+    {
+     "uci": "h7h5",
+     "san": "h5",
+     "count": 88
+    },
+    {
+     "uci": "f7f6",
+     "san": "f6",
+     "count": 86
+    },
+    {
+     "uci": "f7f5",
+     "san": "f5",
+     "count": 82
+    },
+    {
+     "uci": "a7a5",
+     "san": "a5",
+     "count": 62
+    },
+    {
+     "uci": "h7h6",
+     "san": "h6",
+     "count": 54
+    },
+    {
+     "uci": "b7b5",
+     "san": "b5",
+     "count": 37
+    },
+    {
+     "uci": "g7g5",
+     "san": "g5",
+     "count": 32
+    },
+    {
+     "uci": "g8h6",
+     "san": "Nh6",
+     "count": 10
+    },
+    {
+     "uci": "b8a6",
+     "san": "Na6",
+     "count": 9
+    }
+   ]
+  },
+  "1. d4": {
+   "line": [
+    "d4"
+   ],
+   "fen": "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1",
+   "total": 29067,
+   "moves": [
+    {
+     "uci": "d7d5",
+     "san": "d5",
+     "count": 13925
+    },
+    {
+     "uci": "e7e6",
+     "san": "e6",
+     "count": 3772
+    },
+    {
+     "uci": "g8f6",
+     "san": "Nf6",
+     "count": 3737
+    },
+    {
+     "uci": "c7c5",
+     "san": "c5",
+     "count": 1285
+    },
+    {
+     "uci": "b7b6",
+     "san": "b6",
+     "count": 1227
+    },
+    {
+     "uci": "g7g6",
+     "san": "g6",
+     "count": 1051
+    },
+    {
+     "uci": "d7d6",
+     "san": "d6",
+     "count": 1049
+    },
+    {
+     "uci": "e7e5",
+     "san": "e5",
+     "count": 862
+    },
+    {
+     "uci": "c7c6",
+     "san": "c6",
+     "count": 821
+    },
+    {
+     "uci": "f7f5",
+     "san": "f5",
+     "count": 636
+    },
+    {
+     "uci": "b8c6",
+     "san": "Nc6",
+     "count": 320
+    },
+    {
+     "uci": "b7b5",
+     "san": "b5",
+     "count": 158
+    },
+    {
+     "uci": "f7f6",
+     "san": "f6",
+     "count": 61
+    },
+    {
+     "uci": "a7a6",
+     "san": "a6",
+     "count": 44
+    },
+    {
+     "uci": "h7h6",
+     "san": "h6",
+     "count": 41
+    },
+    {
+     "uci": "a7a5",
+     "san": "a5",
+     "count": 33
+    },
+    {
+     "uci": "h7h5",
+     "san": "h5",
+     "count": 23
+    },
+    {
+     "uci": "g7g5",
+     "san": "g5",
+     "count": 14
+    },
+    {
+     "uci": "b8a6",
+     "san": "Na6",
+     "count": 8
+    },
+    {
+     "uci": "g8h6",
+     "san": "Nh6",
+     "count": 0
+    }
+   ]
+  },
+  "1. c4": {
+   "line": [
+    "c4"
+   ],
+   "fen": "rnbqkbnr/pppppppp/8/8/2P5/8/PP1PPPPP/RNBQKBNR b KQkq - 0 1",
+   "total": 3861,
+   "moves": [
+    {
+     "uci": "e7e5",
+     "san": "e5",
+     "count": 1347
+    },
+    {
+     "uci": "c7c5",
+     "san": "c5",
+     "count": 468
+    },
+    {
+     "uci": "g8f6",
+     "san": "Nf6",
+     "count": 454
+    },
+    {
+     "uci": "e7e6",
+     "san": "e6",
+     "count": 443
+    },
+    {
+     "uci": "d7d5",
+     "san": "d5",
+     "count": 306
+    },
+    {
+     "uci": "g7g6",
+     "san": "g6",
+     "count": 199
+    },
+    {
+     "uci": "b7b6",
+     "san": "b6",
+     "count": 169
+    },
+    {
+     "uci": "c7c6",
+     "san": "c6",
+     "count": 168
+    },
+    {
+     "uci": "d7d6",
+     "san": "d6",
+     "count": 142
+    },
+    {
+     "uci": "f7f5",
+     "san": "f5",
+     "count": 65
+    },
+    {
+     "uci": "b8c6",
+     "san": "Nc6",
+     "count": 53
+    },
+    {
+     "uci": "f7f6",
+     "san": "f6",
+     "count": 13
+    },
+    {
+     "uci": "h7h6",
+     "san": "h6",
+     "count": 8
+    },
+    {
+     "uci": "a7a5",
+     "san": "a5",
+     "count": 6
+    },
+    {
+     "uci": "a7a6",
+     "san": "a6",
+     "count": 6
+    },
+    {
+     "uci": "b7b5",
+     "san": "b5",
+     "count": 5
+    },
+    {
+     "uci": "h7h5",
+     "san": "h5",
+     "count": 5
+    },
+    {
+     "uci": "b8a6",
+     "san": "Na6",
+     "count": 3
+    },
+    {
+     "uci": "g7g5",
+     "san": "g5",
+     "count": 1
+    },
+    {
+     "uci": "g8h6",
+     "san": "Nh6",
+     "count": 0
+    }
+   ]
+  },
+  "1. Nf3": {
+   "line": [
+    "Nf3"
+   ],
+   "fen": "rnbqkbnr/pppppppp/8/8/8/5N2/PPPPPPPP/RNBQKB1R b KQkq - 1 1",
+   "total": 3079,
+   "moves": [
+    {
+     "uci": "d7d5",
+     "san": "d5",
+     "count": 935
+    },
+    {
+     "uci": "e7e6",
+     "san": "e6",
+     "count": 412
+    },
+    {
+     "uci": "c7c5",
+     "san": "c5",
+     "count": 334
+    },
+    {
+     "uci": "g8f6",
+     "san": "Nf6",
+     "count": 319
+    },
+    {
+     "uci": "b8c6",
+     "san": "Nc6",
+     "count": 303
+    },
+    {
+     "uci": "d7d6",
+     "san": "d6",
+     "count": 179
+    },
+    {
+     "uci": "b7b6",
+     "san": "b6",
+     "count": 170
+    },
+    {
+     "uci": "g7g6",
+     "san": "g6",
+     "count": 112
+    },
+    {
+     "uci": "e7e5",
+     "san": "e5",
+     "count": 100
+    },
+    {
+     "uci": "c7c6",
+     "san": "c6",
+     "count": 95
+    },
+    {
+     "uci": "f7f5",
+     "san": "f5",
+     "count": 71
+    },
+    {
+     "uci": "f7f6",
+     "san": "f6",
+     "count": 21
+    },
+    {
+     "uci": "a7a5",
+     "san": "a5",
+     "count": 8
+    },
+    {
+     "uci": "a7a6",
+     "san": "a6",
+     "count": 7
+    },
+    {
+     "uci": "b7b5",
+     "san": "b5",
+     "count": 6
+    },
+    {
+     "uci": "h7h6",
+     "san": "h6",
+     "count": 3
+    },
+    {
+     "uci": "h7h5",
+     "san": "h5",
+     "count": 2
+    },
+    {
+     "uci": "g7g5",
+     "san": "g5",
+     "count": 1
+    },
+    {
+     "uci": "g8h6",
+     "san": "Nh6",
+     "count": 1
+    },
+    {
+     "uci": "b8a6",
+     "san": "Na6",
+     "count": 0
+    }
+   ]
+  },
+  "1. f4": {
+   "line": [
+    "f4"
+   ],
+   "fen": "rnbqkbnr/pppppppp/8/8/5P2/8/PPPPP1PP/RNBQKBNR b KQkq - 0 1",
+   "total": 1200,
+   "moves": [
+    {
+     "uci": "d7d5",
+     "san": "d5",
+     "count": 385
+    },
+    {
+     "uci": "e7e6",
+     "san": "e6",
+     "count": 248
+    },
+    {
+     "uci": "c7c5",
+     "san": "c5",
+     "count": 118
+    },
+    {
+     "uci": "e7e5",
+     "san": "e5",
+     "count": 109
+    },
+    {
+     "uci": "b7b6",
+     "san": "b6",
+     "count": 74
+    },
+    {
+     "uci": "b8c6",
+     "san": "Nc6",
+     "count": 54
+    },
+    {
+     "uci": "g8f6",
+     "san": "Nf6",
+     "count": 48
+    },
+    {
+     "uci": "d7d6",
+     "san": "d6",
+     "count": 47
+    },
+    {
+     "uci": "g7g6",
+     "san": "g6",
+     "count": 44
+    },
+    {
+     "uci": "f7f5",
+     "san": "f5",
+     "count": 27
+    },
+    {
+     "uci": "c7c6",
+     "san": "c6",
+     "count": 23
+    },
+    {
+     "uci": "b7b5",
+     "san": "b5",
+     "count": 5
+    },
+    {
+     "uci": "f7f6",
+     "san": "f6",
+     "count": 5
+    },
+    {
+     "uci": "h7h6",
+     "san": "h6",
+     "count": 5
+    },
+    {
+     "uci": "g8h6",
+     "san": "Nh6",
+     "count": 3
+    },
+    {
+     "uci": "g7g5",
+     "san": "g5",
+     "count": 2
+    },
+    {
+     "uci": "a7a5",
+     "san": "a5",
+     "count": 1
+    },
+    {
+     "uci": "a7a6",
+     "san": "a6",
+     "count": 1
+    },
+    {
+     "uci": "h7h5",
+     "san": "h5",
+     "count": 1
+    },
+    {
+     "uci": "b8a6",
+     "san": "Na6",
+     "count": 0
+    }
+   ]
+  },
+  "1. e4 e5": {
+   "line": [
+    "e4",
+    "e5"
+   ],
+   "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+   "total": 32745,
+   "moves": [
+    {
+     "uci": "g1f3",
+     "san": "Nf3",
+     "count": 18821
+    },
+    {
+     "uci": "f1c4",
+     "san": "Bc4",
+     "count": 3934
+    },
+    {
+     "uci": "f2f4",
+     "san": "f4",
+     "count": 2720
+    },
+    {
+     "uci": "d2d4",
+     "san": "d4",
+     "count": 2247
+    },
+    {
+     "uci": "d1h5",
+     "san": "Qh5",
+     "count": 1549
+    },
+    {
+     "uci": "b1c3",
+     "san": "Nc3",
+     "count": 1075
+    },
+    {
+     "uci": "d2d3",
+     "san": "d3",
+     "count": 943
+    },
+    {
+     "uci": "d1f3",
+     "san": "Qf3",
+     "count": 348
+    },
+    {
+     "uci": "c2c4",
+     "san": "c4",
+     "count": 308
+    },
+    {
+     "uci": "g2g3",
+     "san": "g3",
+     "count": 224
+    },
+    {
+     "uci": "c2c3",
+     "san": "c3",
+     "count": 160
+    },
+    {
+     "uci": "b2b3",
+     "san": "b3",
+     "count": 92
+    },
+    {
+     "uci": "f2f3",
+     "san": "f3",
+     "count": 80
+    },
+    {
+     "uci": "f1b5",
+     "san": "Bb5",
+     "count": 71
+    },
+    {
+     "uci": "a2a3",
+     "san": "a3",
+     "count": 68
+    },
+    {
+     "uci": "h2h3",
+     "san": "h3",
+     "count": 20
+    },
+    {
+     "uci": "g1h3",
+     "san": "Nh3",
+     "count": 16
+    },
+    {
+     "uci": "f1d3",
+     "san": "Bd3",
+     "count": 15
+    },
+    {
+     "uci": "f1e2",
+     "san": "Be2",
+     "count": 10
+    },
+    {
+     "uci": "g2g4",
+     "san": "g4",
+     "count": 10
+    },
+    {
+     "uci": "g1e2",
+     "san": "Ne2",
+     "count": 7
+    },
+    {
+     "uci": "d1g4",
+     "san": "Qg4",
+     "count": 6
+    },
+    {
+     "uci": "a2a4",
+     "san": "a4",
+     "count": 4
+    },
+    {
+     "uci": "b2b4",
+     "san": "b4",
+     "count": 4
+    },
+    {
+     "uci": "d1e2",
+     "san": "Qe2",
+     "count": 4
+    },
+    {
+     "uci": "e1e2",
+     "san": "Ke2",
+     "count": 4
+    },
+    {
+     "uci": "h2h4",
+     "san": "h4",
+     "count": 3
+    },
+    {
+     "uci": "b1a3",
+     "san": "Na3",
+     "count": 1
+    },
+    {
+     "uci": "f1a6",
+     "san": "Ba6",
+     "count": 1
+    }
+   ]
+  },
+  "1. e4 c5": {
+   "line": [
+    "e4",
+    "c5"
+   ],
+   "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+   "total": 11434,
+   "moves": [
+    {
+     "uci": "g1f3",
+     "san": "Nf3",
+     "count": 5252
+    },
+    {
+     "uci": "f1c4",
+     "san": "Bc4",
+     "count": 1709
+    },
+    {
+     "uci": "d2d4",
+     "san": "d4",
+     "count": 998
+    },
+    {
+     "uci": "f2f4",
+     "san": "f4",
+     "count": 835
+    },
+    {
+     "uci": "b1c3",
+     "san": "Nc3",
+     "count": 684
+    },
+    {
+     "uci": "d2d3",
+     "san": "d3",
+     "count": 378
+    },
+    {
+     "uci": "c2c3",
+     "san": "c3",
+     "count": 357
+    },
+    {
+     "uci": "c2c4",
+     "san": "c4",
+     "count": 340
+    },
+    {
+     "uci": "b2b4",
+     "san": "b4",
+     "count": 170
+    },
+    {
+     "uci": "d1h5",
+     "san": "Qh5",
+     "count": 154
+    },
+    {
+     "uci": "g2g3",
+     "san": "g3",
+     "count": 140
+    },
+    {
+     "uci": "e4e5",
+     "san": "e5",
+     "count": 114
+    },
+    {
+     "uci": "f1b5",
+     "san": "Bb5",
+     "count": 79
+    },
+    {
+     "uci": "d1f3",
+     "san": "Qf3",
+     "count": 71
+    },
+    {
+     "uci": "b2b3",
+     "san": "b3",
+     "count": 66
+    },
+    {
+     "uci": "f2f3",
+     "san": "f3",
+     "count": 24
+    },
+    {
+     "uci": "g1e2",
+     "san": "Ne2",
+     "count": 14
+    },
+    {
+     "uci": "g1h3",
+     "san": "Nh3",
+     "count": 10
+    },
+    {
+     "uci": "a2a3",
+     "san": "a3",
+     "count": 9
+    },
+    {
+     "uci": "f1e2",
+     "san": "Be2",
+     "count": 8
+    },
+    {
+     "uci": "f1d3",
+     "san": "Bd3",
+     "count": 6
+    },
+    {
+     "uci": "h2h3",
+     "san": "h3",
+     "count": 6
+    },
+    {
+     "uci": "a2a4",
+     "san": "a4",
+     "count": 4
+    },
+    {
+     "uci": "b1a3",
+     "san": "Na3",
+     "count": 3
+    },
+    {
+     "uci": "d1e2",
+     "san": "Qe2",
+     "count": 2
+    },
+    {
+     "uci": "d1g4",
+     "san": "Qg4",
+     "count": 1
+    },
+    {
+     "uci": "e1e2",
+     "san": "Ke2",
+     "count": 0
+    },
+    {
+     "uci": "f1a6",
+     "san": "Ba6",
+     "count": 0
+    },
+    {
+     "uci": "g2g4",
+     "san": "g4",
+     "count": 0
+    },
+    {
+     "uci": "h2h4",
+     "san": "h4",
+     "count": 0
+    }
+   ]
+  },
+  "1. e4 e6": {
+   "line": [
+    "e4",
+    "e6"
+   ],
+   "fen": "rnbqkbnr/pppp1ppp/4p3/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+   "total": 7737,
+   "moves": [
+    {
+     "uci": "d2d4",
+     "san": "d4",
+     "count": 2989
+    },
+    {
+     "uci": "g1f3",
+     "san": "Nf3",
+     "count": 2341
+    },
+    {
+     "uci": "f2f4",
+     "san": "f4",
+     "count": 492
+    },
+    {
+     "uci": "e4e5",
+     "san": "e5",
+     "count": 410
+    },
+    {
+     "uci": "f1c4",
+     "san": "Bc4",
+     "count": 386
+    },
+    {
+     "uci": "b1c3",
+     "san": "Nc3",
+     "count": 324
+    },
+    {
+     "uci": "d2d3",
+     "san": "d3",
+     "count": 268
+    },
+    {
+     "uci": "c2c4",
+     "san": "c4",
+     "count": 90
+    },
+    {
+     "uci": "d1f3",
+     "san": "Qf3",
+     "count": 78
+    },
+    {
+     "uci": "g2g3",
+     "san": "g3",
+     "count": 76
+    },
+    {
+     "uci": "b2b3",
+     "san": "b3",
+     "count": 60
+    },
+    {
+     "uci": "d1h5",
+     "san": "Qh5",
+     "count": 42
+    },
+    {
+     "uci": "f2f3",
+     "san": "f3",
+     "count": 37
+    },
+    {
+     "uci": "c2c3",
+     "san": "c3",
+     "count": 35
+    },
+    {
+     "uci": "f1b5",
+     "san": "Bb5",
+     "count": 32
+    },
+    {
+     "uci": "d1e2",
+     "san": "Qe2",
+     "count": 18
+    },
+    {
+     "uci": "a2a3",
+     "san": "a3",
+     "count": 13
+    },
+    {
+     "uci": "g1h3",
+     "san": "Nh3",
+     "count": 11
+    },
+    {
+     "uci": "f1d3",
+     "san": "Bd3",
+     "count": 9
+    },
+    {
+     "uci": "f1e2",
+     "san": "Be2",
+     "count": 8
+    },
+    {
+     "uci": "h2h3",
+     "san": "h3",
+     "count": 5
+    },
+    {
+     "uci": "a2a4",
+     "san": "a4",
+     "count": 3
+    },
+    {
+     "uci": "d1g4",
+     "san": "Qg4",
+     "count": 2
+    },
+    {
+     "uci": "g1e2",
+     "san": "Ne2",
+     "count": 2
+    },
+    {
+     "uci": "g2g4",
+     "san": "g4",
+     "count": 2
+    },
+    {
+     "uci": "h2h4",
+     "san": "h4",
+     "count": 2
+    },
+    {
+     "uci": "b1a3",
+     "san": "Na3",
+     "count": 1
+    },
+    {
+     "uci": "b2b4",
+     "san": "b4",
+     "count": 1
+    },
+    {
+     "uci": "e1e2",
+     "san": "Ke2",
+     "count": 0
+    },
+    {
+     "uci": "f1a6",
+     "san": "Ba6",
+     "count": 0
+    }
+   ]
+  },
+  "1. e4 c6": {
+   "line": [
+    "e4",
+    "c6"
+   ],
+   "fen": "rnbqkbnr/pp1ppppp/2p5/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+   "total": 3097,
+   "moves": [
+    {
+     "uci": "d2d4",
+     "san": "d4",
+     "count": 1122
+    },
+    {
+     "uci": "g1f3",
+     "san": "Nf3",
+     "count": 962
+    },
+    {
+     "uci": "f1c4",
+     "san": "Bc4",
+     "count": 286
+    },
+    {
+     "uci": "f2f4",
+     "san": "f4",
+     "count": 215
+    },
+    {
+     "uci": "b1c3",
+     "san": "Nc3",
+     "count": 202
+    },
+    {
+     "uci": "d2d3",
+     "san": "d3",
+     "count": 98
+    },
+    {
+     "uci": "c2c4",
+     "san": "c4",
+     "count": 48
+    },
+    {
+     "uci": "e4e5",
+     "san": "e5",
+     "count": 42
+    },
+    {
+     "uci": "g2g3",
+     "san": "g3",
+     "count": 41
+    },
+    {
+     "uci": "f2f3",
+     "san": "f3",
+     "count": 18
+    },
+    {
+     "uci": "b2b3",
+     "san": "b3",
+     "count": 17
+    },
+    {
+     "uci": "d1f3",
+     "san": "Qf3",
+     "count": 15
+    },
+    {
+     "uci": "d1h5",
+     "san": "Qh5",
+     "count": 10
+    },
+    {
+     "uci": "c2c3",
+     "san": "c3",
+     "count": 7
+    },
+    {
+     "uci": "b2b4",
+     "san": "b4",
+     "count": 3
+    },
+    {
+     "uci": "a2a3",
+     "san": "a3",
+     "count": 2
+    },
+    {
+     "uci": "f1e2",
+     "san": "Be2",
+     "count": 2
+    },
+    {
+     "uci": "g1e2",
+     "san": "Ne2",
+     "count": 2
+    },
+    {
+     "uci": "h2h3",
+     "san": "h3",
+     "count": 2
+    },
+    {
+     "uci": "f1b5",
+     "san": "Bb5",
+     "count": 1
+    },
+    {
+     "uci": "g1h3",
+     "san": "Nh3",
+     "count": 1
+    },
+    {
+     "uci": "h2h4",
+     "san": "h4",
+     "count": 1
+    },
+    {
+     "uci": "a2a4",
+     "san": "a4",
+     "count": 0
+    },
+    {
+     "uci": "b1a3",
+     "san": "Na3",
+     "count": 0
+    },
+    {
+     "uci": "d1e2",
+     "san": "Qe2",
+     "count": 0
+    },
+    {
+     "uci": "d1g4",
+     "san": "Qg4",
+     "count": 0
+    },
+    {
+     "uci": "e1e2",
+     "san": "Ke2",
+     "count": 0
+    },
+    {
+     "uci": "f1a6",
+     "san": "Ba6",
+     "count": 0
+    },
+    {
+     "uci": "f1d3",
+     "san": "Bd3",
+     "count": 0
+    },
+    {
+     "uci": "g2g4",
+     "san": "g4",
+     "count": 0
+    }
+   ]
+  },
+  "1. e4 d5": {
+   "line": [
+    "e4",
+    "d5"
+   ],
+   "fen": "rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+   "total": 6068,
+   "moves": [
+    {
+     "uci": "e4d5",
+     "san": "exd5",
+     "count": 3805
+    },
+    {
+     "uci": "e4e5",
+     "san": "e5",
+     "count": 1043
+    },
+    {
+     "uci": "b1c3",
+     "san": "Nc3",
+     "count": 335
+    },
+    {
+     "uci": "g1f3",
+     "san": "Nf3",
+     "count": 226
+    },
+    {
+     "uci": "d2d3",
+     "san": "d3",
+     "count": 192
+    },
+    {
+     "uci": "d2d4",
+     "san": "d4",
+     "count": 116
+    },
+    {
+     "uci": "f2f3",
+     "san": "f3",
+     "count": 94
+    },
+    {
+     "uci": "d1f3",
+     "san": "Qf3",
+     "count": 74
+    },
+    {
+     "uci": "f1b5",
+     "san": "Bb5+",
+     "count": 34
+    },
+    {
+     "uci": "f2f4",
+     "san": "f4",
+     "count": 33
+    },
+    {
+     "uci": "d1h5",
+     "san": "Qh5",
+     "count": 26
+    },
+    {
+     "uci": "f1d3",
+     "san": "Bd3",
+     "count": 22
+    },
+    {
+     "uci": "d1e2",
+     "san": "Qe2",
+     "count": 20
+    },
+    {
+     "uci": "f1c4",
+     "san": "Bc4",
+     "count": 16
+    },
+    {
+     "uci": "g2g3",
+     "san": "g3",
+     "count": 14
+    },
+    {
+     "uci": "c2c3",
+     "san": "c3",
+     "count": 4
+    },
+    {
+     "uci": "c2c4",
+     "san": "c4",
+     "count": 4
+    },
+    {
+     "uci": "d1g4",
+     "san": "Qg4",
+     "count": 3
+    },
+    {
+     "uci": "g1h3",
+     "san": "Nh3",
+     "count": 3
+    },
+    {
+     "uci": "b2b3",
+     "san": "b3",
+     "count": 2
+    },
+    {
+     "uci": "e1e2",
+     "san": "Ke2",
+     "count": 1
+    },
+    {
+     "uci": "f1e2",
+     "san": "Be2",
+     "count": 1
+    },
+    {
+     "uci": "a2a3",
+     "san": "a3",
+     "count": 0
+    },
+    {
+     "uci": "a2a4",
+     "san": "a4",
+     "count": 0
+    },
+    {
+     "uci": "b1a3",
+     "san": "Na3",
+     "count": 0
+    },
+    {
+     "uci": "b2b4",
+     "san": "b4",
+     "count": 0
+    },
+    {
+     "uci": "f1a6",
+     "san": "Ba6",
+     "count": 0
+    },
+    {
+     "uci": "g1e2",
+     "san": "Ne2",
+     "count": 0
+    },
+    {
+     "uci": "g2g4",
+     "san": "g4",
+     "count": 0
+    },
+    {
+     "uci": "h2h3",
+     "san": "h3",
+     "count": 0
+    },
+    {
+     "uci": "h2h4",
+     "san": "h4",
+     "count": 0
+    }
+   ]
+  },
+  "1. d4 d5": {
+   "line": [
+    "d4",
+    "d5"
+   ],
+   "fen": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+   "total": 13882,
+   "moves": [
+    {
+     "uci": "c2c4",
+     "san": "c4",
+     "count": 5630
+    },
+    {
+     "uci": "g1f3",
+     "san": "Nf3",
+     "count": 2370
+    },
+    {
+     "uci": "e2e3",
+     "san": "e3",
+     "count": 2058
+    },
+    {
+     "uci": "b1c3",
+     "san": "Nc3",
+     "count": 1393
+    },
+    {
+     "uci": "c1f4",
+     "san": "Bf4",
+     "count": 621
+    },
+    {
+     "uci": "h2h3",
+     "san": "h3",
+     "count": 362
+    },
+    {
+     "uci": "e2e4",
+     "san": "e4",
+     "count": 339
+    },
+    {
+     "uci": "c2c3",
+     "san": "c3",
+     "count": 254
+    },
+    {
+     "uci": "c1g5",
+     "san": "Bg5",
+     "count": 207
+    },
+    {
+     "uci": "g2g3",
+     "san": "g3",
+     "count": 169
+    },
+    {
+     "uci": "f2f4",
+     "san": "f4",
+     "count": 142
+    },
+    {
+     "uci": "a2a3",
+     "san": "a3",
+     "count": 125
+    },
+    {
+     "uci": "b2b3",
+     "san": "b3",
+     "count": 70
+    },
+    {
+     "uci": "f2f3",
+     "san": "f3",
+     "count": 34
+    },
+    {
+     "uci": "b2b4",
+     "san": "b4",
+     "count": 24
+    },
+    {
+     "uci": "d1d3",
+     "san": "Qd3",
+     "count": 19
+    },
+    {
+     "uci": "h2h4",
+     "san": "h4",
+     "count": 18
+    },
+    {
+     "uci": "b1d2",
+     "san": "Nd2",
+     "count": 16
+    },
+    {
+     "uci": "c1e3",
+     "san": "Be3",
+     "count": 14
+    },
+    {
+     "uci": "a2a4",
+     "san": "a4",
+     "count": 6
+    },
+    {
+     "uci": "b1a3",
+     "san": "Na3",
+     "count": 3
+    },
+    {
+     "uci": "g2g4",
+     "san": "g4",
+     "count": 3
+    },
+    {
+     "uci": "c1d2",
+     "san": "Bd2",
+     "count": 2
+    },
+    {
+     "uci": "g1h3",
+     "san": "Nh3",
+     "count": 2
+    },
+    {
+     "uci": "c1h6",
+     "san": "Bh6",
+     "count": 1
+    },
+    {
+     "uci": "d1d2",
+     "san": "Qd2",
+     "count": 0
+    },
+    {
+     "uci": "e1d2",
+     "san": "Kd2",
+     "count": 0
+    }
+   ]
+  },
+  "1. d4 Nf6": {
+   "line": [
+    "d4",
+    "Nf6"
+   ],
+   "fen": "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2",
+   "total": 3726,
+   "moves": [
+    {
+     "uci": "c2c4",
+     "san": "c4",
+     "count": 1736
+    },
+    {
+     "uci": "g1f3",
+     "san": "Nf3",
+     "count": 557
+    },
+    {
+     "uci": "e2e3",
+     "san": "e3",
+     "count": 385
+    },
+    {
+     "uci": "b1c3",
+     "san": "Nc3",
+     "count": 319
+    },
+    {
+     "uci": "c1g5",
+     "san": "Bg5",
+     "count": 134
+    },
+    {
+     "uci": "h2h3",
+     "san": "h3",
+     "count": 120
+    },
+    {
+     "uci": "c1f4",
+     "san": "Bf4",
+     "count": 87
+    },
+    {
+     "uci": "c2c3",
+     "san": "c3",
+     "count": 78
+    },
+    {
+     "uci": "f2f4",
+     "san": "f4",
+     "count": 72
+    },
+    {
+     "uci": "g2g3",
+     "san": "g3",
+     "count": 55
+    },
+    {
+     "uci": "d4d5",
+     "san": "d5",
+     "count": 50
+    },
+    {
+     "uci": "f2f3",
+     "san": "f3",
+     "count": 40
+    },
+    {
+     "uci": "a2a3",
+     "san": "a3",
+     "count": 33
+    },
+    {
+     "uci": "e2e4",
+     "san": "e4",
+     "count": 19
+    },
+    {
+     "uci": "b2b3",
+     "san": "b3",
+     "count": 18
+    },
+    {
+     "uci": "d1d3",
+     "san": "Qd3",
+     "count": 5
+    },
+    {
+     "uci": "b1d2",
+     "san": "Nd2",
+     "count": 4
+    },
+    {
+     "uci": "g1h3",
+     "san": "Nh3",
+     "count": 3
+    },
+    {
+     "uci": "g2g4",
+     "san": "g4",
+     "count": 3
+    },
+    {
+     "uci": "a2a4",
+     "san": "a4",
+     "count": 2
+    },
+    {
+     "uci": "b1a3",
+     "san": "Na3",
+     "count": 1
+    },
+    {
+     "uci": "b2b4",
+     "san": "b4",
+     "count": 1
+    },
+    {
+     "uci": "c1d2",
+     "san": "Bd2",
+     "count": 1
+    },
+    {
+     "uci": "c1e3",
+     "san": "Be3",
+     "count": 1
+    },
+    {
+     "uci": "d1d2",
+     "san": "Qd2",
+     "count": 1
+    },
+    {
+     "uci": "h2h4",
+     "san": "h4",
+     "count": 1
+    },
+    {
+     "uci": "c1h6",
+     "san": "Bh6",
+     "count": 0
+    },
+    {
+     "uci": "e1d2",
+     "san": "Kd2",
+     "count": 0
+    }
+   ]
+  },
+  "1. e4 d6": {
+   "line": [
+    "e4",
+    "d6"
+   ],
+   "fen": "rnbqkbnr/ppp1pppp/3p4/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+   "total": 2268,
+   "moves": [
+    {
+     "uci": "d2d4",
+     "san": "d4",
+     "count": 848
+    },
+    {
+     "uci": "g1f3",
+     "san": "Nf3",
+     "count": 658
+    },
+    {
+     "uci": "f1c4",
+     "san": "Bc4",
+     "count": 200
+    },
+    {
+     "uci": "f2f4",
+     "san": "f4",
+     "count": 139
+    },
+    {
+     "uci": "d2d3",
+     "san": "d3",
+     "count": 129
+    },
+    {
+     "uci": "b1c3",
+     "san": "Nc3",
+     "count": 112
+    },
+    {
+     "uci": "g2g3",
+     "san": "g3",
+     "count": 32
+    },
+    {
+     "uci": "d1f3",
+     "san": "Qf3",
+     "count": 31
+    },
+    {
+     "uci": "f2f3",
+     "san": "f3",
+     "count": 23
+    },
+    {
+     "uci": "c2c4",
+     "san": "c4",
+     "count": 22
+    },
+    {
+     "uci": "d1h5",
+     "san": "Qh5",
+     "count": 15
+    },
+    {
+     "uci": "h2h3",
+     "san": "h3",
+     "count": 15
+    },
+    {
+     "uci": "f1b5",
+     "san": "Bb5+",
+     "count": 11
+    },
+    {
+     "uci": "c2c3",
+     "san": "c3",
+     "count": 9
+    },
+    {
+     "uci": "b2b3",
+     "san": "b3",
+     "count": 8
+    },
+    {
+     "uci": "f1d3",
+     "san": "Bd3",
+     "count": 6
+    },
+    {
+     "uci": "a2a3",
+     "san": "a3",
+     "count": 3
+    },
+    {
+     "uci": "f1e2",
+     "san": "Be2",
+     "count": 2
+    },
+    {
+     "uci": "d1e2",
+     "san": "Qe2",
+     "count": 1
+    },
+    {
+     "uci": "d1g4",
+     "san": "Qg4",
+     "count": 1
+    },
+    {
+     "uci": "e4e5",
+     "san": "e5",
+     "count": 1
+    },
+    {
+     "uci": "g1h3",
+     "san": "Nh3",
+     "count": 1
+    },
+    {
+     "uci": "g2g4",
+     "san": "g4",
+     "count": 1
+    },
+    {
+     "uci": "a2a4",
+     "san": "a4",
+     "count": 0
+    },
+    {
+     "uci": "b1a3",
+     "san": "Na3",
+     "count": 0
+    },
+    {
+     "uci": "b2b4",
+     "san": "b4",
+     "count": 0
+    },
+    {
+     "uci": "e1e2",
+     "san": "Ke2",
+     "count": 0
+    },
+    {
+     "uci": "f1a6",
+     "san": "Ba6",
+     "count": 0
+    },
+    {
+     "uci": "g1e2",
+     "san": "Ne2",
+     "count": 0
+    },
+    {
+     "uci": "h2h4",
+     "san": "h4",
+     "count": 0
+    }
+   ]
+  },
+  "1. c4 e5": {
+   "line": [
+    "c4",
+    "e5"
+   ],
+   "fen": "rnbqkbnr/pppp1ppp/8/4p3/2P5/8/PP1PPPPP/RNBQKBNR w KQkq - 0 2",
+   "total": 1338,
+   "moves": [
+    {
+     "uci": "b1c3",
+     "san": "Nc3",
+     "count": 803
+    },
+    {
+     "uci": "e2e4",
+     "san": "e4",
+     "count": 163
+    },
+    {
+     "uci": "b2b3",
+     "san": "b3",
+     "count": 104
+    },
+    {
+     "uci": "d2d3",
+     "san": "d3",
+     "count": 84
+    },
+    {
+     "uci": "g2g3",
+     "san": "g3",
+     "count": 42
+    },
+    {
+     "uci": "d2d4",
+     "san": "d4",
+     "count": 39
+    },
+    {
+     "uci": "e2e3",
+     "san": "e3",
+     "count": 35
+    },
+    {
+     "uci": "g1f3",
+     "san": "Nf3",
+     "count": 23
+    },
+    {
+     "uci": "a2a3",
+     "san": "a3",
+     "count": 19
+    },
+    {
+     "uci": "d1b3",
+     "san": "Qb3",
+     "count": 7
+    },
+    {
+     "uci": "b2b4",
+     "san": "b4",
+     "count": 6
+    },
+    {
+     "uci": "f2f4",
+     "san": "f4",
+     "count": 6
+    },
+    {
+     "uci": "d1a4",
+     "san": "Qa4",
+     "count": 2
+    },
+    {
+     "uci": "d1c2",
+     "san": "Qc2",
+     "count": 2
+    },
+    {
+     "uci": "c4c5",
+     "san": "c5",
+     "count": 1
+    },
+    {
+     "uci": "f2f3",
+     "san": "f3",
+     "count": 1
+    },
+    {
+     "uci": "g2g4",
+     "san": "g4",
+     "count": 1
+    },
+    {
+     "uci": "a2a4",
+     "san": "a4",
+     "count": 0
+    },
+    {
+     "uci": "b1a3",
+     "san": "Na3",
+     "count": 0
+    },
+    {
+     "uci": "g1h3",
+     "san": "Nh3",
+     "count": 0
+    },
+    {
+     "uci": "h2h3",
+     "san": "h3",
+     "count": 0
+    },
+    {
+     "uci": "h2h4",
+     "san": "h4",
+     "count": 0
+    }
+   ]
+  },
+  "1. d4 d5 2. c4": {
+   "line": [
+    "d4",
+    "d5",
+    "c4"
+   ],
+   "fen": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+   "total": 5611,
+   "moves": [
+    {
+     "uci": "d5c4",
+     "san": "dxc4",
+     "count": 1589
+    },
+    {
+     "uci": "e7e6",
+     "san": "e6",
+     "count": 1485
+    },
+    {
+     "uci": "c7c6",
+     "san": "c6",
+     "count": 1038
+    },
+    {
+     "uci": "g8f6",
+     "san": "Nf6",
+     "count": 706
+    },
+    {
+     "uci": "b8c6",
+     "san": "Nc6",
+     "count": 223
+    },
+    {
+     "uci": "c7c5",
+     "san": "c5",
+     "count": 170
+    },
+    {
+     "uci": "e7e5",
+     "san": "e5",
+     "count": 135
+    },
+    {
+     "uci": "c8f5",
+     "san": "Bf5",
+     "count": 132
+    },
+    {
+     "uci": "c8e6",
+     "san": "Be6",
+     "count": 29
+    },
+    {
+     "uci": "g7g6",
+     "san": "g6",
+     "count": 24
+    },
+    {
+     "uci": "h7h6",
+     "san": "h6",
+     "count": 24
+    },
+    {
+     "uci": "b7b6",
+     "san": "b6",
+     "count": 21
+    },
+    {
+     "uci": "f7f5",
+     "san": "f5",
+     "count": 9
+    },
+    {
+     "uci": "c8g4",
+     "san": "Bg4",
+     "count": 8
+    },
+    {
+     "uci": "a7a6",
+     "san": "a6",
+     "count": 7
+    },
+    {
+     "uci": "d8d6",
+     "san": "Qd6",
+     "count": 4
+    },
+    {
+     "uci": "c8d7",
+     "san": "Bd7",
+     "count": 3
+    },
+    {
+     "uci": "f7f6",
+     "san": "f6",
+     "count": 2
+    },
+    {
+     "uci": "b8a6",
+     "san": "Na6",
+     "count": 1
+    },
+    {
+     "uci": "h7h5",
+     "san": "h5",
+     "count": 1
+    },
+    {
+     "uci": "a7a5",
+     "san": "a5",
+     "count": 0
+    },
+    {
+     "uci": "b7b5",
+     "san": "b5",
+     "count": 0
+    },
+    {
+     "uci": "b8d7",
+     "san": "Nd7",
+     "count": 0
+    },
+    {
+     "uci": "c8h3",
+     "san": "Bh3",
+     "count": 0
+    },
+    {
+     "uci": "d8d7",
+     "san": "Qd7",
+     "count": 0
+    },
+    {
+     "uci": "e8d7",
+     "san": "Kd7",
+     "count": 0
+    },
+    {
+     "uci": "g7g5",
+     "san": "g5",
+     "count": 0
+    },
+    {
+     "uci": "g8h6",
+     "san": "Nh6",
+     "count": 0
+    }
+   ]
+  },
+  "1. e4 e5 2. f4": {
+   "line": [
+    "e4",
+    "e5",
+    "f4"
+   ],
+   "fen": "rnbqkbnr/pppp1ppp/8/4p3/4PP2/8/PPPP2PP/RNBQKBNR b KQkq - 0 2",
+   "total": 2716,
+   "moves": [
+    {
+     "uci": "e5f4",
+     "san": "exf4",
+     "count": 1371
+    },
+    {
+     "uci": "b8c6",
+     "san": "Nc6",
+     "count": 499
+    },
+    {
+     "uci": "d7d6",
+     "san": "d6",
+     "count": 340
+    },
+    {
+     "uci": "d7d5",
+     "san": "d5",
+     "count": 189
+    },
+    {
+     "uci": "f8c5",
+     "san": "Bc5",
+     "count": 100
+    },
+    {
+     "uci": "d8h4",
+     "san": "Qh4+",
+     "count": 60
+    },
+    {
+     "uci": "f7f5",
+     "san": "f5",
+     "count": 39
+    },
+    {
+     "uci": "g8f6",
+     "san": "Nf6",
+     "count": 34
+    },
+    {
+     "uci": "f7f6",
+     "san": "f6",
+     "count": 32
+    },
+    {
+     "uci": "d8e7",
+     "san": "Qe7",
+     "count": 20
+    },
+    {
+     "uci": "f8d6",
+     "san": "Bd6",
+     "count": 12
+    },
+    {
+     "uci": "d8f6",
+     "san": "Qf6",
+     "count": 11
+    },
+    {
+     "uci": "b7b6",
+     "san": "b6",
+     "count": 3
+    },
+    {
+     "uci": "f8e7",
+     "san": "Be7",
+     "count": 3
+    },
+    {
+     "uci": "c7c5",
+     "san": "c5",
+     "count": 1
+    },
+    {
+     "uci": "c7c6",
+     "san": "c6",
+     "count": 1
+    },
+    {
+     "uci": "g8h6",
+     "san": "Nh6",
+     "count": 1
+    },
+    {
+     "uci": "a7a5",
+     "san": "a5",
+     "count": 0
+    },
+    {
+     "uci": "a7a6",
+     "san": "a6",
+     "count": 0
+    },
+    {
+     "uci": "b7b5",
+     "san": "b5",
+     "count": 0
+    },
+    {
+     "uci": "b8a6",
+     "san": "Na6",
+     "count": 0
+    },
+    {
+     "uci": "d8g5",
+     "san": "Qg5",
+     "count": 0
+    },
+    {
+     "uci": "e8e7",
+     "san": "Ke7",
+     "count": 0
+    },
+    {
+     "uci": "f8a3",
+     "san": "Ba3",
+     "count": 0
+    },
+    {
+     "uci": "f8b4",
+     "san": "Bb4",
+     "count": 0
+    },
+    {
+     "uci": "g7g5",
+     "san": "g5",
+     "count": 0
+    },
+    {
+     "uci": "g7g6",
+     "san": "g6",
+     "count": 0
+    },
+    {
+     "uci": "g8e7",
+     "san": "Ne7",
+     "count": 0
+    },
+    {
+     "uci": "h7h5",
+     "san": "h5",
+     "count": 0
+    },
+    {
+     "uci": "h7h6",
+     "san": "h6",
+     "count": 0
+    }
+   ]
+  },
+  "1. e4 e5 2. Bc4": {
+   "line": [
+    "e4",
+    "e5",
+    "Bc4"
+   ],
+   "fen": "rnbqkbnr/pppp1ppp/8/4p3/2B1P3/8/PPPP1PPP/RNBQK1NR b KQkq - 1 2",
+   "total": 3926,
+   "moves": [
+    {
+     "uci": "g8f6",
+     "san": "Nf6",
+     "count": 1504
+    },
+    {
+     "uci": "b8c6",
+     "san": "Nc6",
+     "count": 1001
+    },
+    {
+     "uci": "d7d6",
+     "san": "d6",
+     "count": 453
+    },
+    {
+     "uci": "f8c5",
+     "san": "Bc5",
+     "count": 367
+    },
+    {
+     "uci": "c7c6",
+     "san": "c6",
+     "count": 151
+    },
+    {
+     "uci": "d8h4",
+     "san": "Qh4",
+     "count": 63
+    },
+    {
+     "uci": "h7h6",
+     "san": "h6",
+     "count": 58
+    },
+    {
+     "uci": "d8f6",
+     "san": "Qf6",
+     "count": 50
+    },
+    {
+     "uci": "f7f6",
+     "san": "f6",
+     "count": 40
+    },
+    {
+     "uci": "a7a6",
+     "san": "a6",
+     "count": 34
+    },
+    {
+     "uci": "c7c5",
+     "san": "c5",
+     "count": 29
+    },
+    {
+     "uci": "f8e7",
+     "san": "Be7",
+     "count": 28
+    },
+    {
+     "uci": "f7f5",
+     "san": "f5",
+     "count": 24
+    },
+    {
+     "uci": "g7g6",
+     "san": "g6",
+     "count": 24
+    },
+    {
+     "uci": "d8e7",
+     "san": "Qe7",
+     "count": 19
+    },
+    {
+     "uci": "g8h6",
+     "san": "Nh6",
+     "count": 19
+    },
+    {
+     "uci": "d7d5",
+     "san": "d5",
+     "count": 17
+    },
+    {
+     "uci": "d8g5",
+     "san": "Qg5",
+     "count": 11
+    },
+    {
+     "uci": "b7b6",
+     "san": "b6",
+     "count": 10
+    },
+    {
+     "uci": "f8d6",
+     "san": "Bd6",
+     "count": 9
+    },
+    {
+     "uci": "f8b4",
+     "san": "Bb4",
+     "count": 7
+    },
+    {
+     "uci": "b7b5",
+     "san": "b5",
+     "count": 4
+    },
+    {
+     "uci": "g8e7",
+     "san": "Ne7",
+     "count": 2
+    },
+    {
+     "uci": "a7a5",
+     "san": "a5",
+     "count": 1
+    },
+    {
+     "uci": "b8a6",
+     "san": "Na6",
+     "count": 1
+    },
+    {
+     "uci": "e8e7",
+     "san": "Ke7",
+     "count": 0
+    },
+    {
+     "uci": "f8a3",
+     "san": "Ba3",
+     "count": 0
+    },
+    {
+     "uci": "g7g5",
+     "san": "g5",
+     "count": 0
+    },
+    {
+     "uci": "h7h5",
+     "san": "h5",
+     "count": 0
+    }
+   ]
+  },
+  "1. e4 e5 2. Nc3": {
+   "line": [
+    "e4",
+    "e5",
+    "Nc3"
+   ],
+   "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 2",
+   "total": 1074,
+   "moves": [
+    {
+     "uci": "g8f6",
+     "san": "Nf6",
+     "count": 348
+    },
+    {
+     "uci": "b8c6",
+     "san": "Nc6",
+     "count": 268
+    },
+    {
+     "uci": "d7d6",
+     "san": "d6",
+     "count": 160
+    },
+    {
+     "uci": "f8c5",
+     "san": "Bc5",
+     "count": 81
+    },
+    {
+     "uci": "c7c6",
+     "san": "c6",
+     "count": 52
+    },
+    {
+     "uci": "f8b4",
+     "san": "Bb4",
+     "count": 51
+    },
+    {
+     "uci": "f7f5",
+     "san": "f5",
+     "count": 23
+    },
+    {
+     "uci": "c7c5",
+     "san": "c5",
+     "count": 17
+    },
+    {
+     "uci": "a7a6",
+     "san": "a6",
+     "count": 14
+    },
+    {
+     "uci": "d8f6",
+     "san": "Qf6",
+     "count": 12
+    },
+    {
+     "uci": "d8h4",
+     "san": "Qh4",
+     "count": 9
+    },
+    {
+     "uci": "b7b6",
+     "san": "b6",
+     "count": 8
+    },
+    {
+     "uci": "f7f6",
+     "san": "f6",
+     "count": 7
+    },
+    {
+     "uci": "g7g6",
+     "san": "g6",
+     "count": 6
+    },
+    {
+     "uci": "d7d5",
+     "san": "d5",
+     "count": 5
+    },
+    {
+     "uci": "d8e7",
+     "san": "Qe7",
+     "count": 5
+    },
+    {
+     "uci": "h7h6",
+     "san": "h6",
+     "count": 3
+    },
+    {
+     "uci": "d8g5",
+     "san": "Qg5",
+     "count": 1
+    },
+    {
+     "uci": "f8d6",
+     "san": "Bd6",
+     "count": 1
+    },
+    {
+     "uci": "f8e7",
+     "san": "Be7",
+     "count": 1
+    },
+    {
+     "uci": "g7g5",
+     "san": "g5",
+     "count": 1
+    },
+    {
+     "uci": "g8e7",
+     "san": "Ne7",
+     "count": 1
+    },
+    {
+     "uci": "a7a5",
+     "san": "a5",
+     "count": 0
+    },
+    {
+     "uci": "b7b5",
+     "san": "b5",
+     "count": 0
+    },
+    {
+     "uci": "b8a6",
+     "san": "Na6",
+     "count": 0
+    },
+    {
+     "uci": "e8e7",
+     "san": "Ke7",
+     "count": 0
+    },
+    {
+     "uci": "f8a3",
+     "san": "Ba3",
+     "count": 0
+    },
+    {
+     "uci": "g8h6",
+     "san": "Nh6",
+     "count": 0
+    },
+    {
+     "uci": "h7h5",
+     "san": "h5",
+     "count": 0
+    }
+   ]
+  },
+  "1. e4 c5 2. Nf3": {
+   "line": [
+    "e4",
+    "c5",
+    "Nf3"
+   ],
+   "fen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+   "total": 5243,
+   "moves": [
+    {
+     "uci": "b8c6",
+     "san": "Nc6",
+     "count": 2472
+    },
+    {
+     "uci": "d7d6",
+     "san": "d6",
+     "count": 1438
+    },
+    {
+     "uci": "e7e6",
+     "san": "e6",
+     "count": 815
+    },
+    {
+     "uci": "g7g6",
+     "san": "g6",
+     "count": 254
+    },
+    {
+     "uci": "b7b6",
+     "san": "b6",
+     "count": 94
+    },
+    {
+     "uci": "g8f6",
+     "san": "Nf6",
+     "count": 62
+    },
+    {
+     "uci": "a7a6",
+     "san": "a6",
+     "count": 30
+    },
+    {
+     "uci": "d7d5",
+     "san": "d5",
+     "count": 27
+    },
+    {
+     "uci": "e7e5",
+     "san": "e5",
+     "count": 15
+    },
+    {
+     "uci": "h7h6",
+     "san": "h6",
+     "count": 14
+    },
+    {
+     "uci": "f7f6",
+     "san": "f6",
+     "count": 8
+    },
+    {
+     "uci": "d8c7",
+     "san": "Qc7",
+     "count": 7
+    },
+    {
+     "uci": "f7f5",
+     "san": "f5",
+     "count": 4
+    },
+    {
+     "uci": "d8b6",
+     "san": "Qb6",
+     "count": 2
+    },
+    {
+     "uci": "h7h5",
+     "san": "h5",
+     "count": 1
+    },
+    {
+     "uci": "a7a5",
+     "san": "a5",
+     "count": 0
+    },
+    {
+     "uci": "b7b5",
+     "san": "b5",
+     "count": 0
+    },
+    {
+     "uci": "b8a6",
+     "san": "Na6",
+     "count": 0
+    },
+    {
+     "uci": "c5c4",
+     "san": "c4",
+     "count": 0
+    },
+    {
+     "uci": "d8a5",
+     "san": "Qa5",
+     "count": 0
+    },
+    {
+     "uci": "g7g5",
+     "san": "g5",
+     "count": 0
+    },
+    {
+     "uci": "g8h6",
+     "san": "Nh6",
+     "count": 0
+    }
+   ]
+  },
+  "1. d4 Nf6 2. c4": {
+   "line": [
+    "d4",
+    "Nf6",
+    "c4"
+   ],
+   "fen": "rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+   "total": 1735,
+   "moves": [
+    {
+     "uci": "e7e6",
+     "san": "e6",
+     "count": 728
+    },
+    {
+     "uci": "g7g6",
+     "san": "g6",
+     "count": 425
+    },
+    {
+     "uci": "e7e5",
+     "san": "e5",
+     "count": 237
+    },
+    {
+     "uci": "d7d5",
+     "san": "d5",
+     "count": 127
+    },
+    {
+     "uci": "d7d6",
+     "san": "d6",
+     "count": 73
+    },
+    {
+     "uci": "c7c5",
+     "san": "c5",
+     "count": 66
+    },
+    {
+     "uci": "b7b6",
+     "san": "b6",
+     "count": 27
+    },
+    {
+     "uci": "b8c6",
+     "san": "Nc6",
+     "count": 18
+    },
+    {
+     "uci": "c7c6",
+     "san": "c6",
+     "count": 18
+    },
+    {
+     "uci": "f6e4",
+     "san": "Ne4",
+     "count": 5
+    },
+    {
+     "uci": "b7b5",
+     "san": "b5",
+     "count": 4
+    },
+    {
+     "uci": "h7h6",
+     "san": "h6",
+     "count": 4
+    },
+    {
+     "uci": "a7a5",
+     "san": "a5",
+     "count": 1
+    },
+    {
+     "uci": "f6g4",
+     "san": "Ng4",
+     "count": 1
+    },
+    {
+     "uci": "g7g5",
+     "san": "g5",
+     "count": 1
+    },
+    {
+     "uci": "a7a6",
+     "san": "a6",
+     "count": 0
+    },
+    {
+     "uci": "b8a6",
+     "san": "Na6",
+     "count": 0
+    },
+    {
+     "uci": "f6d5",
+     "san": "Nd5",
+     "count": 0
+    },
+    {
+     "uci": "f6g8",
+     "san": "Ng8",
+     "count": 0
+    },
+    {
+     "uci": "f6h5",
+     "san": "Nh5",
+     "count": 0
+    },
+    {
+     "uci": "h7h5",
+     "san": "h5",
+     "count": 0
+    },
+    {
+     "uci": "h8g8",
+     "san": "Rg8",
+     "count": 0
+    }
+   ]
+  },
+  "1. e4 e6 2. d4 d5": {
+   "line": [
+    "e4",
+    "e6",
+    "d4",
+    "d5"
+   ],
+   "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq - 0 3",
+   "total": 1796,
+   "moves": [
+    {
+     "uci": "e4e5",
+     "san": "e5",
+     "count": 713
+    },
+    {
+     "uci": "e4d5",
+     "san": "exd5",
+     "count": 573
+    },
+    {
+     "uci": "b1c3",
+     "san": "Nc3",
+     "count": 400
+    },
+    {
+     "uci": "b1d2",
+     "san": "Nd2",
+     "count": 62
+    },
+    {
+     "uci": "f1d3",
+     "san": "Bd3",
+     "count": 13
+    },
+    {
+     "uci": "c2c4",
+     "san": "c4",
+     "count": 12
+    },
+    {
+     "uci": "g1f3",
+     "san": "Nf3",
+     "count": 9
+    },
+    {
+     "uci": "f2f3",
+     "san": "f3",
+     "count": 8
+    },
+    {
+     "uci": "c2c3",
+     "san": "c3",
+     "count": 2
+    },
+    {
+     "uci": "c1g5",
+     "san": "Bg5",
+     "count": 1
+    },
+    {
+     "uci": "d1e2",
+     "san": "Qe2",
+     "count": 1
+    },
+    {
+     "uci": "f1b5",
+     "san": "Bb5+",
+     "count": 1
+    },
+    {
+     "uci": "g1e2",
+     "san": "Ne2",
+     "count": 1
+    },
+    {
+     "uci": "a2a3",
+     "san": "a3",
+     "count": 0
+    },
+    {
+     "uci": "a2a4",
+     "san": "a4",
+     "count": 0
+    },
+    {
+     "uci": "b1a3",
+     "san": "Na3",
+     "count": 0
+    },
+    {
+     "uci": "b2b3",
+     "san": "b3",
+     "count": 0
+    },
+    {
+     "uci": "b2b4",
+     "san": "b4",
+     "count": 0
+    },
+    {
+     "uci": "c1d2",
+     "san": "Bd2",
+     "count": 0
+    },
+    {
+     "uci": "c1e3",
+     "san": "Be3",
+     "count": 0
+    },
+    {
+     "uci": "c1f4",
+     "san": "Bf4",
+     "count": 0
+    },
+    {
+     "uci": "c1h6",
+     "san": "Bh6",
+     "count": 0
+    },
+    {
+     "uci": "d1d2",
+     "san": "Qd2",
+     "count": 0
+    },
+    {
+     "uci": "d1d3",
+     "san": "Qd3",
+     "count": 0
+    },
+    {
+     "uci": "d1f3",
+     "san": "Qf3",
+     "count": 0
+    },
+    {
+     "uci": "d1g4",
+     "san": "Qg4",
+     "count": 0
+    },
+    {
+     "uci": "d1h5",
+     "san": "Qh5",
+     "count": 0
+    },
+    {
+     "uci": "e1d2",
+     "san": "Kd2",
+     "count": 0
+    },
+    {
+     "uci": "e1e2",
+     "san": "Ke2",
+     "count": 0
+    },
+    {
+     "uci": "f1a6",
+     "san": "Ba6",
+     "count": 0
+    },
+    {
+     "uci": "f1c4",
+     "san": "Bc4",
+     "count": 0
+    },
+    {
+     "uci": "f1e2",
+     "san": "Be2",
+     "count": 0
+    },
+    {
+     "uci": "f2f4",
+     "san": "f4",
+     "count": 0
+    },
+    {
+     "uci": "g1h3",
+     "san": "Nh3",
+     "count": 0
+    },
+    {
+     "uci": "g2g3",
+     "san": "g3",
+     "count": 0
+    },
+    {
+     "uci": "g2g4",
+     "san": "g4",
+     "count": 0
+    },
+    {
+     "uci": "h2h3",
+     "san": "h3",
+     "count": 0
+    },
+    {
+     "uci": "h2h4",
+     "san": "h4",
+     "count": 0
+    }
+   ]
+  },
+  "1. e4 e5 2. Nf3": {
+   "line": [
+    "e4",
+    "e5",
+    "Nf3"
+   ],
+   "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+   "total": 18775,
+   "moves": [
+    {
+     "uci": "b8c6",
+     "san": "Nc6",
+     "count": 11003
+    },
+    {
+     "uci": "d7d6",
+     "san": "d6",
+     "count": 4315
+    },
+    {
+     "uci": "g8f6",
+     "san": "Nf6",
+     "count": 1476
+    },
+    {
+     "uci": "d8f6",
+     "san": "Qf6",
+     "count": 370
+    },
+    {
+     "uci": "d7d5",
+     "san": "d5",
+     "count": 343
+    },
+    {
+     "uci": "f8c5",
+     "san": "Bc5",
+     "count": 343
+    },
+    {
+     "uci": "f7f6",
+     "san": "f6",
+     "count": 304
+    },
+    {
+     "uci": "f7f5",
+     "san": "f5",
+     "count": 220
+    },
+    {
+     "uci": "f8d6",
+     "san": "Bd6",
+     "count": 159
+    },
+    {
+     "uci": "d8e7",
+     "san": "Qe7",
+     "count": 65
+    },
+    {
+     "uci": "b7b6",
+     "san": "b6",
+     "count": 34
+    },
+    {
+     "uci": "c7c6",
+     "san": "c6",
+     "count": 31
+    },
+    {
+     "uci": "g7g6",
+     "san": "g6",
+     "count": 16
+    },
+    {
+     "uci": "f8b4",
+     "san": "Bb4",
+     "count": 15
+    },
+    {
+     "uci": "c7c5",
+     "san": "c5",
+     "count": 14
+    },
+    {
+     "uci": "a7a6",
+     "san": "a6",
+     "count": 13
+    },
+    {
+     "uci": "f8e7",
+     "san": "Be7",
+     "count": 13
+    },
+    {
+     "uci": "h7h6",
+     "san": "h6",
+     "count": 8
+    },
+    {
+     "uci": "g7g5",
+     "san": "g5",
+     "count": 7
+    },
+    {
+     "uci": "g8h6",
+     "san": "Nh6",
+     "count": 7
+    },
+    {
+     "uci": "b8a6",
+     "san": "Na6",
+     "count": 4
+    },
+    {
+     "uci": "d8h4",
+     "san": "Qh4",
+     "count": 4
+    },
+    {
+     "uci": "g8e7",
+     "san": "Ne7",
+     "count": 3
+    },
+    {
+     "uci": "h7h5",
+     "san": "h5",
+     "count": 3
+    },
+    {
+     "uci": "a7a5",
+     "san": "a5",
+     "count": 2
+    },
+    {
+     "uci": "e8e7",
+     "san": "Ke7",
+     "count": 2
+    },
+    {
+     "uci": "b7b5",
+     "san": "b5",
+     "count": 1
+    },
+    {
+     "uci": "d8g5",
+     "san": "Qg5",
+     "count": 0
+    },
+    {
+     "uci": "f8a3",
+     "san": "Ba3",
+     "count": 0
+    }
+   ]
+  },
+  "1. e4 e5 2. Nf3 Nc6": {
+   "line": [
+    "e4",
+    "e5",
+    "Nf3",
+    "Nc6"
+   ],
+   "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+   "total": 10993,
+   "moves": [
+    {
+     "uci": "f1c4",
+     "san": "Bc4",
+     "count": 3761
+    },
+    {
+     "uci": "f1b5",
+     "san": "Bb5",
+     "count": 3413
+    },
+    {
+     "uci": "d2d4",
+     "san": "d4",
+     "count": 1770
+    },
+    {
+     "uci": "b1c3",
+     "san": "Nc3",
+     "count": 1057
+    },
+    {
+     "uci": "c2c3",
+     "san": "c3",
+     "count": 353
+    },
+    {
+     "uci": "a2a3",
+     "san": "a3",
+     "count": 142
+    },
+    {
+     "uci": "d2d3",
+     "san": "d3",
+     "count": 132
+    },
+    {
+     "uci": "b2b3",
+     "san": "b3",
+     "count": 119
+    },
+    {
+     "uci": "f1e2",
+     "san": "Be2",
+     "count": 86
+    },
+    {
+     "uci": "c2c4",
+     "san": "c4",
+     "count": 54
+    },
+    {
+     "uci": "g2g3",
+     "san": "g3",
+     "count": 45
+    },
+    {
+     "uci": "h2h3",
+     "san": "h3",
+     "count": 36
+    },
+    {
+     "uci": "f1d3",
+     "san": "Bd3",
+     "count": 7
+    },
+    {
+     "uci": "a2a4",
+     "san": "a4",
+     "count": 3
+    },
+    {
+     "uci": "b2b4",
+     "san": "b4",
+     "count": 3
+    },
+    {
+     "uci": "h2h4",
+     "san": "h4",
+     "count": 3
+    },
+    {
+     "uci": "b1a3",
+     "san": "Na3",
+     "count": 2
+    },
+    {
+     "uci": "f3e5",
+     "san": "Nxe5",
+     "count": 2
+    },
+    {
+     "uci": "g2g4",
+     "san": "g4",
+     "count": 2
+    },
+    {
+     "uci": "d1e2",
+     "san": "Qe2",
+     "count": 1
+    },
+    {
+     "uci": "f3d4",
+     "san": "Nd4",
+     "count": 1
+    },
+    {
+     "uci": "f3g5",
+     "san": "Ng5",
+     "count": 1
+    },
+    {
+     "uci": "e1e2",
+     "san": "Ke2",
+     "count": 0
+    },
+    {
+     "uci": "f1a6",
+     "san": "Ba6",
+     "count": 0
+    },
+    {
+     "uci": "f3g1",
+     "san": "Ng1",
+     "count": 0
+    },
+    {
+     "uci": "f3h4",
+     "san": "Nh4",
+     "count": 0
+    },
+    {
+     "uci": "h1g1",
+     "san": "Rg1",
+     "count": 0
+    }
+   ]
+  },
+  "1. e4 e5 2. Nf3 Nc6 3. Bc4": {
+   "line": [
+    "e4",
+    "e5",
+    "Nf3",
+    "Nc6",
+    "Bc4"
+   ],
+   "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+   "total": 3760,
+   "moves": [
+    {
+     "uci": "g8f6",
+     "san": "Nf6",
+     "count": 1091
+    },
+    {
+     "uci": "f8c5",
+     "san": "Bc5",
+     "count": 1056
+    },
+    {
+     "uci": "h7h6",
+     "san": "h6",
+     "count": 694
+    },
+    {
+     "uci": "d7d6",
+     "san": "d6",
+     "count": 376
+    },
+    {
+     "uci": "c6d4",
+     "san": "Nd4",
+     "count": 226
+    },
+    {
+     "uci": "a7a6",
+     "san": "a6",
+     "count": 66
+    },
+    {
+     "uci": "f8e7",
+     "san": "Be7",
+     "count": 47
+    },
+    {
+     "uci": "f7f6",
+     "san": "f6",
+     "count": 37
+    },
+    {
+     "uci": "g8h6",
+     "san": "Nh6",
+     "count": 23
+    },
+    {
+     "uci": "g7g5",
+     "san": "g5",
+     "count": 22
+    },
+    {
+     "uci": "d8f6",
+     "san": "Qf6",
+     "count": 21
+    },
+    {
+     "uci": "g8e7",
+     "san": "Nge7",
+     "count": 20
+    },
+    {
+     "uci": "f7f5",
+     "san": "f5",
+     "count": 18
+    },
+    {
+     "uci": "d7d5",
+     "san": "d5",
+     "count": 14
+    },
+    {
+     "uci": "f8d6",
+     "san": "Bd6",
+     "count": 11
+    },
+    {
+     "uci": "c6a5",
+     "san": "Na5",
+     "count": 9
+    },
+    {
+     "uci": "b7b6",
+     "san": "b6",
+     "count": 7
+    },
+    {
+     "uci": "f8b4",
+     "san": "Bb4",
+     "count": 7
+    },
+    {
+     "uci": "g7g6",
+     "san": "g6",
+     "count": 6
+    },
+    {
+     "uci": "d8e7",
+     "san": "Qe7",
+     "count": 5
+    },
+    {
+     "uci": "a7a5",
+     "san": "a5",
+     "count": 2
+    },
+    {
+     "uci": "b7b5",
+     "san": "b5",
+     "count": 1
+    },
+    {
+     "uci": "h7h5",
+     "san": "h5",
+     "count": 1
+    },
+    {
+     "uci": "a8b8",
+     "san": "Rb8",
+     "count": 0
+    },
+    {
+     "uci": "c6b4",
+     "san": "Nb4",
+     "count": 0
+    },
+    {
+     "uci": "c6b8",
+     "san": "Nb8",
+     "count": 0
+    },
+    {
+     "uci": "c6e7",
+     "san": "Nce7",
+     "count": 0
+    },
+    {
+     "uci": "d8g5",
+     "san": "Qg5",
+     "count": 0
+    },
+    {
+     "uci": "d8h4",
+     "san": "Qh4",
+     "count": 0
+    },
+    {
+     "uci": "e8e7",
+     "san": "Ke7",
+     "count": 0
+    },
+    {
+     "uci": "f8a3",
+     "san": "Ba3",
+     "count": 0
+    }
+   ]
+  },
+  "1. e4 e5 2. Nf3 Nc6 3. Bb5": {
+   "line": [
+    "e4",
+    "e5",
+    "Nf3",
+    "Nc6",
+    "Bb5"
+   ],
+   "fen": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+   "total": 3411,
+   "moves": [
+    {
+     "uci": "d7d6",
+     "san": "d6",
+     "count": 909
+    },
+    {
+     "uci": "a7a6",
+     "san": "a6",
+     "count": 836
+    },
+    {
+     "uci": "g8f6",
+     "san": "Nf6",
+     "count": 493
+    },
+    {
+     "uci": "f8c5",
+     "san": "Bc5",
+     "count": 368
+    },
+    {
+     "uci": "g8e7",
+     "san": "Nge7",
+     "count": 288
+    },
+    {
+     "uci": "c6d4",
+     "san": "Nd4",
+     "count": 171
+    },
+    {
+     "uci": "d8f6",
+     "san": "Qf6",
+     "count": 106
+    },
+    {
+     "uci": "f8d6",
+     "san": "Bd6",
+     "count": 96
+    },
+    {
+     "uci": "f7f6",
+     "san": "f6",
+     "count": 46
+    },
+    {
+     "uci": "f7f5",
+     "san": "f5",
+     "count": 24
+    },
+    {
+     "uci": "d7d5",
+     "san": "d5",
+     "count": 18
+    },
+    {
+     "uci": "d8e7",
+     "san": "Qe7",
+     "count": 12
+    },
+    {
+     "uci": "h7h6",
+     "san": "h6",
+     "count": 10
+    },
+    {
+     "uci": "b7b6",
+     "san": "b6",
+     "count": 7
+    },
+    {
+     "uci": "g7g6",
+     "san": "g6",
+     "count": 6
+    },
+    {
+     "uci": "c6b4",
+     "san": "Nb4",
+     "count": 5
+    },
+    {
+     "uci": "f8b4",
+     "san": "Bb4",
+     "count": 5
+    },
+    {
+     "uci": "c6e7",
+     "san": "Nce7",
+     "count": 4
+    },
+    {
+     "uci": "c6a5",
+     "san": "Na5",
+     "count": 2
+    },
+    {
+     "uci": "f8e7",
+     "san": "Be7",
+     "count": 2
+    },
+    {
+     "uci": "a7a5",
+     "san": "a5",
+     "count": 1
+    },
+    {
+     "uci": "g7g5",
+     "san": "g5",
+     "count": 1
+    },
+    {
+     "uci": "g8h6",
+     "san": "Nh6",
+     "count": 1
+    },
+    {
+     "uci": "a8b8",
+     "san": "Rb8",
+     "count": 0
+    },
+    {
+     "uci": "c6b8",
+     "san": "Nb8",
+     "count": 0
+    },
+    {
+     "uci": "d8g5",
+     "san": "Qg5",
+     "count": 0
+    },
+    {
+     "uci": "d8h4",
+     "san": "Qh4",
+     "count": 0
+    },
+    {
+     "uci": "e8e7",
+     "san": "Ke7",
+     "count": 0
+    },
+    {
+     "uci": "f8a3",
+     "san": "Ba3",
+     "count": 0
+    },
+    {
+     "uci": "h7h5",
+     "san": "h5",
+     "count": 0
+    }
+   ]
+  },
+  "1. e4 e5 2. Nf3 Nc6 3. d4": {
+   "line": [
+    "e4",
+    "e5",
+    "Nf3",
+    "Nc6",
+    "d4"
+   ],
+   "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/3PP3/5N2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
+   "total": 1769,
+   "moves": [
+    {
+     "uci": "e5d4",
+     "san": "exd4",
+     "count": 1285
+    },
+    {
+     "uci": "d7d6",
+     "san": "d6",
+     "count": 184
+    },
+    {
+     "uci": "g8f6",
+     "san": "Nf6",
+     "count": 62
+    },
+    {
+     "uci": "f7f6",
+     "san": "f6",
+     "count": 57
+    },
+    {
+     "uci": "d7d5",
+     "san": "d5",
+     "count": 50
+    },
+    {
+     "uci": "f8d6",
+     "san": "Bd6",
+     "count": 35
+    },
+    {
+     "uci": "c6d4",
+     "san": "Nxd4",
+     "count": 26
+    },
+    {
+     "uci": "d8f6",
+     "san": "Qf6",
+     "count": 24
+    },
+    {
+     "uci": "f8b4",
+     "san": "Bb4+",
+     "count": 14
+    },
+    {
+     "uci": "f7f5",
+     "san": "f5",
+     "count": 8
+    },
+    {
+     "uci": "h7h6",
+     "san": "h6",
+     "count": 7
+    },
+    {
+     "uci": "f8c5",
+     "san": "Bc5",
+     "count": 4
+    },
+    {
+     "uci": "g8e7",
+     "san": "Nge7",
+     "count": 4
+    },
+    {
+     "uci": "d8e7",
+     "san": "Qe7",
+     "count": 3
+    },
+    {
+     "uci": "a7a6",
+     "san": "a6",
+     "count": 2
+    },
+    {
+     "uci": "b7b6",
+     "san": "b6",
+     "count": 1
+    },
+    {
+     "uci": "c6e7",
+     "san": "Nce7",
+     "count": 1
+    },
+    {
+     "uci": "f8e7",
+     "san": "Be7",
+     "count": 1
+    },
+    {
+     "uci": "g7g6",
+     "san": "g6",
+     "count": 1
+    },
+    {
+     "uci": "a7a5",
+     "san": "a5",
+     "count": 0
+    },
+    {
+     "uci": "a8b8",
+     "san": "Rb8",
+     "count": 0
+    },
+    {
+     "uci": "b7b5",
+     "san": "b5",
+     "count": 0
+    },
+    {
+     "uci": "c6a5",
+     "san": "Na5",
+     "count": 0
+    },
+    {
+     "uci": "c6b4",
+     "san": "Nb4",
+     "count": 0
+    },
+    {
+     "uci": "c6b8",
+     "san": "Nb8",
+     "count": 0
+    },
+    {
+     "uci": "d8g5",
+     "san": "Qg5",
+     "count": 0
+    },
+    {
+     "uci": "d8h4",
+     "san": "Qh4",
+     "count": 0
+    },
+    {
+     "uci": "e8e7",
+     "san": "Ke7",
+     "count": 0
+    },
+    {
+     "uci": "f8a3",
+     "san": "Ba3",
+     "count": 0
+    },
+    {
+     "uci": "g7g5",
+     "san": "g5",
+     "count": 0
+    },
+    {
+     "uci": "g8h6",
+     "san": "Nh6",
+     "count": 0
+    },
+    {
+     "uci": "h7h5",
+     "san": "h5",
+     "count": 0
+    }
+   ]
+  },
+  "1. e4 e5 2. Nf3 Nf6": {
+   "line": [
+    "e4",
+    "e5",
+    "Nf3",
+    "Nf6"
+   ],
+   "fen": "rnbqkb1r/pppp1ppp/5n2/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+   "total": 1475,
+   "moves": [
+    {
+     "uci": "b1c3",
+     "san": "Nc3",
+     "count": 497
+    },
+    {
+     "uci": "f3e5",
+     "san": "Nxe5",
+     "count": 406
+    },
+    {
+     "uci": "f1c4",
+     "san": "Bc4",
+     "count": 218
+    },
+    {
+     "uci": "d2d4",
+     "san": "d4",
+     "count": 179
+    },
+    {
+     "uci": "d2d3",
+     "san": "d3",
+     "count": 128
+    },
+    {
+     "uci": "f1d3",
+     "san": "Bd3",
+     "count": 17
+    },
+    {
+     "uci": "d1e2",
+     "san": "Qe2",
+     "count": 8
+    },
+    {
+     "uci": "f3g5",
+     "san": "Ng5",
+     "count": 5
+    },
+    {
+     "uci": "b2b3",
+     "san": "b3",
+     "count": 4
+    },
+    {
+     "uci": "f1b5",
+     "san": "Bb5",
+     "count": 4
+    },
+    {
+     "uci": "f1e2",
+     "san": "Be2",
+     "count": 3
+    },
+    {
+     "uci": "a2a3",
+     "san": "a3",
+     "count": 2
+    },
+    {
+     "uci": "h2h3",
+     "san": "h3",
+     "count": 2
+    },
+    {
+     "uci": "c2c3",
+     "san": "c3",
+     "count": 1
+    },
+    {
+     "uci": "c2c4",
+     "san": "c4",
+     "count": 1
+    },
+    {
+     "uci": "a2a4",
+     "san": "a4",
+     "count": 0
+    },
+    {
+     "uci": "b1a3",
+     "san": "Na3",
+     "count": 0
+    },
+    {
+     "uci": "b2b4",
+     "san": "b4",
+     "count": 0
+    },
+    {
+     "uci": "e1e2",
+     "san": "Ke2",
+     "count": 0
+    },
+    {
+     "uci": "f1a6",
+     "san": "Ba6",
+     "count": 0
+    },
+    {
+     "uci": "f3d4",
+     "san": "Nd4",
+     "count": 0
+    },
+    {
+     "uci": "f3g1",
+     "san": "Ng1",
+     "count": 0
+    },
+    {
+     "uci": "f3h4",
+     "san": "Nh4",
+     "count": 0
+    },
+    {
+     "uci": "g2g3",
+     "san": "g3",
+     "count": 0
+    },
+    {
+     "uci": "g2g4",
+     "san": "g4",
+     "count": 0
+    },
+    {
+     "uci": "h1g1",
+     "san": "Rg1",
+     "count": 0
+    },
+    {
+     "uci": "h2h4",
+     "san": "h4",
+     "count": 0
+    }
+   ]
+  },
+  "1. d4 d5 2. c4 e6": {
+   "line": [
+    "d4",
+    "d5",
+    "c4",
+    "e6"
+   ],
+   "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+   "total": 1484,
+   "moves": [
+    {
+     "uci": "b1c3",
+     "san": "Nc3",
+     "count": 788
+    },
+    {
+     "uci": "g1f3",
+     "san": "Nf3",
+     "count": 201
+    },
+    {
+     "uci": "e2e3",
+     "san": "e3",
+     "count": 172
+    },
+    {
+     "uci": "a2a3",
+     "san": "a3",
+     "count": 113
+    },
+    {
+     "uci": "c4d5",
+     "san": "cxd5",
+     "count": 93
+    },
+    {
+     "uci": "c4c5",
+     "san": "c5",
+     "count": 65
+    },
+    {
+     "uci": "c1f4",
+     "san": "Bf4",
+     "count": 22
+    },
+    {
+     "uci": "g2g3",
+     "san": "g3",
+     "count": 17
+    },
+    {
+     "uci": "g1h3",
+     "san": "Nh3",
+     "count": 5
+    },
+    {
+     "uci": "e2e4",
+     "san": "e4",
+     "count": 3
+    },
+    {
+     "uci": "h2h3",
+     "san": "h3",
+     "count": 2
+    },
+    {
+     "uci": "b2b3",
+     "san": "b3",
+     "count": 1
+    },
+    {
+     "uci": "c1d2",
+     "san": "Bd2",
+     "count": 1
+    },
+    {
+     "uci": "h2h4",
+     "san": "h4",
+     "count": 1
+    },
+    {
+     "uci": "a2a4",
+     "san": "a4",
+     "count": 0
+    },
+    {
+     "uci": "b1a3",
+     "san": "Na3",
+     "count": 0
+    },
+    {
+     "uci": "b1d2",
+     "san": "Nd2",
+     "count": 0
+    },
+    {
+     "uci": "b2b4",
+     "san": "b4",
+     "count": 0
+    },
+    {
+     "uci": "c1e3",
+     "san": "Be3",
+     "count": 0
+    },
+    {
+     "uci": "c1g5",
+     "san": "Bg5",
+     "count": 0
+    },
+    {
+     "uci": "c1h6",
+     "san": "Bh6",
+     "count": 0
+    },
+    {
+     "uci": "d1a4",
+     "san": "Qa4+",
+     "count": 0
+    },
+    {
+     "uci": "d1b3",
+     "san": "Qb3",
+     "count": 0
+    },
+    {
+     "uci": "d1c2",
+     "san": "Qc2",
+     "count": 0
+    },
+    {
+     "uci": "d1d2",
+     "san": "Qd2",
+     "count": 0
+    },
+    {
+     "uci": "d1d3",
+     "san": "Qd3",
+     "count": 0
+    },
+    {
+     "uci": "e1d2",
+     "san": "Kd2",
+     "count": 0
+    },
+    {
+     "uci": "f2f3",
+     "san": "f3",
+     "count": 0
+    },
+    {
+     "uci": "f2f4",
+     "san": "f4",
+     "count": 0
+    },
+    {
+     "uci": "g2g4",
+     "san": "g4",
+     "count": 0
+    }
+   ]
+  },
+  "1. d4 d5 2. c4 c6": {
+   "line": [
+    "d4",
+    "d5",
+    "c4",
+    "c6"
+   ],
+   "fen": "rnbqkbnr/pp2pppp/2p5/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+   "total": 1037,
+   "moves": [
+    {
+     "uci": "b1c3",
+     "san": "Nc3",
+     "count": 600
+    },
+    {
+     "uci": "e2e3",
+     "san": "e3",
+     "count": 129
+    },
+    {
+     "uci": "g1f3",
+     "san": "Nf3",
+     "count": 96
+    },
+    {
+     "uci": "c4d5",
+     "san": "cxd5",
+     "count": 80
+    },
+    {
+     "uci": "c4c5",
+     "san": "c5",
+     "count": 63
+    },
+    {
+     "uci": "c1f4",
+     "san": "Bf4",
+     "count": 19
+    },
+    {
+     "uci": "h2h3",
+     "san": "h3",
+     "count": 19
+    },
+    {
+     "uci": "a2a3",
+     "san": "a3",
+     "count": 13
+    },
+    {
+     "uci": "b2b4",
+     "san": "b4",
+     "count": 5
+    },
+    {
+     "uci": "g2g3",
+     "san": "g3",
+     "count": 4
+    },
+    {
+     "uci": "b2b3",
+     "san": "b3",
+     "count": 2
+    },
+    {
+     "uci": "g1h3",
+     "san": "Nh3",
+     "count": 2
+    },
+    {
+     "uci": "a2a4",
+     "san": "a4",
+     "count": 1
+    },
+    {
+     "uci": "d1a4",
+     "san": "Qa4",
+     "count": 1
+    },
+    {
+     "uci": "d1c2",
+     "san": "Qc2",
+     "count": 1
+    },
+    {
+     "uci": "e2e4",
+     "san": "e4",
+     "count": 1
+    },
+    {
+     "uci": "h2h4",
+     "san": "h4",
+     "count": 1
+    },
+    {
+     "uci": "b1a3",
+     "san": "Na3",
+     "count": 0
+    },
+    {
+     "uci": "b1d2",
+     "san": "Nd2",
+     "count": 0
+    },
+    {
+     "uci": "c1d2",
+     "san": "Bd2",
+     "count": 0
+    },
+    {
+     "uci": "c1e3",
+     "san": "Be3",
+     "count": 0
+    },
+    {
+     "uci": "c1g5",
+     "san": "Bg5",
+     "count": 0
+    },
+    {
+     "uci": "c1h6",
+     "san": "Bh6",
+     "count": 0
+    },
+    {
+     "uci": "d1b3",
+     "san": "Qb3",
+     "count": 0
+    },
+    {
+     "uci": "d1d2",
+     "san": "Qd2",
+     "count": 0
+    },
+    {
+     "uci": "d1d3",
+     "san": "Qd3",
+     "count": 0
+    },
+    {
+     "uci": "e1d2",
+     "san": "Kd2",
+     "count": 0
+    },
+    {
+     "uci": "f2f3",
+     "san": "f3",
+     "count": 0
+    },
+    {
+     "uci": "f2f4",
+     "san": "f4",
+     "count": 0
+    },
+    {
+     "uci": "g2g4",
+     "san": "g4",
+     "count": 0
+    }
+   ]
+  },
+  "1. e4 e5 2. Qh5": {
+   "line": [
+    "e4",
+    "e5",
+    "Qh5"
+   ],
+   "fen": "rnbqkbnr/pppp1ppp/8/4p2Q/4P3/8/PPPP1PPP/RNB1KBNR b KQkq - 1 2",
+   "total": 1549,
+   "moves": [
+    {
+     "uci": "b8c6",
+     "san": "Nc6",
+     "count": 739
+    },
+    {
+     "uci": "d7d6",
+     "san": "d6",
+     "count": 261
+    },
+    {
+     "uci": "g8f6",
+     "san": "Nf6",
+     "count": 211
+    },
+    {
+     "uci": "d8f6",
+     "san": "Qf6",
+     "count": 159
+    },
+    {
+     "uci": "d8e7",
+     "san": "Qe7",
+     "count": 66
+    },
+    {
+     "uci": "g7g6",
+     "san": "g6",
+     "count": 63
+    },
+    {
+     "uci": "f8c5",
+     "san": "Bc5",
+     "count": 13
+    },
+    {
+     "uci": "d7d5",
+     "san": "d5",
+     "count": 11
+    },
+    {
+     "uci": "g8h6",
+     "san": "Nh6",
+     "count": 9
+    },
+    {
+     "uci": "f8d6",
+     "san": "Bd6",
+     "count": 8
+    },
+    {
+     "uci": "f8e7",
+     "san": "Be7",
+     "count": 4
+    },
+    {
+     "uci": "a7a6",
+     "san": "a6",
+     "count": 1
+    },
+    {
+     "uci": "c7c6",
+     "san": "c6",
+     "count": 1
+    },
+    {
+     "uci": "f8b4",
+     "san": "Bb4",
+     "count": 1
+    },
+    {
+     "uci": "g8e7",
+     "san": "Ne7",
+     "count": 1
+    },
+    {
+     "uci": "h7h6",
+     "san": "h6",
+     "count": 1
+    },
+    {
+     "uci": "a7a5",
+     "san": "a5",
+     "count": 0
+    },
+    {
+     "uci": "b7b5",
+     "san": "b5",
+     "count": 0
+    },
+    {
+     "uci": "b7b6",
+     "san": "b6",
+     "count": 0
+    },
+    {
+     "uci": "b8a6",
+     "san": "Na6",
+     "count": 0
+    },
+    {
+     "uci": "c7c5",
+     "san": "c5",
+     "count": 0
+    },
+    {
+     "uci": "d8g5",
+     "san": "Qg5",
+     "count": 0
+    },
+    {
+     "uci": "d8h4",
+     "san": "Qh4",
+     "count": 0
+    },
+    {
+     "uci": "e8e7",
+     "san": "Ke7",
+     "count": 0
+    },
+    {
+     "uci": "f8a3",
+     "san": "Ba3",
+     "count": 0
+    },
+    {
+     "uci": "g7g5",
+     "san": "g5",
+     "count": 0
+    }
+   ]
+  },
+  "1. e4 d5 2. exd5 Qxd5": {
+   "line": [
+    "e4",
+    "d5",
+    "exd5",
+    "Qxd5"
+   ],
+   "fen": "rnb1kbnr/ppp1pppp/8/3q4/8/8/PPPP1PPP/RNBQKBNR w KQkq - 0 3",
+   "total": 3017,
+   "moves": [
+    {
+     "uci": "b1c3",
+     "san": "Nc3",
+     "count": 2271
+    },
+    {
+     "uci": "g1f3",
+     "san": "Nf3",
+     "count": 274
+    },
+    {
+     "uci": "d2d4",
+     "san": "d4",
+     "count": 268
+    },
+    {
+     "uci": "d1f3",
+     "san": "Qf3",
+     "count": 68
+    },
+    {
+     "uci": "c2c4",
+     "san": "c4",
+     "count": 65
+    },
+    {
+     "uci": "d2d3",
+     "san": "d3",
+     "count": 27
+    },
+    {
+     "uci": "b2b3",
+     "san": "b3",
+     "count": 10
+    },
+    {
+     "uci": "d1e2",
+     "san": "Qe2",
+     "count": 10
+    },
+    {
+     "uci": "h2h3",
+     "san": "h3",
+     "count": 7
+    },
+    {
+     "uci": "g1e2",
+     "san": "Ne2",
+     "count": 4
+    },
+    {
+     "uci": "b1a3",
+     "san": "Na3",
+     "count": 3
+    },
+    {
+     "uci": "f1e2",
+     "san": "Be2",
+     "count": 3
+    },
+    {
+     "uci": "a2a3",
+     "san": "a3",
+     "count": 1
+    },
+    {
+     "uci": "c2c3",
+     "san": "c3",
+     "count": 1
+    },
+    {
+     "uci": "f1b5",
+     "san": "Bb5+",
+     "count": 1
+    },
+    {
+     "uci": "f1d3",
+     "san": "Bd3",
+     "count": 1
+    },
+    {
+     "uci": "f2f3",
+     "san": "f3",
+     "count": 1
+    },
+    {
+     "uci": "f2f4",
+     "san": "f4",
+     "count": 1
+    },
+    {
+     "uci": "h2h4",
+     "san": "h4",
+     "count": 1
+    },
+    {
+     "uci": "a2a4",
+     "san": "a4",
+     "count": 0
+    },
+    {
+     "uci": "b2b4",
+     "san": "b4",
+     "count": 0
+    },
+    {
+     "uci": "d1g4",
+     "san": "Qg4",
+     "count": 0
+    },
+    {
+     "uci": "d1h5",
+     "san": "Qh5",
+     "count": 0
+    },
+    {
+     "uci": "e1e2",
+     "san": "Ke2",
+     "count": 0
+    },
+    {
+     "uci": "f1a6",
+     "san": "Ba6",
+     "count": 0
+    },
+    {
+     "uci": "f1c4",
+     "san": "Bc4",
+     "count": 0
+    },
+    {
+     "uci": "g1h3",
+     "san": "Nh3",
+     "count": 0
+    },
+    {
+     "uci": "g2g3",
+     "san": "g3",
+     "count": 0
+    },
+    {
+     "uci": "g2g4",
+     "san": "g4",
+     "count": 0
+    }
+   ]
+  }
+ }
+}
