@@ -18,13 +18,8 @@ import type { AuthoredMove, AuthoredText, OpeningSource } from "../data/authorin
 import { visionQuestions } from "../data/authoring/vision";
 import { satisfies } from "../lib/chess/conditions";
 import { legalMoves, toUci } from "../lib/chess/moves";
-import { bestScore, isQualityMove } from "../lib/chess/quality";
 import { validateContent } from "../lib/questions/validate";
-import {
-  CURRENT_SCORING_VERSION,
-  MAX_QUALITY_LOSS_CP,
-  MIN_REFERENCE_GAMES,
-} from "../lib/scoring/config";
+import { CURRENT_SCORING_VERSION, MIN_REFERENCE_GAMES } from "../lib/scoring/config";
 import { scoringConfig, tierForFrequency } from "../lib/scoring/score";
 import { normalizeAnswer } from "../lib/validation/normalize";
 import {
@@ -41,14 +36,12 @@ import {
   readJson,
   writeJson,
   writeText,
-  type EvaluationFixture,
   type FrequencyFixture,
   type OpeningsFixture,
 } from "./lib";
 
 const openingRows = readJson<OpeningsFixture>(path.join(FIXTURES, "openings.json")).rows;
 const frequencies = readJson<FrequencyFixture>(path.join(FIXTURES, "move-frequencies.json"));
-const evaluations = readJson<EvaluationFixture>(path.join(FIXTURES, "engine-evaluations.json"));
 const scoring = scoringConfig(CURRENT_SCORING_VERSION);
 
 // ---------------------------------------------------------------- openings
@@ -323,22 +316,10 @@ function buildMove(q: AuthoredMove): MoveQuestion {
     qualifying = legal.filter((m) => satisfies(m, condition));
   } else if (q.rule.type === "any") {
     validation = { mode: "ANY_LEGAL_MOVE" };
-  } else if (q.rule.type === "listed") {
-    validation = { mode: "LISTED_MOVES" };
-    qualifying = legal.filter((m) => q.ranked!.includes(m.san));
   } else {
-    const evaluated = evaluations.positions[line!];
-    if (!evaluated || evaluated.fen !== fen) throw new Error(`${q.id}: run content:evaluate first`);
-    const best = bestScore(Object.values(evaluated.evaluations));
-    qualifying = legal.filter((m) =>
-      isQualityMove(best, evaluated.evaluations[toUci(m)]!, MAX_QUALITY_LOSS_CP),
-    );
-    validation = {
-      mode: "QUALITY_FILTERED_MOVE",
-      maxLossCp: MAX_QUALITY_LOSS_CP,
-      engine: evaluations.engine,
-      evaluations: evaluated.evaluations,
-    };
+    const listed = q.rule.moves ?? q.ranked!;
+    validation = { mode: "LISTED_MOVES" };
+    qualifying = legal.filter((m) => listed.includes(m.san));
   }
 
   const reference = q.ranked ? undefined : frequencies.positions[line ?? ""];
@@ -406,9 +387,12 @@ const text = [
   ...knowledge,
   ...visionQuestions,
 ];
-const { rotation, unused } = buildRotation([...text, ...moves]);
-const scheduled = new Set(rotation.flatMap((day) => day.questionIds));
 const questions = [...text.map(buildText), ...moves.map(buildMove)];
+const { rotation, unused } = buildRotation(
+  [...text, ...moves],
+  new Map(questions.map((q) => [q.id, q.answers.length])),
+);
+const scheduled = new Set(rotation.flatMap((day) => day.questionIds));
 
 if (flag("report")) {
   for (const q of questions) {

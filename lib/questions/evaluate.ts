@@ -2,7 +2,6 @@ import { TIERS, type AcceptedAnswer, type MoveQuestion, type Question } from "@/
 import { satisfies } from "@/lib/chess/conditions";
 import { looksLikeMove, readMoves, toUci } from "@/lib/chess/moves";
 import type { Move } from "chess.js";
-import { bestScore, isQualityMove } from "@/lib/chess/quality";
 import { matchTextAnswer } from "@/lib/validation/match";
 
 export type Verdict =
@@ -38,10 +37,5 @@ function acceptedMove(question: MoveQuestion, move: Move): AcceptedAnswer | unde
   const uci = toUci(move);
   const { validation } = question;
   if (validation.mode === "CONDITION" && !satisfies(move, validation.condition)) return;
-  if (validation.mode === "QUALITY_FILTERED_MOVE") {
-    const played = validation.evaluations[uci];
-    const best = bestScore(Object.values(validation.evaluations));
-    if (!played || !isQualityMove(best, played, validation.maxLossCp)) return;
-  }
   return question.answers.find((a) => a.key === uci);
 }

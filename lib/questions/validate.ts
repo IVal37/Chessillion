@@ -1,10 +1,11 @@
 import { bankSchema, rotationSchema, type Question, type Rotation } from "@/types/content";
 import { legalMoves, toUci } from "@/lib/chess/moves";
 import { satisfies } from "@/lib/chess/conditions";
-import { bestScore, isQualityMove } from "@/lib/chess/quality";
 import {
   CURRENT_SCORING_VERSION,
+  MIN_ANSWERS,
   MIN_REFERENCE_GAMES,
+  PLAYED_ONCE,
   QUESTIONS_PER_CHALLENGE,
 } from "@/lib/scoring/config";
 import { scoringConfig, tierForFrequency } from "@/lib/scoring/score";
@@ -69,16 +70,9 @@ export function questionProblems(question: Question): string[] {
     problems.push("the picture shows a different position");
 
   const { validation } = question;
-  const evaluations = validation.mode === "QUALITY_FILTERED_MOVE" ? validation.evaluations : null;
-  const best = evaluations && bestScore(Object.values(evaluations));
   const expected = legalMoves(question.fen).filter((move) => {
     if (validation.mode === "LISTED_MOVES") return keys.has(toUci(move));
     if (validation.mode === "CONDITION") return satisfies(move, validation.condition);
-    if (validation.mode === "QUALITY_FILTERED_MOVE") {
-      const score = evaluations?.[toUci(move)];
-      if (!score) problems.push(`${move.san} has no engine evaluation`);
-      return score && best ? isQualityMove(best, score, validation.maxLossCp) : false;
-    }
     return true;
   });
   const expectedKeys = new Set(expected.map(toUci));
@@ -98,6 +92,10 @@ export function validateContent(
   const problems = questions.flatMap((q) => questionProblems(q).map((p) => `${q.id}: ${p}`));
   const byId = new Map(questions.map((q) => [q.id, q]));
   if (byId.size !== questions.length) problems.push("question ids are not unique");
+  const past = new Set(rotation.slice(0, PLAYED_ONCE).flatMap((day) => day.questionIds));
+  for (const q of questions)
+    if (q.answers.length < MIN_ANSWERS && !past.has(q.id))
+      problems.push(`${q.id}: only ${q.answers.length} answers, and ${MIN_ANSWERS} are needed`);
   const used = new Set<string>();
   for (const { slot, questionIds } of rotation) {
     if (questionIds.length !== QUESTIONS_PER_CHALLENGE) problems.push(`slot ${slot}: wrong length`);

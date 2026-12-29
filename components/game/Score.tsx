@@ -33,7 +33,7 @@ export function Score({
 
   const shown = popped ? (reduced ? before + earned : counted) : before;
   return (
-    <div className="flex items-baseline gap-x-3 font-display leading-none tabular-nums lining-nums lg:gap-x-6">
+    <div className="flex items-baseline gap-x-3 pixel-shadow font-display leading-none tabular-nums lining-nums lg:gap-x-6">
       <p className="text-5xl lg:text-7xl">
         <span className="sr-only">Score {formatPoints(popped ? before + earned : before)}</span>
         <span aria-hidden data-testid="score">
@@ -43,7 +43,7 @@ export function Score({
       {/* The empty character holds the line's height, so nothing below moves when the points pop. */}
       <p
         role="status"
-        className="text-6xl text-gold before:content-['\200b'] lg:text-8xl"
+        className="points-shadow text-6xl text-[#ffc651] before:content-['\200b'] lg:text-8xl"
         data-testid="points"
       >
         {popped && (

@@ -57,9 +57,10 @@ export const next = (page: Page) =>
   page.getByRole("button", { name: /Next question|See your results/ });
 
 export async function begin(page: Page) {
-  await page.goto("/play");
-  await page.getByRole("button", { name: "Begin" }).click();
-  await expect(game(page)).toHaveAttribute("data-state", "QUESTION_ACTIVE");
+  await page.goto("/");
+  await page.getByRole("link", { name: /Start today/ }).click();
+  // The pawn walks through the gate first.
+  await expect(game(page)).toHaveAttribute("data-state", "QUESTION_ACTIVE", { timeout: 10_000 });
 }
 
 export async function answerText(page: Page, answer: string) {
@@ -84,7 +85,7 @@ export async function missAll(page: Page, questions: number) {
     await expect(game(page)).toHaveAttribute("data-state", "QUESTION_ACTIVE");
     await advanceServer(page.context(), 60_000);
     await page.reload();
-    const resume = page.getByRole("button", { name: "Continue" });
+    const resume = page.getByRole("link", { name: /Continue today/ });
     await expect(resume.or(page.getByTestId("total"))).toBeVisible();
     if (await resume.isVisible()) await resume.click();
   }

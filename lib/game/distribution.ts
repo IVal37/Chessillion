@@ -11,7 +11,7 @@ export const scorePosition = (score: number) => score / MAX_DISTANCE;
  * `npm run scores:estimate` to simulated players with real ratings. How they answer is assumed, so
  * everything derived from it is flagged `estimated`.
  */
-export const MODEL = { mean: scorePosition(74), sd: scorePosition(51) };
+export const MODEL = { mean: scorePosition(77), sd: scorePosition(51) };
 /** How far each real score is smoothed when drawn. */
 const SMOOTHING = scorePosition(12);
 /** The curve is drawn every five points, the smallest difference between two scores. */

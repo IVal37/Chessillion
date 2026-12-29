@@ -4,7 +4,7 @@ A daily chess knowledge game. Everyone gets the same five questions, and the rar
 
 **Play it: https://ival37.github.io/Chessillion/**
 
-Every question is typed into one answer box, including moves (`Nf3` or "knight to f3"). A wrong answer is marked wrong and can be retried until the 25 seconds run out; the first accepted answer counts. Questions about a set-up position show a still picture of it. The **?** button explains chess notation.
+Every question is typed into one answer box, including moves (`Nf3` or "knight to f3"). A wrong answer is marked wrong and can be retried until the 25 seconds run out; the first accepted answer counts. Whatever is still in the box when time runs out is sent as one last guess. Questions about a set-up position show a still picture of it. The **?** button explains chess notation.
 
 ## Quick start
 
@@ -92,13 +92,13 @@ If a day has no published challenge, the first request publishes that day's sche
 
 ## Daily challenges and content
 
-The day changes at midnight in each player's own time zone. With a server, the browser sends its zone with every request and the server works out the date from its own clock, so changing a device's clock does nothing there. Changing its time zone can open a day at most as early as it begins somewhere in the world. Challenge #1 is `FIRST_CHALLENGE_DATE` in `lib/game/daily.ts`. The bank has 255 questions: 47 complete days, after which the rotation repeats, and 20 in reserve.
+The day changes at midnight in each player's own time zone. With a server, the browser sends its zone with every request and the server works out the date from its own clock, so changing a device's clock does nothing there. Changing its time zone can open a day at most as early as it begins somewhere in the world. Challenge #1 is `FIRST_CHALLENGE_DATE` in `lib/game/daily.ts`. The bank has 243 questions: 47 complete days and 8 questions in reserve. The first three days were played before questions needed ten answers. They run once, and the other 44 repeat.
 
 **The primary design rule:** someone new to chess must be able to give at least one accepted answer to every question. The build refuses a question without an easy answer. [AGENTS.md](AGENTS.md) has the details.
 
 ```
 data/authoring/   questions, aliases and best-known-first lists, written by hand
-data/fixtures/    snapshots: players, ratings, glossary, opening names, move counts, evaluations
+data/fixtures/    snapshots: players, ratings, glossary, opening names, move counts
         ↓  npm run content:build
 data/questions/bank.json, data/challenges/rotation.json   (validated and frozen)
         ↓  npm run content:publish
@@ -111,24 +111,16 @@ Supabase          (immutable once published)
 | `npm run content:openings` | Snapshots the Lichess opening names |
 | `npm run content:games` | Counts moves in a complete month of Lichess games |
 | `npm run content:explorer` | Same, from the Opening Explorer (needs `LICHESS_TOKEN`) |
-| `npm run content:evaluate` | Evaluates every legal move with Stockfish |
 | `npm run content:build` | Builds and validates the bank. Add `-- --report` to review every tier |
 | `npm run content:validate` | Checks the committed bank |
 | `npm run content:preview -- --date 2027-01-05` | Prints a day with its answer key |
 | `npm run content:publish -- --days 14` | Publishes ahead. Add `--dry-run` to look first |
 | `npm run content:seed` | Regenerates `supabase/seed.sql` |
-| `npm run art:title` | Redraws the title screen's pixel art in `app/title` |
+| `npm run art:title` | Redraws the title screen and the gate close up in `app/title` |
+| `npm run art:climb` | Redraws the board, pieces and sky of the climb in `app/climb` |
+| `npm run art:hall` | Redraws the hall where questions are asked, in `app/hall` |
 
-**Adding questions.** Edit `data/authoring/` and run `content:build`. `rotation.ts` deals the questions into days by itself, so adding one can reshuffle days that are not published yet. The build fails if a qualifying move has no rarity, a question has no easy answer, or a question appears twice. A short name that fits two people goes to the better-known one. Publishing changed content creates a new question version; published days keep the old one.
-
-**Running Stockfish.** Use a native binary, or the WebAssembly build:
-
-```bash
-npm install --no-save stockfish@19.0.2
-STOCKFISH_PATH=node_modules/stockfish/bin/stockfish-19-lite-single.js npm run content:evaluate
-```
-
-In PowerShell, set it first: `$env:STOCKFISH_PATH = "node_modules/stockfish/bin/stockfish-19-lite-single.js"`. Stockfish is never needed to run the app.
+**Adding questions.** Edit `data/authoring/` and run `content:build`. `rotation.ts` deals the questions into days by itself, so adding one can reshuffle every day that is not listed in its `PLAYED`. Before rebuilding, add the days that have begun to `PLAYED` and raise `PLAYED_ONCE` to match, because saved games look their questions up by day. The build fails if a question has fewer than ten answers, a qualifying move has no rarity, a question has no easy answer, or a question appears twice. A short name that fits two people goes to the better-known one. Publishing changed content creates a new question version; published days keep the old one.
 
 ### How rarity is decided
 
@@ -143,15 +135,14 @@ In PowerShell, set it first: `$env:STOCKFISH_PATH = "node_modules/stockfish/bin/
 
 Every question starts again from nothing. The day's score is the sum of the five.
 
-- **Measured (40 questions).** Shares come from 121,332 rated Lichess games played in January 2013. The whole month was counted, so a move that never appears really was never played. The share is of the games in which a qualifying move was played, matched by exact move order.
-- **Curated (215 questions).** Editorial judgement. Answers are listed best known first and split into pieces by position. Players outside the hand-ordered list follow by how many Wikipedia editions cover them. How to play says so.
-- **Strong-move questions.** A move must also be within 100 centipawns of the best one (Stockfish 19 Lite, depth 16).
+- **Measured (22 questions).** Shares come from 121,332 rated Lichess games played in January 2013. The whole month was counted, so a move that never appears really was never played. The share is of the games in which a qualifying move was played, matched by exact move order.
+- **Curated (221 questions).** Editorial judgement. Answers are listed best known first and split into pieces by position. Players outside the hand-ordered list follow by how many Wikipedia editions cover them. How to play says so.
 
 Thresholds live in `lib/scoring/config.ts` and are versioned. Each challenge records the version it was published with. Answers are counted anonymously in `aggregate_answer_statistics` for future use, and never affect a live challenge.
 
 ### The score distribution
 
-The results page shows where a score landed among everyone who finished that day. Until 100 people have finished, there is too little data, so it draws a normal curve (mean 74, standard deviation 51) and labels it **Estimated**. After that it uses the real scores. Both numbers are in `lib/game/distribution.ts`.
+The results page shows where a score landed among everyone who finished that day. Until 100 people have finished, there is too little data, so it draws a normal curve (mean 77, standard deviation 51) and labels it **Estimated**. After that it uses the real scores. Both numbers are in `lib/game/distribution.ts`.
 
 The curve comes from `npm run scores:estimate`, which has 60,000 simulated players each play a day from the rotation. Their ratings follow a random sample of 399 Chess.com rapid ratings (`data/fixtures/player-ratings.json`). Which answers a player of a given rating would know is an assumption, set in `MODEL` in `scripts/estimate-scores.ts`. Run it again after changing the questions or the points.
 
@@ -178,7 +169,7 @@ components/            game, progression (isometric board), leaderboard, layout
 lib/game/              rules: service, state machine, daily schedule, statistics, sharing
 lib/questions/         judging answers, validating content, scheduling
 lib/validation/        text normalisation and matching
-lib/chess/             legality, conditions, engine-quality rules
+lib/chess/             legality and conditions
 lib/scoring/           tiers and points
 lib/repositories/      storage interface with local and Supabase adapters
 lib/server/            configuration, identity, rate limits, route wrapper
@@ -199,7 +190,7 @@ None of this holds on GitHub Pages, where there is no server.
 - Guests can clear their browser and play again. Any game without mandatory accounts has this limit; rate limits only slow it down.
 - The reference games are from 2013 and include all ratings, so frequencies reflect that period.
 - Curated catalogs can miss valid answers. Players can report them from the results page; reports are stored in `answer_reports` for review.
-- After 47 days the questions repeat until more are added.
+- After 47 days the questions repeat, from day four on, until more are added.
 - Player facts are a snapshot from late December 2026. Champions, ratings and new grandmasters need a refresh now and then. `peak-ratings.json` and `glossary.json` were extracted once and have no import script.
 - Display names are checked for format, not for offensive words.
 
@@ -213,7 +204,6 @@ Multiplayer is designed but not built. See [MULTIPLAYER.md](MULTIPLAYER.md).
 | --- | --- | --- |
 | [lichess-org/chess-openings](https://github.com/lichess-org/chess-openings) | Opening names | CC0 1.0 |
 | [Lichess open database](https://database.lichess.org) | Move frequencies | CC0 1.0 |
-| [Stockfish](https://stockfishchess.org) | Offline evaluation; not distributed here | GPL-3.0 |
 | [chess.js](https://github.com/jhlywa/chess.js) | Rules of chess | BSD-2-Clause |
 | Jersey 15, Libre Caslon, Hanken Grotesk (via Fontsource) | Typefaces, self-hosted | OFL 1.1 |
 | Wikipedia: [grandmasters](https://en.wikipedia.org/wiki/List_of_chess_grandmasters), [peak ratings](https://en.wikipedia.org/wiki/List_of_chess_players_by_peak_FIDE_rating), [glossary](https://en.wikipedia.org/wiki/Glossary_of_chess) | Player facts and chess terms | CC BY-SA 4.0 |

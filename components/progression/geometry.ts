@@ -1,10 +1,9 @@
 import { TIERS } from "@/types/content";
 
-/** Half-extents of one tile's diamond, and how thick the board looks. */
-const HALF_W = 40;
-const HALF_H = 23;
-const THICKNESS = 15;
-
+/**
+ * The climb's board, seen from above at an angle. Lengths are in tiles: one unit is half a tile's
+ * width, and a tile is half as tall as it is wide. The style sheet decides how large that is.
+ */
 const PATH_LANE = 2;
 const LANES = 5;
 const FIRST_ROW = -4;
@@ -14,11 +13,13 @@ export type Point = { x: number; y: number };
 
 /** Rows run up and to the right along the climb; lanes run down and to the right. */
 const tileCenter = (row: number, lane: number): Point => ({
-  x: (row + lane) * HALF_W,
-  y: (lane - row) * HALF_H,
+  x: row + lane,
+  y: (lane - row) / 2,
 });
 /** Step 0 is the start; steps 1 to 6 are the pieces in order. */
 export const stepCenter = (step: number): Point => tileCenter(step, PATH_LANE);
+export const isStep = (row: number, lane: number) =>
+  lane === PATH_LANE && row >= 1 && row <= TIERS.length;
 
 /** A few loose tiles outside the main lanes soften the edge, so it reads as a place and not a bar. */
 const OUTLIERS: [number, number][] = [
@@ -34,41 +35,17 @@ const OUTLIERS: [number, number][] = [
 /** Missing corners at both ends of the board. */
 const GAPS = new Set(["-4,0", "-4,4", "-4,3", "-3,4", "0,4", "10,0", "10,1", "10,4", "9,0"]);
 
-const tiles = new Map<string, [number, number]>();
-for (let row = FIRST_ROW; row <= LAST_ROW; row++) {
-  for (let lane = 0; lane < LANES; lane++)
-    if (!GAPS.has(`${row},${lane}`)) tiles.set(`${row},${lane}`, [row, lane]);
-}
-for (const [row, lane] of OUTLIERS) tiles.set(`${row},${lane}`, [row, lane]);
+/** From the back to the front, so that each can be drawn over the last. */
+export const tiles: [row: number, lane: number][] = [...OUTLIERS];
+for (let row = FIRST_ROW; row <= LAST_ROW; row++)
+  for (let lane = 0; lane < LANES; lane++) if (!GAPS.has(`${row},${lane}`)) tiles.push([row, lane]);
+tiles.sort(([r0, l0], [r1, l1]) => l0 - r0 - (l1 - r1));
 
-export const diamond = ({ x, y }: Point, scale = 1) =>
-  `M${x} ${y - HALF_H * scale}L${x + HALF_W * scale} ${y}L${x} ${y + HALF_H * scale}L${x - HALF_W * scale} ${y}Z`;
+const present = new Set(tiles.map(([row, lane]) => `${row},${lane}`));
+export const hasTile = (row: number, lane: number) => present.has(`${row},${lane}`);
 
-/** The whole board merged into a handful of paths, so it costs six nodes instead of dozens. */
-export const BOARD = (() => {
-  const paths = {
-    ivoryTop: "",
-    mossTop: "",
-    ivoryLeft: "",
-    mossLeft: "",
-    ivoryRight: "",
-    mossRight: "",
-  };
-  for (const [row, lane] of tiles.values()) {
-    const c = tileCenter(row, lane);
-    const tone = (row + lane) % 2 === 0 ? "ivory" : "moss";
-    paths[`${tone}Top`] += diamond(c);
-    if (!tiles.has(`${row - 1},${lane}`)) {
-      paths[`${tone}Left`] +=
-        `M${c.x - HALF_W} ${c.y}L${c.x} ${c.y + HALF_H}v${THICKNESS}L${c.x - HALF_W} ${c.y + THICKNESS}Z`;
-    }
-    if (!tiles.has(`${row},${lane + 1}`)) {
-      paths[`${tone}Right`] +=
-        `M${c.x} ${c.y + HALF_H}L${c.x + HALF_W} ${c.y}v${THICKNESS}L${c.x} ${c.y + HALF_H + THICKNESS}Z`;
-    }
-  }
-  return paths;
-})();
+/** The edges of the board's picture. Vertical ones count half tiles, as rows and lanes do. */
+export const BOUNDS = { left: -5, right: 14, top: -10, bottom: 8 };
 
-/** Frames the seven path tiles and the tallest piece. The rest of the board bleeds past the edge. */
-export const VIEW_BOX = "30 -205 380 290";
+/** One piece's place in the sheet of pieces. `foot` is how far down the middle of its base is. */
+export const PIECE_BOX = { width: 1.25, height: 2.75, foot: 2.4375 };

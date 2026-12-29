@@ -41,6 +41,28 @@ export function normalizeAnswer(raw: string): string {
   return words.join(" ");
 }
 
+/**
+ * Roughly how a normalized name sounds, so that a player who has only heard it can still write it:
+ * "kapablanka", "nimzovich" and "filidor" come out the same as the real spellings.
+ */
+export function soundOf(name: string): string {
+  return name
+    .replace(/tsch|tch|tsh|cz/g, "ch")
+    .replace(/sch/g, "sh")
+    .replace(/ph/g, "f")
+    .replace(/([gkrt])h/g, "$1")
+    .replace(/ck|qu?/g, "k")
+    .replace(/c(?=[eiy])/g, "s")
+    .replace(/c(?!h)/g, "k")
+    .replace(/x/g, "ks")
+    .replace(/w/g, "v")
+    .replace(/z/g, "s")
+    .replace(/[yj]/g, "i")
+    .replace(/ie|ei|ee|ea/g, "i")
+    .replace(/ou|oo/g, "u")
+    .replace(/(.)\1+/g, "$1");
+}
+
 /** Damerau–Levenshtein (adjacent transpositions), abandoning early once `max` is exceeded. */
 export function editDistance(a: string, b: string, max = Infinity): number {
   if (Math.abs(a.length - b.length) > max) return max + 1;

@@ -1,3 +1,5 @@
+import { PLAYED_ONCE } from "@/lib/scoring/config";
+
 /** The date of challenge #1. Changing it renumbers every challenge, so treat it as permanent. */
 export const FIRST_CHALLENGE_DATE = "2026-12-27";
 const DAY_MS = 86_400_000;
@@ -50,10 +52,16 @@ export function nextChallengeAt(now: Date): Date {
   return new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
 }
 
-/** Zero-based rotation slot for a date. Stable for every player and every server. */
+/**
+ * Zero-based rotation slot for a date. Stable for every player and every server. The first
+ * `PLAYED_ONCE` slots are used once; the others repeat.
+ */
 export function rotationIndex(date: string, slots: number): number {
-  if (slots < 1) throw new Error("The rotation is empty");
-  return (((challengeNumber(date) - 1) % slots) + slots) % slots;
+  const repeating = slots - PLAYED_ONCE;
+  if (repeating < 1) throw new Error("The rotation is empty");
+  const day = challengeNumber(date) - 1;
+  if (day < PLAYED_ONCE) return Math.max(0, day);
+  return PLAYED_ONCE + ((day - PLAYED_ONCE) % repeating);
 }
 
 export function formatChallengeNumber(n: number): string {

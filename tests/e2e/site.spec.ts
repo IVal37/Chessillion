@@ -81,6 +81,8 @@ test("the theme follows the system until the player chooses", async ({ page }) =
 test.describe("in Los Angeles", () => {
   test.use({ timezoneId: "America/Los_Angeles" });
   test("the day and the countdown follow the player's own midnight", async ({ page, context }) => {
+    // The walk through the gate would last past midnight.
+    await page.emulateMedia({ reducedMotion: "reduce" });
     // 11:59:58 in the evening there, already the next morning in UTC.
     await page.clock.install({ time: new Date("2026-12-29T07:59:58Z") });
     await setServerTime(context, "2026-12-29T07:59:58Z");

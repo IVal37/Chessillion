@@ -13,7 +13,7 @@ import {
   pageRequest,
   reportRequest,
   resultsRequest,
-  settleRequest,
+  timeoutRequest,
 } from "@/lib/game/contracts";
 import { challengeNumber, rotationIndex } from "@/lib/game/daily";
 import { GameError } from "@/lib/game/errors";
@@ -121,7 +121,7 @@ async function handle(path: string, body: unknown): Promise<unknown> {
     case "/api/game/answer":
       return service.answer(required(), answerRequest.parse(body));
     case "/api/game/timeout":
-      return service.timeout(required(), settleRequest.parse(body));
+      return service.timeout(required(), timeoutRequest.parse(body));
     case "/api/game/results":
       return service.results(required(), resultsRequest.parse(query).date);
     case "/api/answers/report": {

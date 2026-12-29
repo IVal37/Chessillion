@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Wide enough and tall enough for large type, which a phone on its side is not. */
+@custom-variant roomy (@media (min-width: 40rem) and (min-height: 600px));
+
 @theme {
   --color-forest: #243b2e;
   --color-forest-deep: #1b2d23;
@@ -136,6 +139,342 @@
       animation: pawn-hop 2.8s steps(1) infinite;
     }
   }
+  /* The walk through the gate is drawn over the scene, and the words make way for it. */
+  .title-walk {
+    position: fixed;
+    z-index: -1;
+    max-width: none;
+    image-rendering: pixelated;
+  }
+  .title-page[data-leaving] .title-pawn {
+    visibility: hidden;
+  }
+  .title-page[data-leaving] :is(header, h1, main > :last-child) {
+    opacity: 0;
+    transition: opacity 220ms steps(4);
+    pointer-events: none;
+  }
+
+  /* The hall inside the castle. The question is on a banner that nearly fills it. */
+  .hall-page {
+    --px: 2px;
+    --floor: 30;
+    --banner: 100%;
+    --color-page: #f5ecd0;
+    --color-stone: #ddcfa5;
+    --color-accent: #a34f1b;
+    --color-brick: #a5281f;
+    --box: #fffaea;
+    --box-line: #202820;
+    --trim: #c98a22;
+    --cornice: url("./hall/cornice-day.png");
+    --glow: url("./hall/glow-day.png");
+    --window-left: url("./hall/window-left-day.png");
+    --window-right: url("./hall/window-right-day.png");
+    background:
+      url("./hall/floor-day.png") 50% calc(100% + (76 - var(--floor)) * var(--px)) /
+        calc(1280 * var(--px)) no-repeat,
+      url("./hall/wall-day.png") 50% 0 / calc(192 * var(--px)) #b9b189;
+    image-rendering: pixelated;
+  }
+  html[data-theme="dark"] .hall-page {
+    --color-page: #14241b;
+    --color-stone: #2f4a3a;
+    --color-accent: #ffc651;
+    --color-brick: #ff9b80;
+    --box: #0d1711;
+    --box-line: #ffc651;
+    --cornice: url("./hall/cornice-night.png");
+    --glow: url("./hall/glow-night.png");
+    --window-left: url("./hall/window-left-night.png");
+    --window-right: url("./hall/window-right-night.png");
+    background-image: url("./hall/floor-night.png"), url("./hall/wall-night.png");
+    background-color: #284634;
+  }
+  @media (min-width: 40rem) and (min-height: 600px) {
+    .hall-page {
+      --px: 3px;
+      --floor: 40;
+    }
+  }
+  @media (min-width: 75rem) {
+    .hall-page {
+      --banner: min(62rem, 100vw - 23rem);
+    }
+    .hall-page[data-wide] {
+      --banner: min(78rem, 100vw - 6rem);
+    }
+  }
+  @media (min-width: 100rem) and (min-height: 940px) {
+    .hall-page {
+      --px: 4px;
+      --banner: 68rem;
+    }
+    .hall-page[data-wide] {
+      --banner: 80rem;
+    }
+  }
+  .hall-header {
+    --color-piece: #ffc651;
+    position: relative;
+    z-index: 1;
+    background: #14261c;
+  }
+  /* The banner hangs just below the ceiling, and lower where there is height to spare. */
+  .hall-main {
+    padding-top: calc(14 * var(--px) + clamp(0.75rem, 18dvh - 7.5rem, 8rem));
+  }
+  .hall-header::after {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    height: calc(14 * var(--px));
+    background: var(--cornice) 50% 0 / calc(20 * var(--px)) repeat-x;
+    pointer-events: none;
+  }
+  .banner {
+    width: 100%;
+    max-width: var(--banner);
+    padding: 1.25rem;
+    background: var(--color-page);
+    color: var(--color-ink);
+    box-shadow:
+      0 0 0 3px var(--trim),
+      0 0 0 6px #0d1711,
+      0 calc(6px + 3 * var(--px)) 0 6px rgb(13 23 17 / 0.35);
+  }
+  @media (min-width: 40rem) and (min-height: 600px) {
+    .banner {
+      padding: clamp(1.5rem, 8dvh - 2.4rem, 2.25rem) 2.75rem;
+    }
+  }
+  /* A phone on its side, or with its keyboard open, has no height to give away. */
+  @media (max-height: 520px) {
+    .hall-header::after {
+      display: none;
+    }
+    .hall-main {
+      padding-top: 0.75rem;
+    }
+    .banner {
+      padding-block: 0.75rem 1rem;
+    }
+  }
+  /* Only seen when the next question takes its time. */
+  .hall-wait {
+    padding: 0.5rem 1.25rem;
+    background: #14261c;
+    color: var(--color-ivory);
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    animation: wait-first 900ms steps(1);
+  }
+  /* What is left of the wall on either side: a window and a torch, where they fit. */
+  .hall-side {
+    position: absolute;
+    z-index: -1;
+    top: 5rem;
+    bottom: 0;
+    width: calc((100% - var(--banner)) / 2);
+    padding-top: calc(24 * var(--px));
+    container-type: inline-size;
+  }
+  .hall-side-left {
+    left: 0;
+    --window: var(--window-left);
+  }
+  .hall-side-right {
+    right: 0;
+    --window: var(--window-right);
+  }
+  .hall-window,
+  .hall-torch,
+  .hall-pawn {
+    display: none;
+    position: relative;
+    margin-inline: auto;
+    background-size: 100% 100%;
+  }
+  .hall-window {
+    width: calc(44 * var(--px));
+    height: calc(78 * var(--px));
+    margin-bottom: calc(12 * var(--px));
+    background-image: var(--window);
+  }
+  .hall-torch {
+    width: calc(17 * var(--px));
+    height: calc(42 * var(--px));
+    background: url("./hall/torch.png") 0 0 / 400% 100%;
+  }
+  .hall-torch::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: calc(-43.5 * var(--px));
+    top: calc(-41 * var(--px));
+    width: calc(104 * var(--px));
+    height: calc(104 * var(--px));
+    background: var(--glow) 0 0 / 100% 100%;
+  }
+  @container (min-width: 6rem) {
+    .hall-torch {
+      display: block;
+    }
+  }
+  @container (min-width: 11.25rem) {
+    .hall-window {
+      display: block;
+    }
+  }
+  /* The rest of the hall below the banner. The pawn shows where all of it fits. */
+  .hall-floor {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    container-type: size;
+  }
+  .hall-pawn {
+    width: calc(21 * var(--px));
+    height: calc(28 * var(--px));
+    margin-bottom: calc(3 * var(--px));
+    background-image: url("./title/pawn.png");
+  }
+  @container (min-height: 5.75rem) {
+    .hall-pawn {
+      display: block;
+    }
+  }
+  .hall-dark {
+    position: fixed;
+    z-index: 2;
+    inset: 0;
+    background: #0d1711;
+    opacity: 0;
+    pointer-events: none;
+    animation: hall-light 420ms steps(6);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .banner {
+      animation: banner-unroll 260ms steps(8);
+    }
+    .hall-torch {
+      animation: torch-burn 640ms steps(4) infinite;
+    }
+    .hall-side-right .hall-torch {
+      animation-delay: -270ms;
+    }
+    .hall-pawn {
+      animation: pawn-hop 2.8s steps(1) infinite;
+    }
+  }
+  .answer-box {
+    display: block;
+    width: 100%;
+    height: 3.5rem;
+    padding: 0 1rem 0.15rem;
+    background: var(--box);
+    font-family: var(--font-display);
+    font-size: 2rem;
+    box-shadow: inset 0 0 0 3px var(--box-line);
+    caret-color: var(--color-accent);
+    caret-shape: block;
+  }
+  .answer-box:focus-visible {
+    outline: none;
+    border-radius: 0;
+    box-shadow:
+      inset 0 0 0 3px var(--box-line),
+      0 0 0 3px var(--color-gold);
+  }
+  @media (min-width: 40rem) and (min-height: 600px) {
+    .answer-box {
+      height: 5rem;
+      padding-inline: 1.5rem;
+      font-size: 3rem;
+    }
+  }
+
+  /* The climb. A tile is 24 or 48 pixels of art, always shown at a whole multiple. */
+  .stage-page {
+    --color-piece: #ffc651;
+    background: url("./climb/sky.png") top center / 960px 480px repeat-x #213a2d;
+    image-rendering: pixelated;
+  }
+  .climb {
+    --tile: 48px;
+    --board: url("./climb/board-small.png");
+    --lit: url("./climb/lit-small.png");
+    --ring: url("./climb/ring-small.png");
+    --pieces: url("./climb/pieces-small.png");
+  }
+  @media (min-width: 40rem) and (min-height: 560px) {
+    .climb {
+      --tile: 72px;
+    }
+  }
+  @media (min-width: 50rem) and (min-height: 900px), (min-width: 75rem) and (min-height: 680px) {
+    .climb {
+      --tile: 96px;
+      --board: url("./climb/board-large.png");
+      --lit: url("./climb/lit-large.png");
+      --ring: url("./climb/ring-large.png");
+      --pieces: url("./climb/pieces-large.png");
+    }
+  }
+  @media (min-width: 108rem) and (min-height: 980px) {
+    .climb {
+      --tile: 144px;
+    }
+  }
+  /* A phone on its side: the words keep the left, the board takes the right. */
+  @media (min-width: 30rem) and (max-height: 559px) {
+    .climb {
+      justify-content: flex-end;
+      padding: 3rem 0 0;
+    }
+  }
+  .climb-board,
+  .climb-lit,
+  .climb-ring,
+  .climb-piece {
+    position: absolute;
+    background-size: 100% 100%;
+    image-rendering: pixelated;
+  }
+  .climb-board {
+    background-image: var(--board);
+  }
+  .climb-lit {
+    background-image: var(--lit);
+  }
+  .climb-ring {
+    background-image: var(--ring);
+  }
+  .climb-piece {
+    background-image: var(--pieces);
+    background-size: 600% 200%;
+  }
+  .pixel-shadow {
+    text-shadow: 0 4px 0 #0d1711;
+  }
+  .points-shadow {
+    text-shadow:
+      0 4px 0 #8a5a14,
+      0 8px 0 #0d1711;
+  }
+  /* Words cross the board here, so they are outlined all the way round. */
+  @media (min-width: 30rem) and (max-height: 559px) {
+    .pixel-shadow {
+      text-shadow:
+        0 -2px 0 #0d1711,
+        -2px 0 0 #0d1711,
+        2px 0 0 #0d1711,
+        -2px 2px 0 #0d1711,
+        2px 2px 0 #0d1711,
+        0 4px 0 #0d1711;
+    }
+  }
   .prose-link {
     text-decoration: underline;
     text-decoration-thickness: 1px;
@@ -178,6 +517,13 @@
       0 3px 0 var(--frame),
       -3px 0 0 var(--frame),
       3px 0 0 var(--frame);
+  }
+  @media (min-width: 40rem) and (min-height: 600px) {
+    .btn-large {
+      min-height: 4rem;
+      padding-inline: 2.5rem;
+      font-size: 2rem;
+    }
   }
   .btn-primary {
     background: var(--color-button);
@@ -222,6 +568,33 @@
     outline: none;
     border-color: var(--color-gold-deep);
     box-shadow: 0 2px 0 var(--color-gold-deep);
+  }
+}
+
+@keyframes torch-burn {
+  to {
+    background-position-x: 133.333%;
+  }
+}
+
+@keyframes banner-unroll {
+  from {
+    clip-path: inset(-1rem -1rem 100%);
+  }
+  to {
+    clip-path: inset(-1rem -1rem -2rem);
+  }
+}
+
+@keyframes wait-first {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes hall-light {
+  from {
+    opacity: 1;
   }
 }
 

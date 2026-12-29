@@ -2,6 +2,7 @@
 
 import { useId, useRef } from "react";
 import { NotationGuide } from "./NotationGuide";
+import { PixelIcon } from "./PixelIcon";
 
 /** A question mark that explains how chess moves are written. The clock keeps running behind it. */
 export function NotationHelp() {
@@ -17,19 +18,7 @@ export function NotationHelp() {
         title="Chess notation"
         onClick={() => dialog.current?.showModal()}
       >
-        <svg
-          viewBox="0 0 24 24"
-          className="size-5"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={1.7}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden
-        >
-          <circle cx="12" cy="12" r="9" />
-          <path d="M9.4 9.6a2.6 2.6 0 1 1 3.9 2.3c-.9.5-1.3 1-1.3 2M12 16.9v.1" />
-        </svg>
+        <PixelIcon name="help" />
       </button>
       <dialog
         ref={dialog}

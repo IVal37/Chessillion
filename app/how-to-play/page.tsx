@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { StartLink } from "@/components/game/PlayLink";
 import { NotationGuide } from "@/components/layout/NotationGuide";
 import { Page } from "@/components/layout/Page";
 import { PieceIcon } from "@/components/progression/PieceArt";
@@ -45,7 +45,7 @@ export default function HowToPlayPage() {
             <tr key={t}>
               <th scope="row" className="py-2 text-left text-lg font-semibold">
                 <span className="flex items-center gap-4">
-                  <PieceIcon piece={t} className="h-14" />
+                  <PieceIcon piece={t} className="size-12" />
                   {PIECE_LABEL[t]}
                 </span>
               </th>
@@ -65,9 +65,7 @@ export default function HowToPlayPage() {
       <div className="max-w-md">
         <NotationGuide />
       </div>
-      <Link href="/play" className="btn btn-primary mt-8">
-        Play today’s challenge
-      </Link>
+      <StartLink className="mt-8" />
     </Page>
   );
 }

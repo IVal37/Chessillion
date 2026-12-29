@@ -16,7 +16,13 @@ export const answerRequest = z.object({
   idempotencyKey,
   answer: z.string().trim().min(1).max(120),
 });
-export const settleRequest = z.object({ sessionId, index, idempotencyKey });
+export const timeoutRequest = z.object({
+  sessionId,
+  index,
+  idempotencyKey,
+  /** Whatever was in the answer box when time ran out. */
+  answer: z.string().trim().max(120).optional(),
+});
 export const reportRequest = z.object({
   attemptId: z.uuid(),
   text: z.string().trim().min(3).max(500),

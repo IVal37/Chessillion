@@ -122,7 +122,7 @@ describe.each(["local", "supabase"] as const)("a daily game on the %s adapter", 
     expect(await service.openQuestion(player, id, 4)).toMatchObject({
       active: {
         question: {
-          prompt: "Name a White move that gives check.",
+          prompt: "Name a move for White that gives check.",
           kind: "move",
           board: "1k6/8/5B2/2N5/8/8/4R3/6K1",
         },
@@ -204,6 +204,38 @@ describe.each(["local", "supabase"] as const)("a daily game on the %s adapter", 
     await service.answer(player, { ...input, answer: "third guess" });
     expect(await runOut(player, input)).toMatchObject({
       attempt: { status: "timeout", distance: 0, submitted: "third guess" },
+    });
+  });
+
+  it("takes what was still in the answer box as a last guess when time runs out", async () => {
+    const { id } = await service.start(player);
+    const last = async (index: number, answer: string) => {
+      await service.openQuestion(player, id, index);
+      return runOut(player, { sessionId: id, index, idempotencyKey: key(), answer });
+    };
+    expect(await last(0, answerWorth(0, 3))).toMatchObject({
+      attempt: { status: "answered", correct: true, tier: "bishop", distance: 30 },
+      session: { totalDistance: 30, currentIndex: 1 },
+    });
+    expect(await last(1, "not an answer")).toMatchObject({
+      state: "settled",
+      attempt: { status: "timeout", correct: false, distance: 0, submitted: "not an answer" },
+    });
+    expect(await last(2, "")).toMatchObject({ attempt: { status: "timeout", submitted: null } });
+
+    // Not a way to buy more time, nor to end the question early.
+    await service.openQuestion(player, id, 3);
+    const input = { sessionId: id, index: 3, idempotencyKey: key(), answer: answerWorth(3, 5) };
+    await expect(service.timeout(player, input)).rejects.toMatchObject({ code: "TOO_EARLY" });
+    wait(27_000);
+    expect(await service.timeout(player, input)).toMatchObject({
+      attempt: { status: "timeout", distance: 0 },
+    });
+
+    // Text that is no move at all is simply a miss, because there is no time left to fix it.
+    expect(await last(4, "hello")).toMatchObject({
+      attempt: { status: "timeout", distance: 0, submitted: "hello" },
+      session: { status: "completed", totalDistance: 30 },
     });
   });
 

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import type { ReactNode } from "react";
+import { StartLink } from "@/components/game/PlayLink";
 import { DemoNote, LoadError } from "@/components/layout/Page";
 import { useApi } from "@/lib/api/useApi";
 import type { LeaderboardView } from "@/lib/game/contracts";
@@ -167,9 +168,7 @@ function Board({
       {data.rows.length === 0 ? (
         <div className="py-6">
           <p className="font-serif text-xl">{empty}</p>
-          <Link href="/play" className="btn btn-primary mt-5">
-            Play today’s challenge
-          </Link>
+          <StartLink className="mt-5" />
         </div>
       ) : (
         <table className="w-full border-collapse">

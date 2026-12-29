@@ -68,7 +68,7 @@ const handPicked: AuthoredText[] = [
   q({
     id: "sicilian-variations",
     family: "variations",
-    prompt: "Name a variation or system of the Sicilian Defense.",
+    prompt: "Name a variation of the Sicilian Defense.",
     difficulty: 3,
     openings: {
       source: { kind: "variations", family: "Sicilian Defense", shortNames: ["Sicilian"] },
@@ -107,7 +107,7 @@ const handPicked: AuthoredText[] = [
   q({
     id: "openings-d4-d5",
     family: "begins-with",
-    prompt: "Name an opening that can begin 1. d4 d5.",
+    prompt: "Name an opening that can begin with 1. d4 d5.",
     difficulty: 2,
     openings: { source: { kind: "families", prefix: "1. d4 d5" }, rest: "queen" },
     tiers: {
@@ -157,7 +157,7 @@ const handPicked: AuthoredText[] = [
   q({
     id: "openings-d4-nf6",
     family: "begins-with",
-    prompt: "Name an opening that can begin 1. d4 Nf6.",
+    prompt: "Name an opening that can begin with 1. d4 Nf6.",
     difficulty: 3,
     openings: { source: { kind: "families", prefix: "1. d4 Nf6" }, rest: "queen" },
     tiers: {
@@ -340,7 +340,7 @@ const handPicked: AuthoredText[] = [
   q({
     id: "ruy-lopez-variations",
     family: "variations",
-    prompt: "Name a variation or defense of the Ruy Lopez.",
+    prompt: "Name a variation of the Ruy Lopez (Spanish Opening).",
     difficulty: 4,
     openings: {
       source: {
@@ -424,7 +424,7 @@ const handPicked: AuthoredText[] = [
   q({
     id: "openings-flank",
     family: "begins-with",
-    prompt: "Name an opening where White’s first move is neither 1. e4 nor 1. d4.",
+    prompt: "Name an opening that does not begin with 1. e4 or 1. d4.",
     difficulty: 3,
     openings: { source: { kind: "families", not: ["1. e4", "1. d4"] }, rest: "queen" },
     tiers: {
@@ -638,7 +638,7 @@ const handPicked: AuthoredText[] = [
   q({
     id: "openings-e4-e5",
     family: "begins-with",
-    prompt: "Name an opening that begins 1. e4 e5.",
+    prompt: "Name an opening that begins with 1. e4 e5.",
     difficulty: 2,
     openings: { source: { kind: "families", prefix: "1. e4 e5" }, rest: "queen" },
     tiers: {
@@ -827,6 +827,15 @@ function fromList({ name, prefix, not, also, source, rejects, ...rest }: FromLis
   });
 }
 
+/** Openings that White chooses. They are never an answer to "a defense Black can play". */
+const WHITE_OPENINGS = list(
+  "Queen's Gambit; London System; Catalan Opening; Colle System; Trompowsky Attack; Blackmar-Diemer Gambit; Torre Attack; Stonewall Attack; Jobava London System; Rapport-Jobava System; Richter-Veresov Attack; Veresov Attack; Veresov Opening; Queen's Pawn Game; Amazon Attack; Basque Opening; Canard Opening; Paleface Attack; Rubinstein Opening; Yusupov-Rubinstein System; Smith-Morra Gambit; Morra Gambit",
+);
+/** Setups Black can play against any first move. White can play the Cow and the Bongcloud too. */
+const BLACK_SETUPS =
+  "Bongcloud Attack | Bongcloud | Bongcloud Defense; Cow Opening | Cow | The Cow | Cow Defense; Hedgehog System | Hedgehog | Hedgehog Defense";
+const chosenByBlack = new RegExp(`^(?!(${WHITE_OPENINGS.join("|")})$)`, "i");
+
 const starting = (letters: string) => new RegExp(`^[${letters}]`, "i");
 const LETTERS: [letters: string, label: string][] = [
   ["ab", "A or B"],
@@ -844,7 +853,7 @@ const shared: AuthoredText[] = [
     fromList({
       id: `openings-letter-${letters[0]}`,
       family: "opening-letters",
-      prompt: `Name a chess opening that starts with ${label}.`,
+      prompt: `Name a chess opening whose name starts with ${label}.`,
       difficulty: i === 7 ? 3 : 2,
       name: starting(letters),
     }),
@@ -868,14 +877,14 @@ const shared: AuthoredText[] = [
   fromList({
     id: "openings-defense",
     family: "opening-names",
-    prompt: "Name an opening called a “Defense.”",
+    prompt: "Name an opening with “Defense” in its name.",
     difficulty: 1,
     name: /\bdefense$/i,
   }),
   fromList({
     id: "openings-game-opening",
     family: "opening-names",
-    prompt: "Name an opening called a “Game” or an “Opening.”",
+    prompt: "Name an opening with “Game” or “Opening” in its name.",
     difficulty: 1,
     name: /\b(game|opening)$/i,
   }),
@@ -891,7 +900,7 @@ const shared: AuthoredText[] = [
   fromList({
     id: "gambits-e4",
     family: "gambits",
-    prompt: "Name a gambit that starts with 1. e4.",
+    prompt: "Name a gambit that begins with 1. e4.",
     difficulty: 1,
     name: /gambit$/i,
     prefix: "1. e4",
@@ -902,7 +911,7 @@ const shared: AuthoredText[] = [
   fromList({
     id: "gambits-d4",
     family: "gambits",
-    prompt: "Name a gambit that does not start with 1. e4.",
+    prompt: "Name a gambit that does not begin with 1. e4.",
     difficulty: 1,
     name: /gambit$/i,
     not: ["1. e4"],
@@ -913,7 +922,7 @@ const shared: AuthoredText[] = [
   fromList({
     id: "gambits-a-j",
     family: "gambits",
-    prompt: "Name a gambit that starts with any letter from A to J.",
+    prompt: "Name a gambit whose name starts with any letter from A to J.",
     difficulty: 2,
     name: /^[a-j].*gambit$/i,
     source: { kind: "gambits", name: /^[a-j]/i },
@@ -922,7 +931,7 @@ const shared: AuthoredText[] = [
   fromList({
     id: "gambits-k-z",
     family: "gambits",
-    prompt: "Name a gambit that starts with any letter from K to Z.",
+    prompt: "Name a gambit whose name starts with any letter from K to Z.",
     difficulty: 1,
     name: /^[k-z].*gambit$/i,
     source: { kind: "gambits", name: /^[k-z]/i },
@@ -931,27 +940,29 @@ const shared: AuthoredText[] = [
   fromList({
     id: "defenses-to-e4",
     family: "defenses",
-    prompt: "Name an opening Black can play against 1. e4, other than 1… e5.",
+    prompt: "Name a defense Black can play against 1. e4, other than 1… e5.",
     difficulty: 1,
     prefix: "1. e4",
     not: ["1. e4 e5"],
-    source: { kind: "families", prefix: "1. e4", not: ["1. e4 e5"] },
-    also: "Sicilian Najdorf | Najdorf; Sicilian Dragon | Dragon; Accelerated Dragon",
+    name: chosenByBlack,
+    also: `Sicilian Najdorf | Najdorf; Sicilian Dragon | Dragon; Accelerated Dragon; ${BLACK_SETUPS}`,
+    rejects: "Smith-Morra Gambit; Smith-Morra; Morra Gambit; London System; London",
   }),
   fromList({
     id: "defenses-to-d4",
     family: "defenses",
-    prompt: "Name an opening Black can play against 1. d4.",
+    prompt: "Name a defense Black can play against 1. d4.",
     difficulty: 1,
     prefix: "1. d4",
-    not: [],
-    also: "Modern Benoni; Leningrad Dutch; Stonewall Dutch; Old Benoni; Cambridge Springs",
-    rejects: "Sicilian Defense; French Defense; Caro-Kann Defense",
+    name: chosenByBlack,
+    also: `Modern Benoni; Leningrad Dutch; Stonewall Dutch; Old Benoni; Cambridge Springs; Hippopotamus Defense | Hippo | Hippo Defense; ${BLACK_SETUPS}`,
+    rejects:
+      "Sicilian Defense; French Defense; Caro-Kann Defense; Queen's Gambit; London System; London; Catalan Opening; Catalan; Colle System; Colle; Trompowsky Attack; Trompowsky; Blackmar-Diemer Gambit; Torre Attack; Torre; Stonewall Attack; Jobava London System; Veresov Attack; Queen's Pawn Game",
   }),
   fromList({
     id: "openings-knight-f3",
     family: "begins-with",
-    prompt: "Name an opening that begins 1. e4 e5 2. Nf3.",
+    prompt: "Name an opening that begins with 1. e4 e5 2. Nf3.",
     difficulty: 1,
     prefix: "1. e4 e5 2. Nf3",
     also: "Berlin Defense | Berlin; Marshall Attack; Traxler Counterattack",
@@ -959,7 +970,7 @@ const shared: AuthoredText[] = [
   fromList({
     id: "openings-e5-not-nf3",
     family: "begins-with",
-    prompt: "Name an opening where White answers 1. e4 e5 with something other than 2. Nf3.",
+    prompt: "Name an opening where White does not play 2. Nf3 after 1. e4 e5.",
     difficulty: 2,
     prefix: "1. e4 e5",
     not: ["1. e4 e5 2. Nf3"],
@@ -977,7 +988,7 @@ const shared: AuthoredText[] = [
   q({
     id: "openings-d4-systems",
     family: "begins-with",
-    prompt: "Name a 1. d4 opening for White.",
+    prompt: "Name an opening for White that begins with 1. d4.",
     difficulty: 2,
     tiers: rank(
       list(
@@ -989,7 +1000,7 @@ const shared: AuthoredText[] = [
   q({
     id: "anti-sicilians",
     family: "variations",
-    prompt: "Name a way for White to play against the Sicilian Defense.",
+    prompt: "Name a variation White can play against the Sicilian Defense.",
     difficulty: 3,
     tiers: rank(
       list(
@@ -1000,7 +1011,7 @@ const shared: AuthoredText[] = [
   q({
     id: "openings-animals",
     family: "named-after",
-    prompt: "Name an opening, variation or setup that shares its name with an animal.",
+    prompt: "Name an opening or variation with an animal in its name.",
     difficulty: 3,
     tiers: rank(
       list(
@@ -1011,7 +1022,7 @@ const shared: AuthoredText[] = [
   q({
     id: "openings-nationality",
     family: "named-after",
-    prompt: "Name a nationality or country that is part of an opening’s name.",
+    prompt: "Name a nationality or country that appears in an opening’s name.",
     difficulty: 1,
     tiers: rank(
       list(
@@ -1035,7 +1046,7 @@ const shared: AuthoredText[] = [
   fromList({
     id: "queens-gambit-variations",
     family: "variations",
-    prompt: "Name a variation of the Queen’s Gambit, whether Black accepts it or not.",
+    prompt: "Name a variation of the Queen’s Gambit.",
     difficulty: 2,
     prefix: "none",
     source: {
@@ -1054,7 +1065,7 @@ const shared: AuthoredText[] = [
   fromList({
     id: "italian-variations",
     family: "variations",
-    prompt: "Name a line, trap or variation in the Italian Game.",
+    prompt: "Name a variation of the Italian Game.",
     difficulty: 3,
     prefix: "none",
     source: { kind: "variations", family: "Italian Game", shortNames: ["Italian"] },
@@ -1063,7 +1074,7 @@ const shared: AuthoredText[] = [
   fromList({
     id: "kings-gambit-vienna-variations",
     family: "variations",
-    prompt: "Name a variation of the King’s Gambit, the Scotch or the Vienna.",
+    prompt: "Name a variation of the King’s Gambit, the Scotch Game or the Vienna Game.",
     difficulty: 3,
     prefix: "none",
     source: {

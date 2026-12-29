@@ -18,6 +18,7 @@ import { MemoryRateLimiter } from "@/lib/server/rate-limit";
 import { localContent, scheduledQuestions } from "@/lib/questions/schedule";
 import { questionProblems } from "@/lib/questions/validate";
 import { serverConfig } from "@/lib/server/config";
+import { PLAYED_ONCE } from "@/lib/scoring/config";
 
 describe("daily schedule", () => {
   it("switches at midnight where the player is", () => {
@@ -66,7 +67,10 @@ describe("daily schedule", () => {
         .join(),
     );
     expect(new Set(sets).size).toBe(rotation.length);
-    expect(rotationIndex(addDays(FIRST_CHALLENGE_DATE, rotation.length), rotation.length)).toBe(0);
+    // The days from before the ten-answer rule do not come round again.
+    expect(rotationIndex(addDays(FIRST_CHALLENGE_DATE, rotation.length), rotation.length)).toBe(
+      PLAYED_ONCE,
+    );
     for (const day of days) {
       const categories = scheduledQuestions(day)!.map((q) => q.category);
       expect(categories.filter((c) => c === "trivia")).toHaveLength(2);
@@ -81,8 +85,13 @@ describe("daily schedule", () => {
         q.id,
       ).toBeGreaterThan(0);
   });
-  it("ships at least 250 questions and 45 complete days", () => {
-    expect(localContent().questions.size).toBeGreaterThanOrEqual(250);
+  it("asks nothing with fewer than ten answers after the first days", () => {
+    const { questions, rotation } = localContent();
+    for (const id of rotation.slice(PLAYED_ONCE).flatMap((day) => day.questionIds))
+      expect(questions.get(id)!.answers.length, id).toBeGreaterThanOrEqual(10);
+  });
+  it("ships at least 240 questions and 45 complete days", () => {
+    expect(localContent().questions.size).toBeGreaterThanOrEqual(240);
     expect(localContent().rotation.length).toBeGreaterThanOrEqual(45);
   });
 });

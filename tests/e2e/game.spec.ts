@@ -20,8 +20,7 @@ test("a guest plays a whole challenge and shares the result", async ({ page, con
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Chessillion" })).toBeVisible();
-  await page.getByRole("link", { name: /Play today/ }).click();
-  await page.getByRole("button", { name: "Begin" }).click();
+  await page.getByRole("link", { name: /Start today/ }).click();
 
   await expect(page.getByTestId("question-number")).toContainText("1");
   await answerText(page, answerFor(0, "queen").toLowerCase());
@@ -81,6 +80,36 @@ test("a guest plays a whole challenge and shares the result", async ({ page, con
   await expect(page.getByRole("link", { name: /See today/ })).toBeVisible();
 });
 
+test("the pawn walks through the gate before the clock starts", async ({ page }) => {
+  let opened = 0;
+  page.on("request", (r) => void (r.url().includes("/question/open") && opened++));
+  await page.goto("/");
+  await page.getByRole("link", { name: /Start today/ }).click();
+  await expect(page.locator(".title-walk")).toBeVisible();
+  expect(opened).toBe(0);
+  // The whole walk is seen, and the question gets its full time.
+  await expect(page.getByTestId("timer")).toHaveText("25", { timeout: 10_000 });
+  await expect(page.locator(".title-walk")).toHaveCount(0);
+  await expect(field(page)).toBeFocused();
+});
+
+test("any key cuts the walk short", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: /Start today/ }).click();
+  await expect(page.locator(".title-walk")).toBeVisible();
+  const pressed = Date.now();
+  await page.keyboard.press("Space");
+  await expect(page).toHaveURL(/\/play/);
+  expect(Date.now() - pressed).toBeLessThan(1_800);
+});
+
+test("reduced motion leaves the walk out", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page.getByRole("link", { name: /Start today/ }).click();
+  await expect(page.getByTestId("timer")).toBeVisible();
+});
+
 test("refreshing keeps the original deadline, and time runs out on schedule", async ({
   page,
   context,
@@ -111,8 +140,11 @@ test("a question that expired while the page was closed is not offered again", a
   await page.goto("/how-to-play");
   await advanceServer(context, 60_000);
   await page.goto("/play");
-  await expect(page.getByRole("heading", { name: "Welcome back" })).toBeVisible();
-  await expect(page.getByText("Question 2 of 5")).toBeVisible();
+  // No clock starts by itself: the title screen comes first.
+  await expect(page.getByRole("heading", { name: "Chessillion" })).toBeVisible();
+  await page.getByRole("link", { name: /Continue today/ }).click();
+  await expect(game(page)).toHaveAttribute("data-state", "QUESTION_ACTIVE");
+  await expect(page.getByTestId("question-number")).toContainText("2");
 });
 
 test("the answer survives a dropped connection without being counted twice", async ({ page }) => {
@@ -164,6 +196,24 @@ test("a player can keep guessing until one counts", async ({ page }) => {
   await expectReveal(page, "bishop");
 });
 
+test("an answer still being typed counts when time runs out", async ({ page, context }) => {
+  await begin(page);
+  await advanceServer(context, 20_000);
+  await page.reload();
+  // One letter too many, so the spelling help has to work on a last guess as well.
+  const answer = answerFor(0, "bishop");
+  await field(page).fill(`${answer}${answer.at(-1)}`);
+  await expectReveal(page, "bishop");
+  await next(page).click();
+
+  await expect(game(page)).toHaveAttribute("data-state", "QUESTION_ACTIVE");
+  await advanceServer(context, 20_000);
+  await page.reload();
+  await field(page).fill("half an ans");
+  await expect(page.getByTestId("reveal")).toHaveText("Out of timehalf an ans", { timeout: 9_000 });
+  await expectReveal(page, "miss");
+});
+
 test("time runs out after a wrong guess", async ({ page, context }) => {
   await begin(page);
   await answerText(page, "wrong one");
@@ -179,7 +229,7 @@ test("a described position is shown as a picture, and points add up", async ({ p
   await begin(page);
   await expect(page.getByTestId("position")).toHaveCount(0);
   await missAll(page, 4);
-  await expect(page.getByRole("heading")).toHaveText("Name a White move that gives check.");
+  await expect(page.getByRole("heading")).toHaveText("Name a move for White that gives check.");
   await expect(
     page.getByRole("img", { name: /^White has a king on g1, a rook on e2/ }),
   ).toBeVisible();
@@ -213,8 +263,8 @@ test("notation help opens during a question and hands the keyboard back", async 
 });
 
 test("the keyboard alone is enough to play", async ({ page }) => {
-  await page.goto("/play");
-  await expect(page.getByRole("button", { name: "Begin" })).toBeFocused();
+  await page.goto("/");
+  await page.getByRole("link", { name: /Start today/ }).focus();
   await page.keyboard.press("Enter");
   await expect(page.getByLabel("Your answer")).toBeFocused();
   await page.keyboard.type("Capablanca");
@@ -259,18 +309,17 @@ test("a player can report an answer, rename themselves and see their statistics"
 });
 
 test("a lost connection can be resumed", async ({ page }) => {
-  await page.goto("/play");
-  await page.getByRole("button", { name: "Begin" }).waitFor();
   await page.route("**/api/game/question/open", (route) =>
     route.fulfill({
       status: 409,
       json: { error: { code: "WRONG_QUESTION", message: "Out of step." } },
     }),
   );
-  await page.getByRole("button", { name: "Begin" }).click();
+  // Opened directly, the game leads to the title screen and starts nothing.
+  await page.goto("/play");
+  await page.getByRole("link", { name: /Start today/ }).click();
   await expect(page.getByRole("heading", { name: "The game paused" })).toBeVisible();
   await page.unroute("**/api/game/question/open");
   await page.getByRole("button", { name: "Reconnect" }).click();
-  await page.getByRole("button", { name: "Begin" }).click();
   await expect(page.getByLabel("Your answer")).toBeVisible();
 });

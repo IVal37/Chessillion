@@ -13,7 +13,7 @@ const handPicked: AuthoredText[] = [
   q({
     id: "tactical-motifs",
     family: "words",
-    prompt: "Name a chess tactic or tactical motif.",
+    prompt: "Name a chess tactic.",
     difficulty: 1,
     tiers: {
       king: ["Plachutta"],
@@ -73,7 +73,7 @@ const handPicked: AuthoredText[] = [
   q({
     id: "promotion-pieces",
     family: "words",
-    prompt: "Name a piece that a pawn can become when it promotes.",
+    prompt: "Name a piece a pawn can promote to.",
     difficulty: 1,
     tiers: {
       pawn: ["Queen"],
@@ -111,17 +111,9 @@ const handPicked: AuthoredText[] = [
     rejects: ["Checkmate", "Resignation", "Resign", "Timeout", "Flagging"],
   }),
   q({
-    id: "e2-to-e4",
-    family: "vision",
-    prompt: "Name a type of piece that can move from e2 to e4 in one move on an empty board.",
-    difficulty: 1,
-    tiers: { pawn: ["Pawn"], knight: ["Queen", "Rook | Castle"] },
-    rejects: ["King", "Knight", "Horse", "Bishop"],
-  }),
-  q({
     id: "checkmate-patterns",
     family: "words",
-    prompt: "Name a checkmate pattern that has its own name.",
+    prompt: "Name a checkmate pattern.",
     difficulty: 3,
     tiers: {
       king: ["Balestra Mate | Balestra"],
@@ -227,7 +219,7 @@ const handPicked: AuthoredText[] = [
   q({
     id: "pawn-terms",
     family: "words",
-    prompt: "Name a term for a kind of pawn or a pawn structure.",
+    prompt: "Name a type of pawn or pawn structure.",
     difficulty: 2,
     tiers: {
       king: ["Boleslavsky Hole"],
@@ -409,14 +401,8 @@ const words: AuthoredText[] = [
   term("s", "S", 1),
   term("tuvwxyz", "any letter from T to Z", 2),
   ranked({
-    id: "pieces",
-    prompt: "Name a chess piece.",
-    difficulty: 1,
-    answers: "King; Queen; Knight | Horse; Rook | Castle | Tower; Bishop; Pawn",
-  }),
-  ranked({
     id: "everyday-words",
-    prompt: "Name a chess word or phrase people use in everyday life.",
+    prompt: "Name a chess word or phrase used in everyday life.",
     difficulty: 1,
     answers:
       "Checkmate; Pawn | Pawns | Just a pawn; Stalemate; Gambit | Opening Gambit; Check | In check | Keep in check; Endgame | End game; Your move; Strategy; King; Queen; Opening | Opening Move; Knight in shining armor | Knight | White Knight; Sacrifice | Queen Sacrifice; Grandmaster; Castle; Playing chess not checkers | Chess not checkers | Playing chess | 4D chess | 3D chess | 5D chess; Think ahead | Thinking three moves ahead | Three moves ahead | Moves ahead; Draw; Zugzwang; Blitz; Black and white; Checkered; Counterattack; Rookie | Rook; Bishop; Blunder; Resign; Promotion; Attack; Defense; Outflank; Power move; Forced move; Chess piece | Chess pieces; Chess match | Chess game; Board; Tactics | Tactic; Trap; Fork; Pin; Swindle; Tempo; Exchange; Development; Clock is ticking; Pawn sacrifice; Checks and balances; Exchequer",
@@ -437,7 +423,7 @@ const words: AuthoredText[] = [
   }),
   ranked({
     id: "speeds",
-    prompt: "Name a speed or time format for a chess game.",
+    prompt: "Name a chess time control.",
     difficulty: 1,
     answers:
       "Blitz; Bullet; Rapid; Classical | Classic | Standard; Daily | Correspondence | Correspondence Chess | Postal; Hyperbullet | Hyper Bullet; Ultrabullet | Ultra Bullet; 5 minutes | 5 min | 5+0 | Five minutes | 5 0 | 5 minute | 5; 10 minutes | 10 min | 10+0 | Ten minutes | 10 0 | 10 minute | 10; 1 minute | 1 min | 1+0 | One minute | 1 0 | 1; 3 minutes | 3 min | 3+0 | Three minutes | 3 0 | 3 minute | 3; Untimed | Unlimited | No clock | Casual; Armageddon; 3+2 | 3 2; 15+10 | 15 10 | 15 minutes; 30 minutes | 30 min | 30+0 | Half an hour; 2+1 | 2 1; 5+3 | 5 3 | 5+5; Freestyle; Action chess; Increment; Sudden death; 60 minutes | One hour | 1 hour; 90 minutes | 90+30 | 90 30; Lightning",
@@ -445,24 +431,17 @@ const words: AuthoredText[] = [
   }),
   ranked({
     id: "move-ratings",
-    prompt: "Name a label that game review might give a move, such as on Chess.com.",
+    prompt: "Name a move classification in Chess.com’s Game Review.",
     difficulty: 1,
     answers:
       "Blunder; Brilliant | Brilliant Move; Mistake; Great | Great Move | Great Find; Best | Best Move; Inaccuracy; Excellent; Good | Good Move; Book | Book Move; Miss | Missed Win; Forced; Checkmate; Interesting; Dubious; Only Move; Missed Mate; Critical",
   }),
   ranked({
     id: "special-moves",
-    prompt: "Name a special move or rule that surprises new chess players.",
+    prompt: "Name a special move or rule in chess.",
     difficulty: 1,
     answers:
       "En Passant; Castling | Castle; Promotion | Pawn Promotion | Queening | Promote; Stalemate; Pawns moving two squares | Two squares | Double move | Double step | Pawn double step | Pawn can move two squares; Underpromotion | Under promotion; Touch-Move | Touch move | Touch move rule; Threefold Repetition | Repetition | Three-fold Repetition; Fifty-Move Rule | 50 Move Rule; Knights jumping over pieces | Knight jump | Knights jump | Jumping | Knight can jump; Pawns capture diagonally | Diagonal capture | Pawn captures; Insufficient Material; Kingside Castling | Short Castling; Queenside Castling | Long Castling; Double Check; Perpetual Check; Discovered Check; Agreeing to a draw | Draw offer | Draw; Resigning | Resignation; Losing on time | Flagging | Time; Dead Position; Illegal move; Pin | Pinned piece",
-  }),
-  ranked({
-    id: "castling-obstacles",
-    prompt: "Name something that stops you from castling.",
-    difficulty: 1,
-    answers:
-      "The king has moved | King moved | King already moved | Moved king | You moved your king | Moving the king; Being in check | Check | In check | You are in check | King in check | King is in check; A piece in the way | Piece in between | Pieces in between | Piece in the way | Pieces in the way | Blocked | Pieces between | Piece between; The rook has moved | Rook moved | Rook already moved | Moved rook | Moving the rook; Castling through check | Through check | Passing through check | Passes through check | Moving through check | Attacked square; Castling into check | Into check | Ends in check | Landing in check; The rook was captured | Rook captured | No rook | Rook taken | Rook is gone; You already castled | Already castled | Castled already",
   }),
   ranked({
     id: "ways-to-end",
@@ -473,7 +452,7 @@ const words: AuthoredText[] = [
   }),
   ranked({
     id: "mating-material",
-    prompt: "Besides your king, name a set of pieces that can force checkmate against a lone king.",
+    prompt: "Name a set of pieces that, with their king, can force checkmate against a lone king.",
     difficulty: 1,
     answers:
       "Queen | One queen | A queen | Q; Rook | One rook | R; Two rooks | 2 rooks | Rook and rook | Rooks; Queen and rook | Rook and queen | Q and R; Two queens | 2 queens | Queens; Two bishops | 2 bishops | Bishop pair | Bishops | Bishop and bishop; Bishop and knight | Knight and bishop; Queen and bishop | Bishop and queen; Queen and knight | Knight and queen; Rook and bishop | Bishop and rook; Rook and knight | Knight and rook; Queen and pawn | Pawn and queen; Rook and pawn | Pawn and rook; Three knights | 3 knights; Pawn | A pawn | One pawn",
@@ -481,14 +460,14 @@ const words: AuthoredText[] = [
   }),
   ranked({
     id: "opening-goals",
-    prompt: "Name something a good chess player tries to do in the opening.",
+    prompt: "Name an opening principle.",
     difficulty: 1,
     answers:
       "Control the center | Center | Center control | Take the center | Control center | Centre | Controlling the center; Castle | Castling | Castle early | King safety | Protect the king | Keep the king safe; Develop pieces | Develop | Development | Develop your pieces | Develop knights | Develop bishops | Develop minor pieces | Developing; Avoid moving the queen early | Don't bring the queen out early | Keep the queen back | Not move the queen early; Avoid moving the same piece twice | Don't move the same piece twice | Not move a piece twice; Connect the rooks | Connect rooks; Move pawns | Push pawns | Move center pawns | Move a pawn | Pawns | Advance pawns; Attack | Attack the opponent | Pressure | Be aggressive | Checkmate | Win; Gain tempo | Tempo | Gain time; Set traps | Trap | Set a trap; Fianchetto | Fianchetto a bishop; Follow theory | Play theory | Theory | Know theory | Memorize openings; Take space | Space | Gain space; Avoid blunders | Not blunder | Don't blunder | Defend | Protect pieces; Knights before bishops; Open lines | Open files | Open lines for bishops; Win material | Take pieces | Capture pieces; Plan | Make a plan; Avoid weaknesses | Pawn structure | Good pawn structure; Play a gambit | Gambit | Sacrifice a pawn; Stop the opponent's plan | Prophylaxis; Trade pieces | Trade",
   }),
   ranked({
     id: "parts-of-the-game",
-    prompt: "Name a phase, side or area of a chess game or board.",
+    prompt: "Name a phase of the game or an area of the board.",
     difficulty: 1,
     answers:
       "Opening; Endgame | End game | Ending; Middlegame | Middle game; Center | Centre | Middle; White; Black; Kingside | King side; Queenside | Queen side; File | Files | Column; Rank | Ranks | Row; Diagonal | Diagonals; Back rank | First rank; Square | Squares; Corner | Corners; Long diagonal; Seventh rank | 7th rank; Eighth rank | 8th rank; Open file; Light squares | White squares; Dark squares | Black squares; Edge | Rim; Flank | Wing; Half-open file | Semi-open file; Second rank; Outpost; Big center | Extended center",

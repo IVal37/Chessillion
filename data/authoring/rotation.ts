@@ -1,5 +1,16 @@
 import type { Rotation } from "../../types/content";
+import { MIN_ANSWERS, PLAYED_ONCE } from "../../lib/scoring/config";
 import type { AuthoredQuestion } from "./types";
+
+/**
+ * The first days, exactly as they were played. They never change and never come round again, and
+ * their questions are not used anywhere else.
+ */
+const PLAYED = [
+  "surname-c queen-blind-spots openings-letter-c champions-before-1980 good-kings-knight",
+  "countries-many-gms terms-a gambits-d4 women-players check-three-pieces",
+  "played-before-1990 promotion-pieces openings-flank number-one aim-at-f7",
+].map((ids) => ids.split(" "));
 
 type Slots = AuthoredQuestion["category"][][];
 /** What a day is made of, in playing order. A slot takes any of its categories. */
@@ -28,7 +39,11 @@ function random(seed: number) {
  * Deals questions into days: five a day, one per slot, spreading each family evenly over the
  * calendar. Days run out when a slot can no longer be filled; the rest is kept in reserve.
  */
-export function buildRotation(questions: AuthoredQuestion[]): {
+export function buildRotation(
+  questions: AuthoredQuestion[],
+  /** How many answers each question ended up with. */
+  sizes: Map<string, number>,
+): {
   rotation: Rotation;
   unused: string[];
 } {
@@ -44,12 +59,22 @@ export function buildRotation(questions: AuthoredQuestion[]): {
   const lastDay = new Map<string, number>();
   const used = new Set<string>();
   const rotation: Rotation = [];
+  if (PLAYED.length !== PLAYED_ONCE) throw new Error("PLAYED_ONCE must match the days listed here");
+  const reserved = new Set(PLAYED.flat());
   for (let day = 0; ; day++) {
-    const today: AuthoredQuestion[] = [];
-    for (const categories of slotsFor(day)) {
+    const today: AuthoredQuestion[] = (PLAYED[day] ?? []).map((id) =>
+      pool.find((q) => q.id === id)!,
+    );
+    for (const q of today) used.add(q.id);
+    for (const categories of today.length ? [] : slotsFor(day)) {
       const subjects = new Set(today.map(subject));
       const candidates = pool.filter(
-        (q) => !used.has(q.id) && categories.includes(q.category) && !subjects.has(subject(q)),
+        (q) =>
+          !used.has(q.id) &&
+          !reserved.has(q.id) &&
+          sizes.get(q.id)! >= MIN_ANSWERS &&
+          categories.includes(q.category) &&
+          !subjects.has(subject(q)),
       );
       const score = (q: AuthoredQuestion) =>
         Math.min(IDEAL_GAP, day - (lastDay.get(q.family) ?? -IDEAL_GAP)) * 10 +
@@ -57,7 +82,10 @@ export function buildRotation(questions: AuthoredQuestion[]): {
         // The first question of the day is an easy one.
         (today.length === 0 ? (3 - q.difficulty) * 4 : 0);
       const pick = candidates.toSorted((a, b) => score(b) - score(a))[0];
-      if (!pick) return { rotation, unused: pool.filter((q) => !used.has(q.id)).map((q) => q.id) };
+      if (!pick) {
+        const dealt = new Set(rotation.flatMap((d) => d.questionIds));
+        return { rotation, unused: pool.filter((q) => !dealt.has(q.id)).map((q) => q.id) };
+      }
       today.push(pick);
       used.add(pick.id);
     }

@@ -47,10 +47,9 @@ export type AuthoredMove = Base & {
   position: { fen: string } | { line: string };
   rule:
     | { type: "any" }
-    | { type: "quality" }
     | { type: "condition"; condition: MoveCondition }
-    /** Exactly these moves, best known first. */
-    | { type: "listed" };
+    /** Exactly the moves in `ranked`, or these ones ordered by how often they are played. */
+    | { type: "listed"; moves?: string[] };
   /** Best known first, by SAN. Omit to use reference-game frequencies for `position.line`. */
   ranked?: string[];
 };

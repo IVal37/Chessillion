@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { THEME_KEY } from "@/lib/theme";
+import { PixelIcon } from "./PixelIcon";
 
 const listeners = new Set<() => void>();
 const subscribe = (listener: () => void) => {
@@ -32,25 +33,7 @@ export function ThemeToggle() {
       title={dark ? "Dark mode is on" : "Dark mode is off"}
       onClick={() => setDark(!dark)}
     >
-      <svg
-        viewBox="0 0 24 24"
-        className="size-5"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth={1.7}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden
-      >
-        {dark ? (
-          <>
-            <circle cx={12} cy={12} r={4} fill="currentColor" />
-            <path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6L7 7m10 10l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4" />
-          </>
-        ) : (
-          <path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10Z" fill="currentColor" />
-        )}
-      </svg>
+      <PixelIcon name={dark ? "sun" : "moon"} />
     </button>
   );
 }

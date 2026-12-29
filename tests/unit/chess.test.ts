@@ -1,9 +1,8 @@
 import { describe, expect, it } from "vitest";
-import type { EngineScore, MoveCondition } from "@/types/content";
+import type { MoveCondition } from "@/types/content";
 import { satisfies } from "@/lib/chess/conditions";
 import { describePlacement } from "@/lib/chess/placement";
 import { legalMoves, looksLikeMove, readMoves, toUci } from "@/lib/chess/moves";
-import { bestScore, isQualityMove } from "@/lib/chess/quality";
 import { evaluateAnswer } from "@/lib/questions/evaluate";
 import { localContent } from "@/lib/questions/schedule";
 
@@ -109,43 +108,20 @@ describe("pictured positions", () => {
   });
 });
 
-describe("move quality", () => {
-  const cp = (n: number): EngineScore => ({ cp: n, mate: null });
-  const mate = (n: number): EngineScore => ({ cp: null, mate: n });
-  it.each([
-    ["the exact limit", cp(50), cp(-50), true],
-    ["one centipawn too many", cp(50), cp(-51), false],
-    ["a slower mate", mate(2), mate(6), true],
-    ["a crushing edge instead of mate", mate(2), cp(900), true],
-    ["throwing away a mate", mate(2), cp(100), false],
-    ["walking into mate", cp(0), mate(-3), false],
-    ["the longest defence", mate(-6), mate(-6), true],
-    ["a quicker loss", mate(-6), mate(-2), false],
-    ["winning less in a won position", cp(1500), cp(700), true],
-    ["letting a won position slip", cp(1500), cp(200), false],
-    ["the same rule when worse", cp(-300), cp(-390), true],
-    ["a collapse when worse", cp(-300), cp(-450), false],
-  ] as const)("%s", (_, best, played, ok) => expect(isQualityMove(best, played, 100)).toBe(ok));
-
-  it("ranks mates above centipawns and picks the best", () => {
-    expect(bestScore([cp(300), mate(5), mate(2), mate(-1)])).toEqual(mate(2));
-    expect(bestScore([mate(-1), mate(-7)])).toEqual(mate(-7));
-  });
-});
-
 describe("move questions from the bank", () => {
   const judge = (id: string, move: string) =>
     evaluateAnswer(localContent().questions.get(id)!, move);
-  it("rewards rarity among strong moves and rejects weak ones", () => {
-    expect(judge("good-sicilian", "Nf3")).toMatchObject({
+  it("rewards the less common of the moves that count", () => {
+    expect(judge("first-move", "e4")).toMatchObject({
       outcome: "correct",
       answer: { tier: "pawn" },
     });
-    expect(judge("good-sicilian", "b2b3")).toMatchObject({
-      outcome: "correct",
-      answer: { tier: "queen" },
-    });
-    expect(judge("good-sicilian", "g4")).toMatchObject({ outcome: "incorrect" });
+    expect(judge("first-move", "b2b3")).toMatchObject({ outcome: "correct" });
+  });
+  it("counts a square as targeted only by the piece that just moved, and only right now", () => {
+    expect(judge("aim-at-f7", "Bc4").outcome).toBe("correct");
+    // It could go to g5 and target f7 from there, but that is another move away.
+    expect(judge("aim-at-f7", "Nf3").outcome).toBe("incorrect");
   });
   it("accepts every legal move when the question says so", () => {
     for (const m of legalMoves(START)) expect(judge("first-move", m.san).outcome).toBe("correct");
@@ -155,10 +131,20 @@ describe("move questions from the bank", () => {
     expect(judge("first-move", "the sicilian").outcome).toBe("unreadable");
   });
   it("scores a legal move that misses the condition as incorrect", () =>
-    expect(judge("defend-e5", "a6")).toMatchObject({ outcome: "incorrect" }));
-  it("takes the reading that counts when two knights fit", () =>
-    // After 3. Bb5, only the g8 knight belongs on e7.
-    expect(judge("good-ruy-lopez", "Ne7")).toMatchObject({
+    expect(judge("knight-or-bishop", "a4")).toMatchObject({ outcome: "incorrect" }));
+  it.each([
+    ["nigth to f3", "Nf3"],
+    ["night f3", "Nf3"],
+    ["bishp c4", "Bc4"],
+    ["quen to h5", "Qh5"],
+  ])("forgives a misspelled piece: %s", (text, canonical) =>
+    expect(judge("no-pawn-white", text)).toMatchObject({
+      outcome: "correct",
+      answer: { canonical },
+    }),
+  );
+  it("takes the more common reading when two knights fit", () =>
+    expect(judge("knight-or-bishop-italian", "Ne7")).toMatchObject({
       outcome: "correct",
       answer: { canonical: "Nge7" },
     }));

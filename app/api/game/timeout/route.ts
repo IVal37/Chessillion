@@ -1,9 +1,9 @@
-import { settleRequest } from "@/lib/game/contracts";
+import { timeoutRequest } from "@/lib/game/contracts";
 import { LIMITS } from "@/lib/server/rate-limit";
 import { route } from "@/lib/server/route";
 
 export const POST = route(
-  { body: settleRequest },
+  { body: timeoutRequest },
   async ({ service, requirePlayer, limit }, { body }) => {
     const player = await requirePlayer();
     await limit(LIMITS.play, player.id);

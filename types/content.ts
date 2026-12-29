@@ -60,26 +60,11 @@ export const conditionSchema = z.discriminatedUnion("type", [
 ]);
 export type MoveCondition = z.infer<typeof conditionSchema>;
 
-export const engineScoreSchema = z.object({
-  /** Centipawns from the side to move's point of view. */
-  cp: z.number().nullable(),
-  /** Mate distance: positive when the side to move mates, negative when it gets mated. */
-  mate: z.number().nullable(),
-});
-export type EngineScore = z.infer<typeof engineScoreSchema>;
-
 export const moveValidationSchema = z.discriminatedUnion("mode", [
   z.object({ mode: z.literal("CONDITION"), condition: conditionSchema }),
   z.object({ mode: z.literal("ANY_LEGAL_MOVE") }),
   /** Hand-picked: the answer list itself decides. */
   z.object({ mode: z.literal("LISTED_MOVES") }),
-  z.object({
-    mode: z.literal("QUALITY_FILTERED_MOVE"),
-    maxLossCp: z.number().positive(),
-    engine: z.object({ name: z.string(), depth: z.number().int().positive() }),
-    /** Evaluation of every legal move, keyed by UCI. */
-    evaluations: z.record(z.string(), engineScoreSchema),
-  }),
 ]);
 export type MoveValidation = z.infer<typeof moveValidationSchema>;
 

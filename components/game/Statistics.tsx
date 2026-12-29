@@ -10,6 +10,7 @@ import { PIECE_LABEL } from "@/lib/game/pieces";
 import { formatPoints } from "@/lib/game/points";
 import { MAX_DISTANCE } from "@/lib/scoring/config";
 import { TIERS } from "@/types/content";
+import { StartLink } from "./PlayLink";
 
 export function Statistics() {
   const { data, error, reload } = useApi<{ stats: StatsView | null }>("/api/stats");
@@ -25,9 +26,7 @@ export function Statistics() {
     return (
       <>
         <p className="font-serif text-xl">Your first completed challenge will start the record.</p>
-        <Link href="/play" className="btn btn-primary mt-6">
-          Play today’s challenge
-        </Link>
+        <StartLink className="mt-6" />
       </>
     );
   }
@@ -67,8 +66,8 @@ export function Statistics() {
           >
             <PieceIcon
               piece={t}
-              tone={stats.tiers[t] ? "boxwood" : "ivory"}
-              className="h-20 sm:h-28"
+              tone={stats.tiers[t] ? "gold" : "ivory"}
+              className="size-12 sm:size-20"
             />
             <span className="mt-2 text-sm">{PIECE_LABEL[t]}</span>
             <span className="text-xl font-semibold tabular-nums">{stats.tiers[t]}</span>

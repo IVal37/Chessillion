@@ -117,11 +117,12 @@ export class GameService {
     return this.settle(playerId, input, "answered", input.answer);
   }
 
+  /** Ends the question. Whatever was still in the answer box counts as one last guess. */
   timeout(
     playerId: string,
-    input: { sessionId: string; index: number; idempotencyKey: string },
+    input: { sessionId: string; index: number; answer?: string; idempotencyKey: string },
   ): Promise<SettleResponse> {
-    return this.settle(playerId, input, "timeout");
+    return this.settle(playerId, input, "timeout", input.answer);
   }
 
   async results(playerId: string, date?: string): Promise<ResultsView> {
@@ -195,6 +196,7 @@ export class GameService {
     playerId: string,
     input: { sessionId: string; index: number; idempotencyKey: string },
     kind: "timeout",
+    lastGuess?: string,
   ): Promise<SettleResponse>;
   private async settle(
     playerId: string,
@@ -236,29 +238,32 @@ export class GameService {
 
     if (kind === "timeout" && remaining > EARLY_TIMEOUT_TOLERANCE_MS) {
       throw new GameError("TOO_EARLY", "There is still time on the clock.");
-    } else if (kind === "timeout" || remaining < -SUBMISSION_GRACE_MS) {
+    } else if (!rawAnswer || remaining < -SUBMISSION_GRACE_MS) {
       outcome = { status: "timeout", ...miss };
     } else {
-      const verdict = evaluateAnswer(this.question(loaded.challenge, input.index), rawAnswer ?? "");
-      if (verdict.outcome === "unreadable")
+      const verdict = evaluateAnswer(this.question(loaded.challenge, input.index), rawAnswer);
+      if (verdict.outcome === "correct") {
+        const { tier, canonical } = verdict.answer;
+        outcome = {
+          status: "answered",
+          submittedAnswer: verdict.submitted,
+          canonicalAnswer: canonical,
+          isCorrect: true,
+          tier,
+          distance: distanceForTier(tier, scoringConfig(loaded.challenge.scoringVersion)),
+        };
+      } else if (kind === "timeout") {
+        outcome = { status: "timeout", ...miss, submittedAnswer: rawAnswer };
+      } else if (verdict.outcome === "unreadable") {
         throw new GameError(
           "NOT_A_MOVE",
           "That is not a chess move. The ? explains how to write one.",
         );
-      if (verdict.outcome === "incorrect") {
+      } else {
         const { submitted } = verdict;
         await this.repo.recordMiss({ sessionId: input.sessionId, index: input.index, submitted });
         return { state: "wrong", submitted };
       }
-      const { tier, canonical } = verdict.answer;
-      outcome = {
-        status: "answered",
-        submittedAnswer: verdict.submitted,
-        canonicalAnswer: canonical,
-        isCorrect: true,
-        tier,
-        distance: distanceForTier(tier, scoringConfig(loaded.challenge.scoringVersion)),
-      };
     }
 
     const result = await this.repo.finalizeAttempt({ ...input, ...outcome, now });

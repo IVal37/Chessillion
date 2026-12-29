@@ -29,6 +29,10 @@ export const CURRENT_SCORING_VERSION: ScoringVersion = "v1";
 
 export const QUESTIONS_PER_CHALLENGE = 5;
 export const QUESTION_SECONDS = 25;
+/** Fewer than this leaves too little to think of, and too little to be rare. */
+export const MIN_ANSWERS = 10;
+/** The days that were played before MIN_ANSWERS. They run once, and the rest repeat without them. */
+export const PLAYED_ONCE = 3;
 /** Five kings. The database checks the same limit. */
 export const MAX_DISTANCE = 500;
 
@@ -37,6 +41,3 @@ export const SUBMISSION_GRACE_MS = 1_500;
 
 /** Reference games a position needs before its frequencies may decide rarity. */
 export const MIN_REFERENCE_GAMES = 1_000;
-
-/** Largest evaluation drop, in centipawns, still counted as a reasonably strong move. */
-export const MAX_QUALITY_LOSS_CP = 100;

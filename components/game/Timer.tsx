@@ -7,12 +7,12 @@ export function Timer({ remaining }: { remaining: number | null }) {
   const seconds = Math.ceil(ms / 1000);
   const urgent = remaining !== null && seconds <= URGENT_SECONDS;
   return (
-    <div className={`text-right ${urgent ? "text-brick" : ""}`}>
+    <div className={`text-right ${urgent ? "text-brick" : "text-accent"}`}>
       <div
         role="timer"
         aria-label={`${seconds} seconds left`}
         data-testid="timer"
-        className="font-display text-[3.25rem] leading-[0.85] tabular-nums lining-nums sm:text-7xl"
+        className="font-display text-6xl leading-[0.8] tabular-nums lining-nums roomy:text-8xl"
       >
         {seconds}
       </div>
@@ -26,14 +26,15 @@ export function Timer({ remaining }: { remaining: number | null }) {
   );
 }
 
+/** One block for each second. */
 export function TimerBar({ remaining }: { remaining: number | null }) {
-  const share = (remaining ?? 0) / (QUESTION_SECONDS * 1000);
+  const seconds = Math.ceil((remaining ?? 0) / 1000);
+  const lit = seconds <= URGENT_SECONDS ? "bg-brick" : "bg-accent";
   return (
-    <div className="h-[3px] w-full bg-stone" aria-hidden>
-      <div
-        className={`h-full origin-left ${share * QUESTION_SECONDS <= URGENT_SECONDS ? "bg-brick" : "bg-accent"}`}
-        style={{ transform: `scaleX(${share})` }}
-      />
+    <div className="flex gap-0.5 roomy:gap-1" aria-hidden>
+      {Array.from({ length: QUESTION_SECONDS }, (_, i) => (
+        <span key={i} className={`h-2.5 flex-1 roomy:h-3.5 ${i < seconds ? lit : "bg-stone"}`} />
+      ))}
     </div>
   );
 }

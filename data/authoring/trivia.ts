@@ -10,7 +10,7 @@ export const trivia: AuthoredText[] = [
   q({
     id: "chess-variants",
     family: "variants",
-    prompt: "Name a chess variant, or a historic or regional relative of chess.",
+    prompt: "Name a chess variant.",
     difficulty: 1,
     tiers: {
       king: ["Dunsany's Chess"],
@@ -164,7 +164,7 @@ export const trivia: AuthoredText[] = [
   q({
     id: "famous-games",
     family: "fiction",
-    prompt: "Name a chess game famous enough to have its own nickname.",
+    prompt: "Name a famous chess game by its nickname.",
     difficulty: 5,
     tiers: {
       king: ["The Pearl of Zandvoort"],

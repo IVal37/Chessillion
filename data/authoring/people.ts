@@ -63,14 +63,6 @@ const champions: Omit<PeopleQuestion, "family">[] = [
     names:
       "Magnus Carlsen; Garry Kasparov; Gukesh Dommaraju; Viswanathan Anand; Fabiano Caruana; Ding Liren; Ian Nepomniachtchi; Vladimir Kramnik; Javokhir Sindarov; Sergey Karjakin; Veselin Topalov; Boris Gelfand; Peter Leko; Alexei Shirov; Vasyl Ivanchuk; Ruslan Ponomariov; Rustam Kasimdzhanov; Michael Adams",
   },
-  {
-    id: "faced-magnus-or-garry",
-    prompt:
-      "Name someone who played Magnus Carlsen or Garry Kasparov in a World Championship match.",
-    difficulty: 3,
-    names:
-      "Viswanathan Anand; Anatoly Karpov; Fabiano Caruana; Ian Nepomniachtchi; Vladimir Kramnik; Sergey Karjakin; Nigel Short",
-  },
 ];
 
 /** Prompt and countries. Small chess nations share a question; the big ones stand alone. */
@@ -338,7 +330,7 @@ const women: Omit<PeopleQuestion, "family">[] = [
   },
   {
     id: "women-grandmasters",
-    prompt: "Name a woman who holds the full grandmaster title.",
+    prompt: "Name a woman who has earned the full grandmaster title.",
     difficulty: 2,
     where: (p) => woman(p) && grandmaster(p),
   },
@@ -452,21 +444,21 @@ const BLITZ =
 const events: Omit<PeopleQuestion, "family">[] = [
   {
     id: "won-candidates",
-    prompt: "Name a player who has won the Candidates and earned a shot at the world title.",
+    prompt: "Name a player who has won the Candidates Tournament.",
     difficulty: 2,
     names:
       "Magnus Carlsen; Bobby Fischer; Garry Kasparov; Gukesh Dommaraju; Fabiano Caruana; Ian Nepomniachtchi; Javokhir Sindarov; Viswanathan Anand; Anatoly Karpov; Mikhail Tal; Boris Spassky; Sergey Karjakin; Tigran Petrosian; Vasily Smyslov; Viktor Korchnoi; Nigel Short; Boris Gelfand; Veselin Topalov; Peter Leko; Gata Kamsky; Alexei Shirov; David Bronstein; Isaac Boleslavsky",
   },
   {
     id: "won-world-cup",
-    prompt: "Name a player who has finished in the top three of a Chess World Cup since 2005.",
+    prompt: "Name a player who has finished in the top three of a FIDE World Cup since 2005.",
     difficulty: 2,
     names:
       "Magnus Carlsen; Fabiano Caruana; R Praggnanandhaa; Javokhir Sindarov; Ding Liren; Levon Aronian; Vladimir Kramnik; Sergey Karjakin; Wesley So; Anish Giri; Maxime Vachier-Lagrave; Vasyl Ivanchuk; Alexander Grischuk; Boris Gelfand; Peter Svidler; Teimour Radjabov; Jan-Krzysztof Duda; Gata Kamsky; Alexei Shirov; Ruslan Ponomariov; Wei Yi; Andrey Esipenko; Dmitry Andreikin; Evgeny Tomashevsky; Étienne Bacrot",
   },
   {
     id: "won-tata-steel",
-    prompt: "Name a player who has won the Tata Steel (Wijk aan Zee) tournament.",
+    prompt: "Name a player who has won the Tata Steel tournament in Wijk aan Zee.",
     difficulty: 2,
     names: TATA,
   },
@@ -499,13 +491,13 @@ const events: Omit<PeopleQuestion, "family">[] = [
   },
   {
     id: "blitz-medalists",
-    prompt: "Name a player with a medal from a World Rapid or World Blitz Championship.",
+    prompt: "Name a player who has won a medal at the World Rapid or World Blitz Championship.",
     difficulty: 1,
     names: `${RAPID}; ${BLITZ}; Hikaru Nakamura; Fabiano Caruana; Alireza Firouzja; Vincent Keymer; Vladimir Fedoseev; Arjun Erigaisi; Vladislav Artemiev; Yu Yangyi; Jan-Krzysztof Duda; Vladimir Kramnik; Veselin Topalov; Teimour Radjabov; Peter Svidler; Ruslan Ponomariov; Haik M. Martirosyan; Gata Kamsky; Vugar Gashimov`,
   },
   {
     id: "won-world-junior",
-    prompt: "Name a player who won the World Junior Championship.",
+    prompt: "Name a player who has won the World Junior Championship.",
     difficulty: 3,
     names:
       "Garry Kasparov; Viswanathan Anand; Anatoly Karpov; Boris Spassky; Levon Aronian; Maxime Vachier-Lagrave; Shakhriyar Mamedyarov; Pentala Harikrishna; Borislav Ivkov; Oscar Panno; William Lombardy; Florin Gheorghiu; Bojan Kurajica; Bruno Parma; Alexander Beliavsky; Tony Miles; Valery Chekhov; Artur Yusupov; Sergey Dolmatov; Yasser Seirawan; Andrei Sokolov; Kiril Georgiev; Curt Hansen; Maxim Dlugy; Joël Lautier; Ilya Gurevich; Vladimir Akopian; Emil Sutovsky; Tal Shaked; Darmen Sadvakasov; Lázaro Bruzón; Ahmed Adly; Abhijeet Gupta; Dmitry Andreikin; Dariusz Świercz; Alexander Ipatov; Yu Yangyi; Lu Shanglei; Mikhail Antipov; Jeffery Xiong; Aryan Tari; Parham Maghsoodloo; Zaven Andriasian; Péter Ács; Marc'Andria Maurizzi; Walter Arencibia; Julio Kaplan; Werner Hug; Pablo Zarnicki; Igor Miladinović; Roman Slobodjan",
@@ -585,27 +577,27 @@ const before = (year: number) => (p: Player) => p.bornYear <= year - 17;
 const eras: Omit<PeopleQuestion, "family">[] = [
   {
     id: "played-before-1900",
-    prompt: "Name a chess player who was playing before 1900.",
+    prompt: "Name a chess player who was active before 1900.",
     difficulty: 2,
     where: before(1900),
     names: "José Raúl Capablanca",
   },
   {
     id: "played-before-1950",
-    prompt: "Name a chess player who was playing before 1950.",
+    prompt: "Name a chess player who was active before 1950.",
     difficulty: 2,
     where: before(1950),
     names: "Bobby Fischer",
   },
   {
     id: "played-before-1975",
-    prompt: "Name a chess player who was playing before 1975.",
+    prompt: "Name a chess player who was active before 1975.",
     difficulty: 1,
     where: before(1975),
   },
   {
     id: "played-before-1990",
-    prompt: "Name a chess player who was playing before 1990.",
+    prompt: "Name a chess player who was active before 1990.",
     difficulty: 1,
     where: before(1990),
     names: "Judit Polgár; Sofia Polgar",

@@ -1,75 +1,76 @@
 "use client";
 
-import { motion, useTransform } from "motion/react";
+import { motion, useTransform, type MotionValue } from "motion/react";
 import { memo } from "react";
 import { PIECE_LABEL } from "@/lib/game/pieces";
-import { TIERS } from "@/types/content";
-import { BOARD, diamond, stepCenter, VIEW_BOX } from "./geometry";
-import { PieceShape } from "./PieceArt";
+import { TIERS, type Tier } from "@/types/content";
+import { BOUNDS, PIECE_BOX, stepCenter, type Point } from "./geometry";
 import type { Progression } from "./useProgression";
 
-const Tiles = memo(function Tiles() {
+/** The style sheet sets the size of a tile, always so that the art keeps whole pixels. */
+const tiles = (n: number) => `calc(var(--tile) * ${n})`;
+/** The part that must stay in view: the seven squares of the path and the tallest piece. */
+const FRAME = { left: 1, top: -4.4, width: 8, height: 5.9 };
+
+/** Places a picture of the given size so that `anchor`, measured from its corner, is at `at`. */
+const place = (at: Point, width: number, height: number, anchor: Point) => ({
+  left: tiles(at.x - anchor.x - FRAME.left),
+  top: tiles(at.y - anchor.y - FRAME.top),
+  width: tiles(width),
+  height: tiles(height),
+});
+
+const ORIGIN = { x: 0, y: 0 };
+const PIECE = [
+  PIECE_BOX.width,
+  PIECE_BOX.height,
+  { x: PIECE_BOX.width / 2, y: PIECE_BOX.foot },
+] as const;
+const RING = [3, 1.5, { x: 1.5, y: 0.75 }] as const;
+
+const sprite = (tier: Tier, waiting: boolean) => ({
+  backgroundPosition: `${(TIERS.indexOf(tier) / (TIERS.length - 1)) * 100}% ${waiting ? 100 : 0}%`,
+});
+
+const Board = memo(function Board() {
   return (
-    <g>
-      <path
-        transform="translate(0 26)"
-        opacity={0.28}
-        d={BOARD.ivoryLeft + BOARD.ivoryRight + BOARD.mossLeft + BOARD.mossRight}
-        fill="#0c1610"
-      />
-      <path d={BOARD.ivoryLeft} fill="#b9b096" />
-      <path d={BOARD.mossLeft} fill="#4b5f45" />
-      <path d={BOARD.ivoryRight} fill="#968d74" />
-      <path d={BOARD.mossRight} fill="#394a35" />
-      <path d={BOARD.ivoryTop} fill="#f1ebdc" />
-      <path d={BOARD.mossTop} fill="#748b6a" />
-      <path
-        d={BOARD.ivoryTop + BOARD.mossTop}
-        fill="none"
-        stroke="#243b2e"
-        strokeOpacity={0.16}
-        strokeWidth={0.8}
-      />
-    </g>
+    <div
+      className="climb-board"
+      style={place(ORIGIN, BOUNDS.right - BOUNDS.left, (BOUNDS.bottom - BOUNDS.top) / 2, {
+        x: -BOUNDS.left,
+        y: -BOUNDS.top / 2,
+      })}
+    />
   );
 });
 
-/** The six steps double as the legend: each piece waits on its own. */
+/** The six steps double as the legend: each piece waits on its own, and its square lights up. */
 const Steps = memo(function Steps({ step }: { step: number }) {
   return (
-    <g>
-      {TIERS.map((tier, i) => {
-        const at = i + 1;
-        return (
-          <g key={tier}>
-            <path d={diamond(stepCenter(at))} fill="#c5a66b" />
-            <path
-              d={diamond(stepCenter(at), 0.8)}
-              fill="none"
-              stroke="#fbf3dc"
-              strokeOpacity={0.75}
-              strokeWidth={1.4}
-            />
-          </g>
-        );
-      })}
-      {TIERS.toReversed().map((tier) => {
-        const at = TIERS.indexOf(tier) + 1;
-        const { x, y } = stepCenter(at);
-        return (
-          <g
-            key={tier}
-            transform={`translate(${x} ${y + 4}) scale(0.86)`}
-            opacity={at > step ? 0.62 : 0}
-            style={{ transition: "opacity 160ms" }}
-          >
-            <PieceShape piece={tier} tone="ivory" />
-          </g>
-        );
-      })}
-    </g>
+    <>
+      {TIERS.map((tier, i) => (
+        <div
+          key={tier}
+          className="climb-lit"
+          style={{ ...place(stepCenter(i + 1), 2, 1, { x: 1, y: 0.5 }), opacity: +(i < step) }}
+        />
+      ))}
+      {TIERS.map((tier, i) => (
+        <div
+          key={tier}
+          className="climb-piece"
+          style={{
+            ...place(stepCenter(i + 1), ...PIECE),
+            ...sprite(tier, true),
+            opacity: +(i >= step),
+          }}
+        />
+      )).toReversed()}
+    </>
   );
 });
+
+const useTiles = (value: MotionValue<number>) => useTransform(value, tiles);
 
 export function ProgressionBoard({
   progression,
@@ -80,14 +81,14 @@ export function ProgressionBoard({
 }) {
   const { step, motion: m } = progression;
   const tier = TIERS[step - 1];
-  const shadow = useTransform(m.lift, [0, -34], [0.42, 0.18]);
-  const shadowScale = useTransform(m.lift, [0, -34], [1, 0.72]);
-  const glowScale = useTransform(m.glow, [0, 1], [0.7, 1.35]);
-  const around = { transformOrigin: "50% 50%", transformBox: "fill-box" } as const;
+  const x = useTiles(m.x);
+  const y = useTiles(m.y);
+  const lift = useTiles(m.lift);
+  const ringScale = useTransform(m.glow, [0, 1], [0.6, 1]);
 
   return (
     <div
-      className={`overflow-hidden ${className}`}
+      className={`climb flex items-center justify-center ${className}`}
       role="img"
       aria-label={
         tier
@@ -97,33 +98,29 @@ export function ProgressionBoard({
       data-testid="progression"
       data-piece={tier ?? "none"}
     >
-      <svg viewBox={VIEW_BOX} className="size-full overflow-visible" aria-hidden>
-        <Tiles />
+      <div
+        className="relative isolate shrink-0"
+        style={{ width: tiles(FRAME.width), height: tiles(FRAME.height) }}
+        aria-hidden
+      >
+        <Board />
         <Steps step={step} />
-        <motion.g style={{ x: m.x, y: m.y }}>
-          <motion.g style={{ opacity: m.glow, scale: glowScale, ...around }}>
-            <ellipse rx={46} ry={26} fill="#f3dda6" opacity={0.75} />
-            <ellipse rx={52} ry={30} fill="none" stroke="#c5a66b" strokeWidth={2.5} />
-          </motion.g>
-          <motion.ellipse
-            cx={5}
-            cy={3}
-            rx={22}
-            ry={12}
-            fill="#141d17"
-            style={{ opacity: shadow, scale: shadowScale, ...around }}
+        <motion.div className="absolute inset-0" style={{ x, y }}>
+          <motion.div
+            className="climb-ring"
+            style={{ ...place(ORIGIN, ...RING), opacity: m.glow, scale: ringScale }}
           />
-          <motion.g style={{ y: m.lift }}>
-            <motion.g
-              style={{ scaleY: m.stretch, transformOrigin: "50% 100%", transformBox: "fill-box" }}
-            >
-              <g transform="translate(0 4)">
-                <PieceShape piece={tier ?? "pawn"} />
-              </g>
-            </motion.g>
-          </motion.g>
-        </motion.g>
-      </svg>
+          <motion.div
+            className="climb-piece origin-[50%_88%]"
+            style={{
+              ...place(ORIGIN, ...PIECE),
+              ...sprite(tier ?? "pawn", false),
+              y: lift,
+              scaleY: m.stretch,
+            }}
+          />
+        </motion.div>
+      </div>
     </div>
   );
 }

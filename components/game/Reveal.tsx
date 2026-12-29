@@ -20,11 +20,11 @@ export function Reveal({ attempt, landed }: { attempt: RevealedAttempt; landed: 
         ? "text-3xl lg:text-[2.6rem]"
         : "text-[2.35rem] sm:text-5xl lg:text-6xl";
   return (
-    <div data-testid="reveal" data-tier={tier ?? "miss"} role="status">
+    <div className="pixel-shadow" data-testid="reveal" data-tier={tier ?? "miss"} role="status">
       <p className={`font-display leading-[1.08] break-words ${size}`}>{headline}</p>
-      <p className="mt-3 min-h-8 text-xl lg:text-2xl">
+      <p className="mt-2 min-h-9 font-display text-3xl leading-tight lg:text-4xl">
         {tier
-          ? landed && <strong className="font-semibold">{PIECE_LABEL[tier]}</strong>
+          ? landed && <strong className="font-normal text-[#ffc651]">{PIECE_LABEL[tier]}</strong>
           : submitted && <s className="text-ivory/75 decoration-1">{submitted}</s>}
       </p>
     </div>

@@ -23,9 +23,8 @@ test("a whole day is played, saved and shown without a server", async ({ page })
 
   await page.goto("./");
   await expect(page.getByText(/#001, next in 1[12]:/)).toBeVisible();
-  await page.getByRole("link", { name: "Play today’s challenge" }).click();
+  await page.getByRole("link", { name: "Start today’s challenge" }).click();
   await expect(page).toHaveURL(/\/Chessillion\/play/);
-  await page.getByRole("button", { name: "Begin" }).click();
   await expect(game(page)).toHaveAttribute("data-state", "QUESTION_ACTIVE");
 
   await answerText(page, "definitely not an answer");
@@ -35,7 +34,11 @@ test("a whole day is played, saved and shown without a server", async ({ page })
 
   const tiers: Tier[] = ["pawn", "knight", "bishop", "pawn", "queen"];
   for (const [index, tier] of tiers.entries()) {
-    await answerText(page, answerFor(index, tier));
+    if (index === 1) {
+      // Typed but never sent. It counts when the clock runs out.
+      await field(page).fill(answerFor(index, tier));
+      await page.clock.runFor(25_500);
+    } else await answerText(page, answerFor(index, tier));
     await expectReveal(page, tier);
     await next(page).click();
   }
@@ -53,7 +56,7 @@ test("a whole day is played, saved and shown without a server", async ({ page })
   await expect(page.getByRole("link", { name: "See today’s result" })).toBeVisible();
   await page.clock.fastForward("12:00:00");
   await expect(page.getByText(/#002, next in 23:/)).toBeVisible();
-  await expect(page.getByRole("link", { name: "Play today’s challenge" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Start today’s challenge" })).toBeVisible();
 
   expect(missing).toEqual([]);
   expect(requests.filter((url) => url.includes("/api/"))).toEqual([]);

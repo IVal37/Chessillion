@@ -423,7 +423,7 @@ const variants = [
   q({
     id: "chess-relatives",
     family: "variants",
-    prompt: "Name a board game, old or modern, that is similar to chess.",
+    prompt: "Name a board game similar to chess.",
     difficulty: 1,
     answers:
       "Checkers | Draughts; Go | Weiqi | Baduk; Shogi | Japanese Chess; Xiangqi | Chinese Chess; Stratego; Chaturanga; Shatranj; Backgammon; Othello | Reversi; Chinese Checkers; Hive; Janggi | Korean Chess; Makruk | Thai Chess; Risk; Battle Chess; Onitama; Three-Dimensional Chess | 3D Chess | Tri-Dimensional Chess | Star Trek Chess; Dejarik | Holochess; Arimaa; Khet | Laser Chess; Tafl | Hnefatafl | Viking Chess; Nine Men's Morris | Mill | Morris; Connect Four | Connect 4; Senet; Jungle | Dou Shou Qi | Animal Chess; Tak; Quoridor; Abalone; Santorini; Sittuyin | Burmese Chess; Shatar | Mongolian Chess; Senterej | Ethiopian Chess; Tamerlane Chess; Courier Chess; Cyvasse; Hexapawn; Chaturaji; The Duke; Feudal; Gess; Navia Dratp; Jetan | Martian Chess; Dragonchess; Chessers; Fanorona; Lines of Action; Pente; Gomoku; Mancala; Banqi; Ouk Chatrang | Cambodian Chess; Halma; International Draughts; YINSH; Tzaar; Blokus; Quarto; Shobu; Pylos; Kamisado; Camelot; Rithmomachia; Konane; Surakarta",

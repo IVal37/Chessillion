@@ -22,7 +22,7 @@ create table public.questions (
   prompt text not null,
   difficulty smallint not null check (difficulty between 1 and 5),
   validation_mode text not null
-    check (validation_mode in ('TEXT', 'CONDITION', 'ANY_LEGAL_MOVE', 'LISTED_MOVES', 'QUALITY_FILTERED_MOVE')),
+    check (validation_mode in ('TEXT', 'CONDITION', 'ANY_LEGAL_MOVE', 'LISTED_MOVES')),
   metadata jsonb not null default '{}',
   status text not null default 'active' check (status in ('active', 'retired')),
   created_at timestamptz not null default now()

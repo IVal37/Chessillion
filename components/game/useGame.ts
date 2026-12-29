@@ -14,6 +14,7 @@ import type {
 import { transition } from "@/lib/game/machine";
 import { QUESTIONS_PER_CHALLENGE } from "@/lib/scoring/config";
 import { ensureSignedIn } from "@/lib/supabase/browser";
+import { pressPlay, takeEntrance } from "./entrance";
 import { useCountdown } from "./useCountdown";
 
 /** Long enough to take in the new screen before the pawn sets off. */
@@ -22,7 +23,7 @@ const MISS_PAUSE_MS = 450;
 const TIMEOUT_RETRY_MS = 400;
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-type Settle = { kind: "answer"; answer: string } | { kind: "timeout" };
+type Settle = { kind: "answer" | "timeout"; answer: string };
 
 export function useGame(progression: Progression) {
   const { place, climb } = progression;
@@ -38,6 +39,8 @@ export function useGame(progression: Progression) {
 
   /** One key per question, reused by every retry of its submission. */
   const idempotencyKey = useRef("");
+  /** What is in the answer box right now. When time runs out, it is the last guess. */
+  const typed = useRef("");
   /** Synchronous guard: two clicks in the same frame both still see the old React state. */
   const busy = useRef(false);
   const mounted = useRef(true);
@@ -64,6 +67,7 @@ export function useGame(progression: Progression) {
   const activate = useCallback(
     (question: ActiveQuestion) => {
       idempotencyKey.current = crypto.randomUUID();
+      typed.current = "";
       setActive(question);
       setReveal(null);
       setNotice(null);
@@ -102,6 +106,10 @@ export function useGame(progression: Progression) {
           "/api/game/session",
         );
         if (!isCurrent()) return;
+        // No clock starts until the player presses the button on the title screen.
+        const pressed = takeEntrance();
+        const underWay = existing && (existing.active || existing.status === "completed");
+        if (!pressed && !underWay) return send("NOT_PRESSED");
         if (existing) return await adopt(existing);
         send("NO_SESSION");
         await ensureSignedIn();
@@ -165,6 +173,14 @@ export function useGame(progression: Progression) {
     }
   }, [activate, fail, place, session]);
 
+  // The question needs no more than the button that led here.
+  const starting = state === "READY";
+  useEffect(() => {
+    if (!starting) return;
+    const soon = setTimeout(() => void openNext());
+    return () => clearTimeout(soon);
+  }, [openNext, starting]);
+
   const settle = useCallback(
     /** Resolves to true when the answer was wrong and the player may try again. */
     async (input: Settle): Promise<boolean> => {
@@ -211,7 +227,7 @@ export function useGame(progression: Progression) {
 
   const expired = remaining === 0 && state === "QUESTION_ACTIVE";
   useEffect(() => {
-    if (expired) void settle({ kind: "timeout" });
+    if (expired) void settle({ kind: "timeout", answer: typed.current });
   }, [expired, settle]);
 
   return {
@@ -226,12 +242,16 @@ export function useGame(progression: Progression) {
     isLast: (session?.currentIndex ?? 0) >= QUESTIONS_PER_CHALLENGE,
     openNext,
     answer: (answer: string) => settle({ kind: "answer", answer }),
+    type: (text: string) => {
+      typed.current = text;
+    },
     finish: () => {
       audio.play("complete");
       send("FINISH");
     },
     retry: () => {
       setError(null);
+      pressPlay();
       send("RETRY");
     },
   };

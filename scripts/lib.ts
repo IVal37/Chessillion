@@ -49,14 +49,6 @@ export type FrequencyFixture = {
   >;
 };
 
-export type EvaluationFixture = {
-  engine: { name: string; depth: number };
-  positions: Record<
-    string,
-    { fen: string; evaluations: Record<string, import("../types/content").EngineScore> }
-  >;
-};
-
 export type PlayerRow = {
   name: string;
   surname: string;

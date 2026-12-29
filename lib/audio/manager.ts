@@ -1,6 +1,6 @@
 import type { Tier } from "@/types/content";
 
-export type SoundName = "move" | "incorrect" | "complete" | Tier;
+export type SoundName = "move" | "gate" | "incorrect" | "complete" | Tier;
 
 const STORAGE_KEY = "chessillion:muted";
 const MASTER_VOLUME = 0.5;
@@ -24,6 +24,12 @@ const arpeggio = (tones: number[], step: number, length: number, gain: number): 
   tones.map((hz, i) => ({ at: i * step, hz, length, gain }));
 
 const SCORES: Record<Exclude<SoundName, "move">, Note[]> = {
+  // Heavy doors falling shut.
+  gate: [
+    { at: 0, hz: 62, length: 0.5, gain: 0.5 },
+    { at: 0.02, hz: 93, length: 0.3, gain: 0.25, type: "triangle" },
+    { at: 0.13, hz: 58, length: 0.4, gain: 0.18 },
+  ],
   incorrect: [
     { at: 0, hz: 174.6, length: 0.26, gain: 0.2 },
     { at: 0.11, hz: 146.8, length: 0.36, gain: 0.18 },
@@ -107,8 +113,9 @@ class AudioManager {
     const { context, master } = this;
     if (!context || !master || this.isMuted() || context.state !== "running") return;
     try {
-      if (name === "move") this.knock(context, master, strength);
-      else for (const note of SCORES[name]) this.strike(context, master, note);
+      if (name === "move" || name === "gate") this.knock(context, master, strength);
+      if (name === "move") return;
+      for (const note of SCORES[name]) this.strike(context, master, note);
     } catch {
       // Sound is decoration. Never let it interrupt the game.
     }

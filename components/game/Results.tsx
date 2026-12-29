@@ -16,6 +16,7 @@ import { MAX_DISTANCE } from "@/lib/scoring/config";
 import { Countdown } from "./Countdown";
 import { DistributionChart } from "./DistributionChart";
 import { MISS_LABEL } from "./Reveal";
+import { StartLink } from "./PlayLink";
 
 export function Results() {
   const date = useSearchParams().get("date");
@@ -28,9 +29,7 @@ export function Results() {
     return (
       <>
         <h1 className="font-display text-5xl">No result yet</h1>
-        <Link href="/play" className="btn btn-primary mt-8">
-          Play today’s challenge
-        </Link>
+        <StartLink className="mt-8" />
       </>
     );
   }
@@ -141,9 +140,9 @@ function AnswerRow({ attempt: a }: { attempt: RevealedAttempt }) {
   return (
     <li className="py-3" data-testid="answer-row">
       <div className="flex items-center gap-4">
-        <span className="grid h-14 w-7 shrink-0 place-items-center">
+        <span className="grid size-12 shrink-0 place-items-center">
           {a.tier ? (
-            <PieceIcon piece={a.tier} className="h-14" label={PIECE_LABEL[a.tier]} />
+            <PieceIcon piece={a.tier} className="size-12" label={PIECE_LABEL[a.tier]} />
           ) : (
             <span aria-hidden className="block h-0.5 w-4 bg-ink-soft" />
           )}

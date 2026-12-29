@@ -1,4 +1,5 @@
 import { Chess, type Move } from "chess.js";
+import { editDistance } from "@/lib/validation/normalize";
 
 export function toUci(move: Pick<Move, "from" | "to" | "promotion">): string {
   return `${move.from}${move.to}${move.promotion ?? ""}`;
@@ -19,6 +20,30 @@ const PIECES: Record<string, string> = {
   pawn: "p",
 };
 
+/** Every other word that may appear in a move, which must not be mistaken for a misspelled piece. */
+const OTHER_WORDS = new Set(
+  "move moves goes take takes capture captures from into promote promotes promoting become becomes with check checkmate mate side kingside queenside castles castling castled long short passant".split(
+    " ",
+  ),
+);
+/** The names to correct towards, with "knight" also as it sounds. */
+const NAMES = [
+  ...Object.keys(PIECES).map((name) => [name, name] as const),
+  ["night", "knight"],
+] as const;
+
+/** "nigth to f3" and "bishp c4" → the piece that was meant. */
+function fixPieceNames(text: string): string {
+  return text.replace(/[a-z]{4,}/g, (word) => {
+    if (PIECES[word] || PIECES[word.replace(/s$/, "")] || OTHER_WORDS.has(word)) return word;
+    const meant = NAMES.find(([name]) => {
+      const limit = name.length >= 6 ? 2 : 1;
+      return name[0] === word[0] && editDistance(word, name, limit) <= limit;
+    });
+    return meant ? meant[1] : word;
+  });
+}
+
 type Reading = {
   castle?: "k" | "q";
   piece?: string;
@@ -37,7 +62,7 @@ function read(notation: string): Reading[] {
     .replace(/\be\s*p\b|\ben passant\b/i, " ")
     .replace(/\s+/g, " ")
     .trim();
-  const lower = text.toLowerCase();
+  const lower = fixPieceNames(text.toLowerCase());
 
   if (
     /^[o0][\s-]?[o0][\s-]?[o0]$|^(castles? )?(long|queen ?side)( castl\w+)?$|^castles? (long|queen ?side)$/.test(

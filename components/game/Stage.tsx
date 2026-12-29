@@ -36,7 +36,7 @@ export function Stage({
   buttonRef: Ref<HTMLButtonElement>;
 }) {
   return (
-    <div className="relative flex min-h-dvh flex-1 flex-col overflow-hidden bg-forest text-ivory">
+    <div className="stage-page relative flex min-h-dvh flex-1 flex-col overflow-hidden text-ivory">
       <ProgressionBoard
         progression={progression}
         className="absolute inset-0 pt-64 pb-20 sm:pt-52 lg:pt-16 lg:pr-4 lg:pb-6 lg:pl-[22%]"

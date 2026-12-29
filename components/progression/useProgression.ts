@@ -13,7 +13,8 @@ import { TIERS, type Tier } from "@/types/content";
 import { stepCenter } from "./geometry";
 
 const STEP_SECONDS = 0.27;
-const HOP = 26;
+/** In tiles, like the rest of the board. */
+const HOP = 0.65;
 
 const pause = (seconds: number) =>
   new Promise<void>((resolve) => setTimeout(resolve, seconds * 1000));
@@ -48,9 +49,10 @@ export function useProgression() {
     (tier: Tier | null) => {
       const to = tier ? TIERS.indexOf(tier) + 1 : 0;
       position.jump(to);
+      glow.jump(tier ? 1 : 0);
       setStep(to);
     },
-    [position],
+    [glow, position],
   );
 
   const climb = useCallback(
@@ -79,12 +81,12 @@ export function useProgression() {
         }
       }
       audio.play(tier);
-      if (!reduced) {
+      if (reduced) glow.jump(1);
+      else
         await run(
           animate(stretch, [0.6, 1.12, 1], { duration: 0.42, ease: "easeOut" }),
-          animate(glow, [0, 1, 0], { duration: 0.6, ease: "easeOut" }),
+          animate(glow, 1, { duration: 0.3, ease: "easeOut" }),
         );
-      }
     },
     [glow, lift, position, reduced, stretch],
   );

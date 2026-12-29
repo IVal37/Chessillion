@@ -2,6 +2,7 @@
 export type GameState =
   | "LOADING"
   | "HOME"
+  | "TITLE"
   | "READY"
   | "QUESTION_LOADING"
   | "QUESTION_ACTIVE"
@@ -14,6 +15,7 @@ export type GameState =
 
 export type GameEvent =
   | "NO_SESSION"
+  | "NOT_PRESSED"
   | "SESSION_READY"
   | "SESSION_ACTIVE"
   | "SESSION_COMPLETE"
@@ -31,6 +33,8 @@ export type GameEvent =
 const TRANSITIONS: Record<GameState, Partial<Record<GameEvent, GameState>>> = {
   LOADING: {
     NO_SESSION: "HOME",
+    // Nobody pressed the button, so the title screen comes first.
+    NOT_PRESSED: "TITLE",
     SESSION_READY: "READY",
     SESSION_ACTIVE: "QUESTION_ACTIVE",
     SESSION_COMPLETE: "RESULTS",
@@ -42,6 +46,7 @@ const TRANSITIONS: Record<GameState, Partial<Record<GameEvent, GameState>>> = {
     SESSION_COMPLETE: "RESULTS",
     FAIL: "ERROR",
   },
+  TITLE: {},
   READY: { OPEN_QUESTION: "QUESTION_LOADING", FAIL: "ERROR" },
   // REVEAL: the server found that the question had already been decided, e.g. in another tab.
   QUESTION_LOADING: { QUESTION_SHOWN: "QUESTION_ACTIVE", REVEAL: "ANSWER_REVEAL", FAIL: "ERROR" },
