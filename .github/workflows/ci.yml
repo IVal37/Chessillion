@@ -62,7 +62,11 @@ jobs:
           cache: npm
       - run: npm ci
       - run: ${{ matrix.build }}
-      - run: npx playwright install --with-deps --only-shell chromium
+      # This download sometimes hangs, so it gets a time limit and a second try.
+      - name: Install the test browser
+        run: |
+          install() { timeout -k 10 180 npx playwright install --with-deps --only-shell chromium; }
+          install || install
       - run: ${{ matrix.test }}
       - if: failure()
         uses: actions/upload-artifact@v7
