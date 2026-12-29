@@ -2,7 +2,10 @@ import { TIERS, type AcceptedAnswer, type TextQuestion } from "@/types/content";
 import { editDistance, normalizeAnswer, soundOf } from "./normalize";
 
 export type MatchResult =
-  { status: "match"; answer: AcceptedAnswer; via: "exact" | "typo" } | { status: "none" };
+  | { status: "match"; answer: AcceptedAnswer; via: "exact" }
+  /** `meant` is what the player wrote, spelled right. */
+  | { status: "match"; answer: AcceptedAnswer; via: "typo"; meant: string }
+  | { status: "none" };
 
 /** Typos allowed for a word or phrase of this length. Short answers must be spelled exactly. */
 export function allowedTypos(length: number): number {
@@ -29,8 +32,8 @@ function slips(input: string, name: string, typos = allowedTypos): number {
   if (heard[0] !== sound[0] || shorter < SHORTEST_SOUND) return Infinity;
   const limit = allowedInSound(shorter);
   const count = editDistance(heard, sound, limit);
-  // A name that only sounds right is a weaker match than one with the same number of typos.
-  return count <= limit ? count + 0.5 : Infinity;
+  // Sounding right is as good as one typo, so "Carlson" is Carlsen and not some Karlsson.
+  return count <= limit ? count + 1 : Infinity;
 }
 
 /** In a longer name, even a four-letter word may have a slip. */
@@ -47,8 +50,8 @@ function misspelling(input: string, name: string): number {
 /**
  * Deterministic text matching. Exact matches on canonical names and aliases always win. Otherwise
  * it helps a little with spelling: a few typos, more in longer names, and names written the way
- * they sound. The first sound and any digits must be right, and nothing is ever suggested, so an
- * unfinished or guessed name gives nothing away. When two answers are equally close, the
+ * they sound. The first sound and any digits must be right, so an unfinished or guessed name gives
+ * nothing away. When two answers are equally close, the
  * better-known one is meant.
  */
 export function matchTextAnswer(
@@ -69,23 +72,41 @@ export function matchTextAnswer(
   const rejects = question.rejects.map(normalizeAnswer);
   if (question.exact || rejects.includes(input)) return { status: "none" };
 
-  const within = (names: string[]) =>
-    Math.min(Infinity, ...names.map((name) => misspelling(input, name)));
+  const closest = (names: string[]) =>
+    names.reduce(
+      (best, name) => {
+        const distance = misspelling(input, name);
+        return distance < best.distance ? { name, distance } : best;
+      },
+      { name: "", distance: Infinity },
+    );
 
   const scored = forms
-    .map(({ answer, names }) => ({ answer, distance: within(names) }))
+    .map(({ answer, names }) => ({ answer, ...closest(names) }))
     .filter((c) => c.distance < Infinity);
   if (scored.length === 0) return { status: "none" };
 
   const best = Math.min(...scored.map((c) => c.distance));
   // A known wrong answer that is at least as close as any accepted one is not a typo.
-  if (within(rejects) <= best) return { status: "none" };
+  if (closest(rejects).distance <= best) return { status: "none" };
 
-  return {
-    status: "match",
-    answer: bestKnown(scored.filter((c) => c.distance === best)),
-    via: "typo",
-  };
+  const answer = bestKnown(scored.filter((c) => c.distance === best));
+  const { name } = scored.find((c) => c.answer === answer)!;
+  return { status: "match", answer, via: "typo", meant: written(name, answer.canonical) };
+}
+
+/** A normalized name as it is properly written, with the capitals and accents of the full answer. */
+function written(name: string, canonical: string): string {
+  if (name === normalizeAnswer(canonical)) return canonical;
+  const proper = new Map(
+    (canonical.match(/[\p{L}\p{N}'’]+/gu) ?? []).map((word) => [normalizeAnswer(word), word]),
+  );
+  const text = name
+    .split(" ")
+    .map((word) => proper.get(word) ?? word[0]!.toUpperCase() + word.slice(1))
+    .join(" ");
+  // Whatever is put in the box has to be accepted when it is sent again.
+  return normalizeAnswer(text) === name ? text : name;
 }
 
 /** The most common answer, which is also worth the least. Listed order settles a draw. */

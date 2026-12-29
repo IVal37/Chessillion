@@ -1,7 +1,15 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { normalizeAnswer } from "../../lib/validation/normalize";
-import { from, grandmaster, initial, people, type PeopleQuestion, type Player } from "./players";
+import {
+  FAME,
+  from,
+  grandmaster,
+  initial,
+  people,
+  type PeopleQuestion,
+  type Player,
+} from "./players";
 
 const ratings = JSON.parse(
   readFileSync(path.resolve(import.meta.dirname, "../fixtures/peak-ratings.json"), "utf8"),
@@ -288,11 +296,10 @@ const ratingQuestions: Omit<PeopleQuestion, "family">[] = [
   },
   {
     id: "number-one",
-    prompt: "Name a player who has been ranked number one in the world.",
+    prompt: "Name a player who has been ranked number one in classical chess, open or women’s.",
     difficulty: 2,
     names:
-      "Magnus Carlsen; Garry Kasparov; Bobby Fischer; Viswanathan Anand; Anatoly Karpov; Vladimir Kramnik; Veselin Topalov",
-    also: "Hou Yifan; Judit Polgár",
+      "Magnus Carlsen; Garry Kasparov; Bobby Fischer; Viswanathan Anand; Anatoly Karpov; Vladimir Kramnik; Veselin Topalov; Judit Polgár; Hou Yifan; Susan Polgar; Maia Chiburdanidze; Nona Gaprindashvili; Pia Cramling",
   },
   {
     id: "club-2700-asia",
@@ -530,6 +537,19 @@ const letters: Omit<PeopleQuestion, "family">[] = LETTERS.map(([id, label, test,
   ...initial(test),
 }));
 
+/** The widest question there is. */
+const anybody: Omit<PeopleQuestion, "family">[] = [
+  {
+    id: "chess-player",
+    prompt: "Name a chess player.",
+    difficulty: 1,
+    where: () => true,
+    // Streamers and other famous names that the snapshot leaves out.
+    also: `${FAME.filter((line) => !line.startsWith("Philidor")).join("; ")}; Samay Raina | Samay; agadmator | Antonio Radić; John Bartholomew; Stjepan Tomić | Hanging Pawns; Rey Enigma; Marc Esserman; Marcel Duchamp; Josh Waitzkin | Joshua Waitzkin; Bodhana Sivanandan; Danny Rensch | Daniel Rensch; Phiona Mutesi; James Canty | James Canty III; Beth Harmon`,
+    alsoAt: 990,
+  },
+];
+
 const PRODIGIES =
   "Magnus Carlsen; Bobby Fischer; Judit Polgár; Susan Polgar; Gukesh Dommaraju; R Praggnanandhaa; José Raúl Capablanca; Paul Morphy; Samuel Reshevsky; Hikaru Nakamura; Sergey Karjakin; Abhimanyu Mishra; Faustino Oro; Hou Yifan; Wei Yi; Alireza Firouzja; Javokhir Sindarov; Nodirbek Abdusattorov; Garry Kasparov; Boris Spassky; Yağız Kaan Erdoğmuş; Étienne Bacrot; Peter Leko; Ruslan Ponomariov; Bu Xiangzhi; Parimarjan Negi; Koneru Humpy; Vincent Keymer; Awonder Liang; Samuel Sevian; Richárd Rapport; Anish Giri; Fabiano Caruana; Viswanathan Anand; Henrique Mecking; Raunak Sadhwani";
 const ages: Omit<PeopleQuestion, "family">[] = [
@@ -620,6 +640,7 @@ export const peopleQuestions = [
   ...group("women", women),
   ...group("events", events),
   ...group("letters", letters),
+  ...group("anything", anybody),
   ...group("ages", ages),
   ...group("eras", eras),
 ];

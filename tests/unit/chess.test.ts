@@ -119,9 +119,15 @@ describe("move questions from the bank", () => {
     expect(judge("first-move", "b2b3")).toMatchObject({ outcome: "correct" });
   });
   it("counts a square as targeted only by the piece that just moved, and only right now", () => {
-    expect(judge("aim-at-f7", "Bc4").outcome).toBe("correct");
-    // It could go to g5 and target f7 from there, but that is another move away.
-    expect(judge("aim-at-f7", "Nf3").outcome).toBe("incorrect");
+    expect(judge("target-f7", "Rf4").outcome).toBe("correct");
+    // It could go to f3 and target f7 from there, but that is another move away.
+    expect(judge("target-f7", "Re3").outcome).toBe("incorrect");
+  });
+  it("counts a piece as defended by the piece that just moved", () => {
+    for (const move of ["c3", "queen to e3", "Rc4", "Kc3"])
+      expect(judge("defend-knight", move).outcome, move).toBe("correct");
+    for (const move of ["Qh5", "Rc3", "Nf3"])
+      expect(judge("defend-knight", move).outcome, move).toBe("incorrect");
   });
   it("accepts every legal move when the question says so", () => {
     for (const m of legalMoves(START)) expect(judge("first-move", m.san).outcome).toBe("correct");
@@ -133,14 +139,17 @@ describe("move questions from the bank", () => {
   it("scores a legal move that misses the condition as incorrect", () =>
     expect(judge("knight-or-bishop", "a4")).toMatchObject({ outcome: "incorrect" }));
   it.each([
-    ["nigth to f3", "Nf3"],
-    ["night f3", "Nf3"],
-    ["bishp c4", "Bc4"],
-    ["quen to h5", "Qh5"],
-  ])("forgives a misspelled piece: %s", (text, canonical) =>
+    ["nigth to f3", "Nf3", "knight to f3"],
+    ["night f3", "Nf3", "knight f3"],
+    ["bishp c4", "Bc4", "bishop c4"],
+    ["quen to h5", "Qh5", "queen to h5"],
+    ["Knight to f3", "Nf3", null],
+    ["Nf3", "Nf3", null],
+  ])("forgives a misspelled piece: %s", (text, canonical, meant) =>
     expect(judge("no-pawn-white", text)).toMatchObject({
       outcome: "correct",
       answer: { canonical },
+      meant,
     }),
   );
   it("takes the more common reading when two knights fit", () =>

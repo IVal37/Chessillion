@@ -71,19 +71,6 @@ const handPicked: AuthoredText[] = [
     rejects: ["Castling", "Checkmate", "Check", "Mate", "Gambit"],
   }),
   q({
-    id: "promotion-pieces",
-    family: "words",
-    prompt: "Name a piece a pawn can promote to.",
-    difficulty: 1,
-    tiers: {
-      pawn: ["Queen"],
-      knight: ["Knight | Horse"],
-      bishop: ["Rook | Castle"],
-      rook: ["Bishop"],
-    },
-    rejects: ["King", "Pawn"],
-  }),
-  q({
     id: "ways-to-draw",
     family: "words",
     prompt: "Name a way a chess game can end in a draw.",
@@ -400,6 +387,21 @@ const words: AuthoredText[] = [
   term("qr", "Q or R", 1),
   term("s", "S", 1),
   term("tuvwxyz", "any letter from T to Z", 2),
+  ranked({
+    id: "chess-pieces",
+    prompt: "Name a piece from chess or a chess variant.",
+    difficulty: 1,
+    answers:
+      "Queen; King; Knight | Horse; Rook | Castle | Tower; Bishop; Pawn; Elephant | Alfil; Archbishop | Cardinal | Princess | Janus; Chancellor | Empress | Marshall | Marshal | Knook; Amazon | Maharajah | Maharaja; Cannon | Pao; General; Dragon | Dragon King; Duck; Grasshopper; Camel; Soldier; Chariot; Advisor | Guard | Mandarin; Gold General | Gold; Silver General | Silver; Lance; Nightrider | Knightrider; Unicorn; Zebra; Giraffe; Ferz | Fers | Vizier; Wazir; Hawk; Falcon; Lion; Wizard; Champion; Centaur; Griffin | Gryphon; Wildebeest | Gnu; Berolina Pawn; Man | Mann | Commoner; Hunter; Tokin; Phoenix; Kirin; Chameleon; Joker | Imitator; Dabbaba; Locust; Immobilizer; Coordinator; Long Leaper; Withdrawer",
+    rejects: "Checkers; Checker; Board; Clock",
+  }),
+  ranked({
+    id: "piece-materials",
+    prompt: "Name a material used to make chess pieces.",
+    difficulty: 1,
+    answers:
+      "Wood | Wooden | Timber; Plastic; Glass; Metal; Marble; Stone | Rock; Ivory | Elephant Ivory | Elephant Tusk | Tusk; Gold; Silver; Crystal; Bone | Bones | Camel Bone; Ceramic | Ceramics; Clay | Terracotta; Steel | Stainless Steel; Paper | Cardboard | Papier Mache; Rubber | Silicone; Resin | Epoxy | Epoxy Resin; Ebony; Boxwood; Brass; Bronze; Porcelain | China; Iron | Cast Iron; Copper; Aluminum | Aluminium; Rosewood; Lego | Legos | Lego Bricks; Chocolate; Ice; Maple; Walnut; Oak; Granite; Pewter; Jade; Onyx; Mahogany; Acrylic | Plexiglass | Lucite; Diamond | Diamonds; Leather; Felt; Lead; Sheesham | Golden Rosewood | Shisham; Bamboo; Cherry | Cherry Wood; Birch; Beech; Teak; Sandalwood; Padauk | Paduk | Red Sandalwood; Olive Wood | Olivewood; Pine; Concrete | Cement; Fabric | Cloth | Wool; Bakelite; Celluloid; Catalin; Carbon Fiber; Titanium; Zinc; Tin; Platinum; Alabaster; Soapstone; Obsidian; Quartz; Rock Crystal; Malachite; Agate; Lapis Lazuli; Ruby | Rubies; Emerald | Emeralds; Pearl | Mother of Pearl; Bread; Soap; Sugar; Wax; Horn | Buffalo Horn | Antler | Stag Horn; Vinyl; Nylon; PVC; Composition; Amber; Walrus Ivory | Walrus Tusk | Walrus; Whalebone | Whale Bone | Whale Tooth | Whale Teeth; Mammoth Ivory | Mammoth; Jet; Coral; Tortoiseshell; Faience; Jasper; Serpentine",
+  }),
   ranked({
     id: "everyday-words",
     prompt: "Name a chess word or phrase used in everyday life.",

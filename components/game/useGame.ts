@@ -35,6 +35,8 @@ export function useGame(progression: Progression) {
   const [notice, setNotice] = useState<string | null>(null);
   /** The latest wrong answer to the open question. */
   const [wrong, setWrong] = useState<string | null>(null);
+  /** The answer in the box has just had its spelling corrected, and waits for a yes. */
+  const [respelled, setRespelled] = useState(false);
   const [clockOffset, setClockOffset] = useState(0);
 
   /** One key per question, reused by every retry of its submission. */
@@ -72,6 +74,7 @@ export function useGame(progression: Progression) {
       setReveal(null);
       setNotice(null);
       setWrong(null);
+      setRespelled(false);
       place(null);
     },
     [place],
@@ -182,13 +185,14 @@ export function useGame(progression: Progression) {
   }, [openNext, starting]);
 
   const settle = useCallback(
-    /** Resolves to true when the answer was wrong and the player may try again. */
-    async (input: Settle): Promise<boolean> => {
-      if (!session || !active || busy.current) return false;
+    /** Resolves to what the answer box should now say, or null to leave it alone. */
+    async (input: Settle): Promise<string | null> => {
+      if (!session || !active || busy.current) return null;
       busy.current = true;
       audio.unlock();
       setNotice(null);
       setWrong(null);
+      setRespelled(false);
       send("SUBMIT");
       try {
         const { kind, ...rest } = input;
@@ -199,12 +203,17 @@ export function useGame(progression: Progression) {
           idempotencyKey: idempotencyKey.current,
         });
         busy.current = false;
-        if (!mounted.current) return false;
+        if (!mounted.current) return null;
         if (result.state === "wrong") {
           audio.play("incorrect");
           setWrong(result.submitted);
           send("SUBMIT_REJECTED");
-          return true;
+          return (typed.current = "");
+        }
+        if (result.state === "respelled") {
+          setRespelled(true);
+          send("SUBMIT_REJECTED");
+          return (typed.current = result.meant);
         }
         await present(result.attempt, result.session);
       } catch (e) {
@@ -220,7 +229,7 @@ export function useGame(progression: Progression) {
       } finally {
         busy.current = false;
       }
-      return false;
+      return null;
     },
     [active, fail, present, session],
   );
@@ -238,12 +247,14 @@ export function useGame(progression: Progression) {
     error,
     notice,
     wrong,
+    respelled,
     remaining,
     isLast: (session?.currentIndex ?? 0) >= QUESTIONS_PER_CHALLENGE,
     openNext,
     answer: (answer: string) => settle({ kind: "answer", answer }),
     type: (text: string) => {
       typed.current = text;
+      setRespelled(false);
     },
     finish: () => {
       audio.play("complete");

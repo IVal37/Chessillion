@@ -30,10 +30,10 @@ Write questions the way chess players and chess books do. Look a term up before 
 ## Other standing rules
 
 - One format: a question and a typed answer box. No draggable board. When a question sets up pieces on named squares, show them in a still picture (`board`) and leave the squares out of the text.
-- Spelling gets a little silent help: small typos, and names written as they sound. Never suggest an answer, say that a guess was close, or accept an unfinished name.
+- Spelling gets a little help: small typos, and names written as they sound. The corrected answer replaces what is in the answer box, with a small "Is this what you meant?", and counts once the player submits it again. Only an answer that would be accepted is ever corrected. Never say that a guess was close, or accept an unfinished name.
 - The title screen always comes first, with the button "Start today's challenge". Opening or reloading `/play` leads back to it unless a question's clock is running.
 - That button sends the pawn up the path and through the castle gate, with the camera following. The doors shut behind it and the first question starts, not before. Any key or click skips the walk, and reduced motion leaves it out. "Continue today's challenge" and the start buttons on other pages go straight to the question. There is no ready screen.
-- A wrong answer is marked wrong and can be retried until time runs out. The first accepted answer counts. When time runs out, whatever is in the answer box is sent as one last guess: accepted with the usual spelling help, or 0 points.
+- A wrong answer clears the box, says "Incorrect, try again" and can be retried until time runs out. The first accepted answer counts. When time runs out, whatever is in the answer box is sent as one last guess: its spelling is corrected without asking, and if it is still not accepted it earns 0 points.
 - A turn has two separate full screens: the question with its answer box, then the board with the pawn climbing. Never show both at once.
 - After an accepted answer, show the answer, the piece and the next button. No explanations.
 - Points are 10, 15, 30, 60, 85 and 100 from pawn to king, so five questions make 500 at most. On the board screen the score is in the upper left, and what the answer earned pops up large beside it. No numbers on the board itself.

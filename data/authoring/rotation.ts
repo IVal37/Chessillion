@@ -3,14 +3,19 @@ import { MIN_ANSWERS, PLAYED_ONCE } from "../../lib/scoring/config";
 import type { AuthoredQuestion } from "./types";
 
 /**
- * The first days, exactly as they were played. They never change and never come round again, and
- * their questions are not used anywhere else.
+ * The days that have begun, exactly as they were played. They never change, and their questions
+ * are not used anywhere else.
  */
 const PLAYED = [
   "surname-c queen-blind-spots openings-letter-c champions-before-1980 good-kings-knight",
   "countries-many-gms terms-a gambits-d4 women-players check-three-pieces",
-  "played-before-1990 promotion-pieces openings-flank number-one aim-at-f7",
+  "chess-streamers piece-materials openings-e4 tournaments defend-knight",
+  "chess-sites rook-from-a1 openings-people won-us-championship mate-queen-two-rooks",
 ].map((ids) => ids.split(" "));
+
+/** Kept together and dealt last. Day #003 began with these, until its questions were replaced. */
+const LAST =
+  "played-before-1990 chess-pieces openings-flank number-one target-f7-queen-and-rook".split(" ");
 
 type Slots = AuthoredQuestion["category"][][];
 /** What a day is made of, in playing order. A slot takes any of its categories. */
@@ -59,8 +64,8 @@ export function buildRotation(
   const lastDay = new Map<string, number>();
   const used = new Set<string>();
   const rotation: Rotation = [];
-  if (PLAYED.length !== PLAYED_ONCE) throw new Error("PLAYED_ONCE must match the days listed here");
-  const reserved = new Set(PLAYED.flat());
+  if (PLAYED.length < PLAYED_ONCE) throw new Error("PLAYED must list every day that runs once");
+  const reserved = new Set([...PLAYED.flat(), ...LAST]);
   for (let day = 0; ; day++) {
     const today: AuthoredQuestion[] = (PLAYED[day] ?? []).map((id) =>
       pool.find((q) => q.id === id)!,
@@ -83,6 +88,7 @@ export function buildRotation(
         (today.length === 0 ? (3 - q.difficulty) * 4 : 0);
       const pick = candidates.toSorted((a, b) => score(b) - score(a))[0];
       if (!pick) {
+        rotation.push({ slot: day + 1, questionIds: LAST });
         const dealt = new Set(rotation.flatMap((d) => d.questionIds));
         return { rotation, unused: pool.filter((q) => !dealt.has(q.id)).map((q) => q.id) };
       }

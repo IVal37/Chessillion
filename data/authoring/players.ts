@@ -131,6 +131,8 @@ export type PeopleQuestion = {
   names?: string;
   /** Extra answers for people who are not in the fixture, best known first. */
   also?: string;
+  /** Where those come among the others, by `order`. After everybody else unless given. */
+  alsoAt?: number;
   not?: string;
   /** Anyone failing this still counts, but ranks behind everybody who passes. */
   obvious?: (p: Player) => boolean;
@@ -160,7 +162,7 @@ export function people(q: PeopleQuestion): AuthoredText {
     ...players.map((p) => ({ line: lineFor(p), at: place(p) })),
     ...extra
       .filter((line) => !chosen.has(key(line)))
-      .map((line) => ({ line, at: fame.get(key(line))?.i ?? 2000 })),
+      .map((line) => ({ line, at: fame.get(key(line))?.i ?? q.alsoAt ?? 2000 })),
   ]
     .sort((a, b) => a.at - b.at)
     .map(({ line }) => line);

@@ -117,7 +117,11 @@ export function Game() {
         >
           {game.wrong ? (
             <p role="alert" className="answer-note" data-wrong data-testid="wrong">
-              <s className="decoration-2">{game.wrong}</s> Try again
+              <s className="decoration-2">{game.wrong}</s> Incorrect, try again
+            </p>
+          ) : game.respelled ? (
+            <p role="status" className="answer-note text-ink" data-testid="respelled">
+              Is this what you meant?
             </p>
           ) : (
             game.notice && (

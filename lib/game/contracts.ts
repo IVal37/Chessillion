@@ -78,8 +78,12 @@ export type SettleResponse = {
   session: SessionView;
   duplicate: boolean;
 };
-/** A wrong answer leaves the question open, so the player can try again until time runs out. */
-export type AnswerResponse = SettleResponse | { state: "wrong"; submitted: string };
+/** Neither of the last two decides anything: the player can go on until time runs out. */
+export type AnswerResponse =
+  | SettleResponse
+  | { state: "wrong"; submitted: string }
+  /** Only the spelling was off. The player sends the corrected answer again to confirm it. */
+  | { state: "respelled"; meant: string };
 
 export type ResultsView = {
   session: SessionView;

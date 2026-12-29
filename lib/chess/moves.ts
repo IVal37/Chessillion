@@ -44,6 +44,13 @@ function fixPieceNames(text: string): string {
   });
 }
 
+/** The move with its piece names spelled right, or null if they already were. */
+export function respellMove(notation: string): string | null {
+  const lower = notation.toLowerCase();
+  const fixed = fixPieceNames(lower);
+  return fixed === lower ? null : fixed;
+}
+
 type Reading = {
   castle?: "k" | "q";
   piece?: string;

@@ -189,6 +189,21 @@ describe.each(["local", "supabase"] as const)("a daily game on the %s adapter", 
     });
   });
 
+  it("asks before it counts a misspelled answer", async () => {
+    const { id } = await service.start(player);
+    await service.openQuestion(player, id, 0);
+    const answer = scheduledQuestions(DAY)![0]!.answers.find((a) => a.tier === "bishop")!.canonical;
+    const input = { sessionId: id, index: 0, idempotencyKey: key() };
+    const asked = await service.answer(player, { ...input, answer: `${answer}${answer.at(-1)}` });
+    // Nothing is said about what it is worth.
+    expect(asked).toEqual({ state: "respelled", meant: answer });
+    expect(await service.current(player)).toMatchObject({ totalDistance: 0, currentIndex: 0 });
+    expect(await service.answer(player, { ...input, answer })).toMatchObject({
+      state: "settled",
+      attempt: { correct: true, tier: "bishop", submitted: answer },
+    });
+  });
+
   it("scores zero when no guess was right, and keeps the last one for a report", async () => {
     const { id } = await service.start(player);
     await service.openQuestion(player, id, 0);
@@ -331,7 +346,7 @@ describe.each(["local", "supabase"] as const)("a daily game on the %s adapter", 
           sessionId: id,
           index: 4,
           idempotencyKey: key(),
-          answer: answerWorth(4, 1),
+          answer: scheduledQuestions(DAY)![4]!.answers[0]!.key,
         })
       ).attempt.correct,
     ).toBe(true);

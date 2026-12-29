@@ -1,11 +1,12 @@
 import { TIERS, type AcceptedAnswer, type MoveQuestion, type Question } from "@/types/content";
 import { satisfies } from "@/lib/chess/conditions";
-import { looksLikeMove, readMoves, toUci } from "@/lib/chess/moves";
+import { looksLikeMove, readMoves, respellMove, toUci } from "@/lib/chess/moves";
 import type { Move } from "chess.js";
 import { matchTextAnswer } from "@/lib/validation/match";
 
 export type Verdict =
-  | { outcome: "correct"; answer: AcceptedAnswer; submitted: string }
+  /** `meant` is the answer as it should be spelled, or null if it was written correctly. */
+  | { outcome: "correct"; answer: AcceptedAnswer; submitted: string; meant: string | null }
   | { outcome: "incorrect"; submitted: string }
   /** Not written as a chess move at all. The attempt is not consumed. */
   | { outcome: "unreadable" };
@@ -17,7 +18,12 @@ export function evaluateAnswer(question: Question, raw: string): Verdict {
   const submitted = raw.trim();
   const result = matchTextAnswer(question, submitted);
   return result.status === "match"
-    ? { outcome: "correct", answer: result.answer, submitted }
+    ? {
+        outcome: "correct",
+        answer: result.answer,
+        submitted,
+        meant: result.via === "typo" ? result.meant : null,
+      }
     : { outcome: "incorrect", submitted };
 }
 
@@ -29,7 +35,7 @@ function evaluateMove(question: MoveQuestion, raw: string): Verdict {
     .flatMap((move) => acceptedMove(question, move) ?? [])
     .sort((a, b) => TIERS.indexOf(a.tier) - TIERS.indexOf(b.tier));
   return best
-    ? { outcome: "correct", answer: best, submitted }
+    ? { outcome: "correct", answer: best, submitted, meant: respellMove(submitted) }
     : { outcome: "incorrect", submitted };
 }
 

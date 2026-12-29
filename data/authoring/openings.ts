@@ -20,12 +20,18 @@ const handPicked: AuthoredText[] = [
       pawn: [
         "Sicilian Defense",
         "Ruy Lopez | Spanish | Spanish Opening | Spanish Game",
-        "Italian Game | Giuoco Piano | Italian | Fried Liver",
+        "Italian Game | Giuoco Piano | Italian",
       ],
-      knight: ["French Defense", "Caro-Kann Defense | Caro Kann | Caro", "King's Gambit"],
+      knight: [
+        "French Defense",
+        "Caro-Kann Defense | Caro Kann | Caro",
+        "King's Gambit",
+        "King's Pawn Game | King's Pawn Opening | King's Pawn",
+      ],
       bishop: [
         "Scandinavian Defense | Center Counter | Center Counter Defense",
         "Scotch Game",
+        "Fried Liver Attack | Fried Liver",
         "Pirc Defense",
         "Vienna Game",
         "Petrov's Defense | Petroff | Petroff Defense | Petrov | Russian Game | Russian Defense",
@@ -37,6 +43,10 @@ const handPicked: AuthoredText[] = [
         "Modern Defense | Robatsch Defense",
         "Bishop's Opening",
         "Danish Gambit",
+        "Evans Gambit | Evans",
+        "Stafford Gambit | Stafford",
+        "Smith-Morra Gambit | Smith-Morra | Morra Gambit",
+        "Two Knights Defense | Two Knights",
         "Center Game",
         "Ponziani Opening",
         "Nimzowitsch Defense",
@@ -712,7 +722,7 @@ English Opening @ 1. c4
 Scandinavian Defense | Center Counter Defense @ 1. e4 d5
 Vienna Game | Vienna Gambit | Vienna Opening @ 1. e4 e5 2. Nc3
 Scotch Game | Scotch Gambit @ 1. e4 e5 2. Nf3 Nc6 3. d4
-Fried Liver Attack @ 1. e4 e5 2. Nf3 Nc6 3. Bc4
+Fried Liver Attack | Fried Liver @ 1. e4 e5 2. Nf3 Nc6 3. Bc4
 Dutch Defense @ 1. d4 f5
 Bongcloud Attack | Bongcloud Opening @ 1. e4 e5 2. Ke2
 Slav Defense @ 1. d4 d5 2. c4 c6
@@ -721,16 +731,16 @@ Four Knights Game @ 1. e4 e5 2. Nf3 Nc6 3. Nc3
 Petrov's Defense | Russian Game | Petroff Defense | Petrov Defense | Russian Defense @ 1. e4 e5 2. Nf3 Nf6
 Pirc Defense @ 1. e4 d6
 Catalan Opening @ 1. d4 Nf6
-Evans Gambit @ 1. e4 e5 2. Nf3 Nc6 3. Bc4
+Evans Gambit | Evans @ 1. e4 e5 2. Nf3 Nc6 3. Bc4
 Alekhine Defense | Alekhine's Defense @ 1. e4 Nf6
 Philidor Defense @ 1. e4 e5 2. Nf3 d6
 Grünfeld Defense @ 1. d4 Nf6
 Réti Opening @ 1. Nf3
-Stafford Gambit @ 1. e4 e5 2. Nf3 Nf6
+Stafford Gambit | Stafford @ 1. e4 e5 2. Nf3 Nf6
 Bird Opening | Bird's Opening @ 1. f4
 Grob Opening | Grob Attack | Grob's Attack @ 1. g4
 Danish Gambit @ 1. e4 e5 2. d4
-Smith-Morra Gambit | Morra Gambit @ 1. e4 c5
+Smith-Morra Gambit | Morra Gambit | Smith-Morra @ 1. e4 c5
 Queen's Indian Defense @ 1. d4 Nf6
 Benoni Defense @ 1. d4 Nf6
 Benko Gambit | Volga Gambit @ 1. d4 Nf6
@@ -746,9 +756,9 @@ Colle System @ 1. d4 d5
 Trompowsky Attack @ 1. d4 Nf6
 Center Game | Centre Game @ 1. e4 e5 2. d4
 Ponziani Opening @ 1. e4 e5 2. Nf3 Nc6 3. c3
-Two Knights Defense @ 1. e4 e5 2. Nf3 Nc6 3. Bc4
+Two Knights Defense | Two Knights @ 1. e4 e5 2. Nf3 Nc6 3. Bc4
 Hippopotamus Defense | Hippo Defense @ 1. e4 g6
-Sokolsky Opening | Polish Opening | Orangutan Opening @ 1. b4
+Sokolsky Opening | Polish Opening | Orangutan Opening | Sokolsky @ 1. b4
 Nimzo-Larsen Attack | Larsen's Opening | Larsen Opening @ 1. b3
 Latvian Gambit @ 1. e4 e5 2. Nf3 f5
 Elephant Gambit @ 1. e4 e5 2. Nf3 d5
@@ -763,13 +773,13 @@ Torre Attack @ 1. d4 Nf6
 Stonewall Attack @ 1. d4 d5
 Jobava London System | Rapport-Jobava System @ 1. d4
 Richter-Veresov Attack | Veresov Attack | Veresov Opening @ 1. d4 d5
-Albin Countergambit @ 1. d4 d5 2. c4 e5
+Albin Countergambit | Albin @ 1. d4 d5 2. c4 e5
 Tarrasch Defense @ 1. d4 d5 2. c4 e6
-Chigorin Defense @ 1. d4 d5 2. c4 Nc6
-Damiano Defense @ 1. e4 e5 2. Nf3 f6
-Halloween Gambit @ 1. e4 e5 2. Nf3 Nc6 3. Nc3
+Chigorin Defense | Chigorin @ 1. d4 d5 2. c4 Nc6
+Damiano Defense | Damiano @ 1. e4 e5 2. Nf3 f6
+Halloween Gambit | Halloween @ 1. e4 e5 2. Nf3 Nc6 3. Nc3
 Cow Opening | The Cow @ 1. e4
-Jerome Gambit @ 1. e4 e5 2. Nf3 Nc6 3. Bc4
+Jerome Gambit | Jerome @ 1. e4 e5 2. Nf3 Nc6 3. Bc4
 Ware Opening | Meadow Hay Opening @ 1. a4
 Barnes Opening @ 1. f3
 Van Geet Opening | Dunst Opening @ 1. Nc3
@@ -829,7 +839,7 @@ function fromList({ name, prefix, not, also, source, rejects, ...rest }: FromLis
 
 /** Openings that White chooses. They are never an answer to "a defense Black can play". */
 const WHITE_OPENINGS = list(
-  "Queen's Gambit; London System; Catalan Opening; Colle System; Trompowsky Attack; Blackmar-Diemer Gambit; Torre Attack; Stonewall Attack; Jobava London System; Rapport-Jobava System; Richter-Veresov Attack; Veresov Attack; Veresov Opening; Queen's Pawn Game; Amazon Attack; Basque Opening; Canard Opening; Paleface Attack; Rubinstein Opening; Yusupov-Rubinstein System; Smith-Morra Gambit; Morra Gambit",
+  "Queen's Gambit; London System; Catalan Opening; Colle System; Trompowsky Attack; Blackmar-Diemer Gambit; Torre Attack; Stonewall Attack; Jobava London System; Rapport-Jobava System; Richter-Veresov Attack; Veresov Attack; Veresov Opening; Queen's Pawn Game; Amazon Attack; Basque Opening; Canard Opening; Paleface Attack; Rubinstein Opening; Yusupov-Rubinstein System; Smith-Morra Gambit; Smith-Morra; Morra Gambit",
 );
 /** Setups Black can play against any first move. White can play the Cow and the Bongcloud too. */
 const BLACK_SETUPS =
@@ -864,6 +874,15 @@ const shared: AuthoredText[] = [
     prompt: "Name an opening with “King” or “Queen” in its name.",
     difficulty: 1,
     name: /\b(king|queen)('s)?\b/i,
+  }),
+  fromList({
+    id: "openings-any",
+    family: "anything",
+    prompt: "Name a chess opening.",
+    difficulty: 1,
+    also: "King's Pawn Opening | King's Pawn Game | King's Pawn | e4; Queen's Pawn Opening | Queen's Pawn Game | Queen's Pawn | d4",
+    source: { kind: "families" },
+    rejects: "Castling; Checkmate; Scholar's Mate; Fool's Mate",
   }),
   fromList({
     id: "openings-attack-system",

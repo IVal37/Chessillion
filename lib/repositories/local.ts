@@ -41,6 +41,16 @@ export type LocalStore = {
   /** Keeps data that could not be read for inspection, so that it is not overwritten. */
   setAside(): void;
 };
+/**
+ * Days whose questions were replaced after they had begun, and how often. Games on the old
+ * questions stay in the store but no longer count, so that everyone can play the new ones.
+ */
+const REVISED: Record<string, number> = { "2026-12-29": 1 };
+const idFor = (date: string) => `local-${date}${REVISED[date] ? `-r${REVISED[date]}` : ""}`;
+const dateOf = (challengeId: string) =>
+  challengeId.slice("local-".length, "local-0000-00-00".length);
+const isCurrent = ({ challengeId }: Session) => challengeId === idFor(dateOf(challengeId));
+
 type Schedule = (date: string) => Question[] | null | Promise<Question[] | null>;
 
 /**
@@ -83,7 +93,7 @@ export class LocalRepository implements GameRepository {
     const questions = await this.questionsFor(date);
     if (!questions) return null;
     return {
-      id: `local-${date}`,
+      id: idFor(date),
       date,
       number: challengeNumber(date),
       scoringVersion: CURRENT_SCORING_VERSION,
@@ -91,8 +101,9 @@ export class LocalRepository implements GameRepository {
     };
   }
 
-  challengeById(id: string) {
-    return this.challengeForDate(id.replace(/^local-/, ""));
+  async challengeById(id: string) {
+    const challenge = await this.challengeForDate(dateOf(id));
+    return challenge?.id === id ? challenge : null;
   }
 
   async ensurePlayer(id: string) {
@@ -145,7 +156,9 @@ export class LocalRepository implements GameRepository {
   }
 
   async latestSession(playerId: string) {
-    const own = Object.values(this.store.sessions).filter((s) => s.playerId === playerId);
+    const own = Object.values(this.store.sessions).filter(
+      (s) => s.playerId === playerId && isCurrent(s),
+    );
     const latest = own.sort((a, b) => b.startedAt.localeCompare(a.startedAt))[0];
     return latest ? { ...latest } : null;
   }
@@ -242,7 +255,9 @@ export class LocalRepository implements GameRepository {
   }
 
   private completed() {
-    return Object.values(this.store.sessions).filter((s) => s.status === "completed");
+    return Object.values(this.store.sessions).filter(
+      (s) => s.status === "completed" && isCurrent(s),
+    );
   }
 
   private nameOf(playerId: string) {
@@ -253,7 +268,7 @@ export class LocalRepository implements GameRepository {
     const sessions = this.completed().filter((s) => s.playerId === playerId);
     return {
       games: sessions.map((s) => {
-        const date = s.challengeId.replace(/^local-/, "");
+        const date = dateOf(s.challengeId);
         return { date, number: challengeNumber(date), distance: s.totalDistance };
       }),
       tiers: sessions.flatMap((s) => (this.store.attempts[s.id] ?? []).map((a) => a.tier)),

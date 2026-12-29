@@ -77,6 +77,45 @@ describe("matchTextAnswer", () => {
     expect(matchTextAnswer(champions, "Kasparav")).toMatchObject({ status: "match", via: "typo" });
   });
 
+  it.each([
+    ["world-champions", "kapablanka", "Capablanca"],
+    ["world-champions", "jose raul kapablanca", "José Raúl Capablanca"],
+    ["surname-c", "Carlson", "Carlsen"],
+    ["openings-e4", "karo can", "Caro Kann"],
+    ["openings-e4", "filidor", "Philidor"],
+    ["openings-d4-nf6", "kings indain", "King's Indian"],
+    ["ways-to-draw", "stalemat", "Stalemate"],
+    ["surname-c", "Carlsen", null],
+    ["openings-e4", "petroff defence", null],
+  ])("%s: spells %s as %s", (id, raw, meant) =>
+    expect(evaluateAnswer(localContent().questions.get(id)!, raw)).toMatchObject({
+      outcome: "correct",
+      meant,
+    }),
+  );
+
+  it("accepts its own corrections when they are sent again", () => {
+    let corrected = 0;
+    for (const question of localContent().questions.values()) {
+      if (question.kind !== "text" || question.exact) continue;
+      // The best known, a middling and the most obscure answer of every question.
+      const { answers } = question;
+      for (const answer of [answers[0]!, answers[answers.length >> 1]!, answers.at(-1)!]) {
+        const name = answer.aliases[0] ?? answer.canonical;
+        const slip = name.slice(0, -2) + name.at(-1) + name.at(-2);
+        const first = matchTextAnswer(question, slip);
+        if (first.status !== "match" || first.via !== "typo") continue;
+        corrected++;
+        expect(matchTextAnswer(question, first.meant)).toEqual({
+          status: "match",
+          via: "exact",
+          answer: first.answer,
+        });
+      }
+    }
+    expect(corrected).toBeGreaterThan(200);
+  });
+
   it.each(["Tol", "Kaspar", "Morphy", "Gasparov", "x"])("does not stretch to accept %s", (raw) => {
     expect(matchTextAnswer(champions, raw).status).toBe("none");
   });
@@ -137,7 +176,20 @@ describe("the real question bank", () => {
     ["two-knights", "E4", "e4"],
     ["two-bishops", "D3", "d3"],
     ["two-knights", "f4", "incorrect"],
-    ["promotion-pieces", "king", "incorrect"],
+    ["chess-pieces", "horse", "Knight"],
+    ["chess-pieces", "checkers", "incorrect"],
+    ["chess-player", "magnus", "Magnus Carlsen"],
+    ["chess-player", "hikaru", "Hikaru Nakamura"],
+    ["chess-player", "gotham chess", "Levy Rozman"],
+    ["piece-materials", "wooden", "Wood"],
+    ["openings-any", "sicilian", "Sicilian Defense"],
+    ["openings-any", "queens gambit", "Queen's Gambit"],
+    ["openings-any", "london", "London System"],
+    ["openings-any", "checkmate", "incorrect"],
+    ["openings-e4", "kings pawn", "King's Pawn Game"],
+    ["openings-e4", "fried liver", "Fried Liver Attack"],
+    ["tournaments", "candidates", "Candidates Tournament"],
+    ["number-one", "nakamura", "incorrect"],
     ["defenses-to-d4", "london system", "incorrect"],
     ["defenses-to-d4", "london", "incorrect"],
     ["defenses-to-d4", "queens gambit", "incorrect"],

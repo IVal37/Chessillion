@@ -34,7 +34,7 @@ test("a guest plays a whole challenge and shares the result", async ({ page, con
   await expect(field(page)).toBeVisible();
   await expect(page.getByTestId("progression")).toHaveCount(0);
   await answerText(page, "nonsense");
-  await expect(page.getByTestId("wrong")).toHaveText("nonsense Try again");
+  await expect(page.getByTestId("wrong")).toHaveText("nonsense Incorrect, try again");
   await expect(field(page)).toHaveValue("");
   await expect(field(page)).toBeFocused();
   // The clock is the only way past a question.
@@ -190,9 +190,29 @@ test("a player can keep guessing until one counts", async ({ page }) => {
   await begin(page);
   for (const guess of ["wrong one", "wrong two"]) {
     await answerText(page, guess);
-    await expect(page.getByTestId("wrong")).toHaveText(`${guess} Try again`);
+    await expect(page.getByTestId("wrong")).toHaveText(`${guess} Incorrect, try again`);
   }
   await answerText(page, answerFor(0, "bishop"));
+  await expectReveal(page, "bishop");
+});
+
+test("a misspelled answer is corrected in the box and counts once confirmed", async ({ page }) => {
+  await begin(page);
+  const answer = answerFor(0, "bishop");
+  const slip = `${answer}${answer.at(-1)}`;
+  await answerText(page, slip);
+  await expect(page.getByTestId("respelled")).toHaveText("Is this what you meant?");
+  await expect(field(page)).toHaveValue(answer);
+  await expect(field(page)).toBeFocused();
+  await expect(game(page)).toHaveAttribute("data-state", "QUESTION_ACTIVE");
+
+  // Not what the player meant: typing on withdraws the question.
+  await field(page).fill("something else");
+  await expect(page.getByTestId("respelled")).toHaveCount(0);
+
+  await answerText(page, slip);
+  await expect(field(page)).toHaveValue(answer);
+  await page.keyboard.press("Enter");
   await expectReveal(page, "bishop");
 });
 
@@ -203,6 +223,7 @@ test("an answer still being typed counts when time runs out", async ({ page, con
   // One letter too many, so the spelling help has to work on a last guess as well.
   const answer = answerFor(0, "bishop");
   await field(page).fill(`${answer}${answer.at(-1)}`);
+  await expect(page.getByTestId("reveal")).toBeVisible({ timeout: 9_000 });
   await expectReveal(page, "bishop");
   await next(page).click();
 

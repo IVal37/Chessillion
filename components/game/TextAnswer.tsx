@@ -12,23 +12,20 @@ export function TextAnswer({
 }: {
   label: string;
   disabled: boolean;
-  /** Told of every change, so that an unsent answer still counts when time runs out. */
+  /** Told of every change the player makes, so that an unsent answer still counts when time runs out. */
   onType: (text: string) => void;
-  /** Resolves to true when the answer was wrong and can be replaced by another. */
-  onSubmit: (answer: string) => Promise<boolean>;
+  /** Resolves to what the box should now say, or null to leave it alone. */
+  onSubmit: (answer: string) => Promise<string | null>;
   /** What to say about the last attempt, on a note by the sign. */
   children?: ReactNode;
 }) {
   const id = useId();
   const [value, setValue] = useState("");
   const input = useRef<HTMLInputElement>(null);
-  const change = (text: string) => {
-    setValue(text);
-    onType(text);
-  };
   const submit = async () => {
     if (!value.trim() || disabled) return;
-    if (await onSubmit(value)) change("");
+    const text = await onSubmit(value);
+    if (text !== null) setValue(text);
     // Null once the question is over. Otherwise the player goes straight on typing.
     input.current?.focus();
   };
@@ -51,7 +48,10 @@ export function TextAnswer({
         value={value}
         // Blank, but it lets the styles tell an empty box from one in use.
         placeholder=" "
-        onChange={(e) => change(e.target.value)}
+        onChange={(e) => {
+          setValue(e.target.value);
+          onType(e.target.value);
+        }}
         readOnly={disabled}
         autoFocus
         maxLength={120}

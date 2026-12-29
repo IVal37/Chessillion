@@ -110,6 +110,7 @@ export class GameService {
     };
   }
 
+  /** A misspelled answer comes back corrected, and counts once the player sends that. */
   answer(
     playerId: string,
     input: { sessionId: string; index: number; answer: string; idempotencyKey: string },
@@ -117,7 +118,10 @@ export class GameService {
     return this.settle(playerId, input, "answered", input.answer);
   }
 
-  /** Ends the question. Whatever was still in the answer box counts as one last guess. */
+  /**
+   * Ends the question. Whatever was still in the answer box counts as one last guess, and as there
+   * is no time left to ask, its spelling is corrected without a word.
+   */
   timeout(
     playerId: string,
     input: { sessionId: string; index: number; answer?: string; idempotencyKey: string },
@@ -242,7 +246,9 @@ export class GameService {
       outcome = { status: "timeout", ...miss };
     } else {
       const verdict = evaluateAnswer(this.question(loaded.challenge, input.index), rawAnswer);
-      if (verdict.outcome === "correct") {
+      if (verdict.outcome === "correct" && verdict.meant && kind === "answered") {
+        return { state: "respelled", meant: verdict.meant };
+      } else if (verdict.outcome === "correct") {
         const { tier, canonical } = verdict.answer;
         outcome = {
           status: "answered",

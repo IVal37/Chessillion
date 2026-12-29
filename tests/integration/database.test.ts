@@ -207,6 +207,22 @@ describe("local persistence", () => {
     });
   });
 
+  it("lets a player start afresh on a day whose questions were replaced", async () => {
+    const at = file();
+    const player = crypto.randomUUID();
+    const clock = () => new Date("2026-12-29T12:00:00Z");
+    const { id } = await new GameService(fileRepository(at), clock).start(player);
+    // As it was saved before the questions changed.
+    writeFileSync(at, readFileSync(at, "utf8").replaceAll("2026-12-29-r1", "2026-12-29"));
+    const after = new GameService(fileRepository(at), clock);
+    expect(await after.current(player)).toBeNull();
+    const again = await after.start(player);
+    expect(again.id).not.toBe(id);
+    expect(again.challenge).toEqual({ date: "2026-12-29", number: 3 });
+    // The earlier game is kept, not deleted.
+    expect(Object.keys(JSON.parse(readFileSync(at, "utf8")).sessions)).toEqual([id, again.id]);
+  });
+
   it("sets an unreadable file aside rather than overwriting it", async () => {
     const at = file();
     writeFileSync(at, "{broken");

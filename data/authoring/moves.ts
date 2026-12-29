@@ -140,13 +140,6 @@ const goals = [
     condition: { type: "movesPiece", pieces: ["p"] },
   }),
   goal({
-    id: "aim-at-f7",
-    prompt: "After 1. e4 e5, name a move for White that targets the f7 square.",
-    difficulty: 2,
-    position: { line: "1. e4 e5" },
-    condition: { type: "attacks", square: "f7" },
-  }),
-  goal({
     id: "move-a-pawn",
     prompt: "After 1. e4 c5, name a pawn move for White.",
     difficulty: 1,
@@ -318,6 +311,22 @@ const smallPositions = [
     difficulty: 1,
     condition: { type: "attacks", square: "f7" },
     ranked: "Ng5 Re7 Rf4 Qd5 Qe8+ Qh5+ Ba2 Qd7 Qb3 Qc4 Qf5 Qb7 Qf1".split(" "),
+  }),
+  small({
+    id: "target-f7-queen-and-rook",
+    fen: "7k/5p2/2N5/8/3R4/2K5/4Q3/3B4 w - - 0 1",
+    ask: "targets the f7 square",
+    difficulty: 1,
+    condition: { type: "attacks", square: "f7" },
+    ranked: "Ne5 Rd7 Bb3 Rf4 Qc4 Qh5+ Qf3 Qe7 Qe8+ Nd8 Qe6 Qf2 Qf1 Qa2".split(" "),
+  }),
+  small({
+    id: "defend-knight",
+    fen: "8/3k4/2R1p3/B7/3N4/1K6/2P1Q3/8 w - - 0 1",
+    ask: "defends the knight",
+    difficulty: 1,
+    condition: { type: "defends", square: "d4" },
+    ranked: "Qe3 c3 Qd2 Kc3 Kc4 Qd3 Rc4 Bc3 Qe4 Bb6 Qd1 Qc4 Qf2 Qe5 Qg4 Rd6+".split(" "),
   }),
   small({
     id: "target-c7",

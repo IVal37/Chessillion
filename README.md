@@ -120,7 +120,7 @@ Supabase          (immutable once published)
 | `npm run art:climb` | Redraws the board, pieces and sky of the climb in `app/climb` |
 | `npm run art:hall` | Redraws the hall where questions are asked, in `app/hall` |
 
-**Adding questions.** Edit `data/authoring/` and run `content:build`. `rotation.ts` deals the questions into days by itself, so adding one can reshuffle every day that is not listed in its `PLAYED`. Before rebuilding, add the days that have begun to `PLAYED` and raise `PLAYED_ONCE` to match, because saved games look their questions up by day. The build fails if a question has fewer than ten answers, a qualifying move has no rarity, a question has no easy answer, or a question appears twice. A short name that fits two people goes to the better-known one. Publishing changed content creates a new question version; published days keep the old one.
+**Adding questions.** Edit `data/authoring/` and run `content:build`. `rotation.ts` deals the questions into days by itself, so adding one can reshuffle every day that is not listed in its `PLAYED`. Before rebuilding, add the days that have begun, in any time zone, to `PLAYED`, because saved games look their questions up by day. If a day that has begun must change after all, add it to `REVISED` in `lib/repositories/local.ts`: games on its old questions are then set aside, and everyone can play the new ones. The build fails if a question has fewer than ten answers, a qualifying move has no rarity, a question has no easy answer, or a question appears twice. A short name that fits two people goes to the better-known one. Publishing changed content creates a new question version; published days keep the old one.
 
 ### How rarity is decided
 
