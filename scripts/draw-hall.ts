@@ -160,6 +160,110 @@ function glow(colour: string, strength: number) {
   return p;
 }
 
+/** The stone frame of the alcove, cut into nine by the stylesheet: 8 pixels of corner all round. */
+function frame({ stone }: Palette) {
+  const [CORNER, SIDE] = [8, 14];
+  const SIZE = 2 * CORNER + SIDE;
+  const p = new Picture(SIZE, SIZE);
+  for (let y = 0; y < SIZE; y++)
+    for (let x = 0; x < SIZE; x++) {
+      const depth = Math.min(x, y, SIZE - 1 - x, SIZE - 1 - y);
+      if (depth >= CORNER) continue;
+      const upright = Math.min(x, SIZE - 1 - x) < Math.min(y, SIZE - 1 - y);
+      const seam = [CORNER - 1, CORNER + SIDE - 1].includes(upright ? y : x);
+      let colour = stone.mid;
+      if (depth === 0 || depth === CORNER - 1 || seam) colour = stone.line;
+      else if (upright ? x > CORNER : y > CORNER)
+        colour = depth === 1 || dither(x, y, 0.5) ? stone.dark : stone.mid;
+      else if (depth < 4 || dither(x, y, 0.5)) colour = stone.light;
+      p.set(x, y, colour);
+    }
+  return p;
+}
+
+/** The wedge-shaped stone in the middle of the frame, which carries the seconds. */
+function keystone({ stone }: Palette) {
+  const p = new Picture(38, 27);
+  for (let y = 0; y < p.height; y++) {
+    const half = 19 - Math.floor(y / 6);
+    for (let x = 19 - half; x < 19 + half; x++) {
+      const side = Math.min(x - (19 - half), 18 + half - x);
+      let colour = stone.light;
+      if (side === 0 || y === 0 || y === p.height - 1) colour = stone.line;
+      else if (x > 19 ? side < 3 : false) colour = stone.dark;
+      else if (y > p.height - 4) colour = stone.dark;
+      else if (dither(x, y, (x - 14) / 26)) colour = stone.mid;
+      p.set(x, y, colour);
+    }
+  }
+  return p;
+}
+
+/** One candle for each second: two frames burning, one gone out. */
+function candle() {
+  const [W, H] = [5, 17];
+  const p = new Picture(W * 3, H);
+  for (let f = 0; f < 3; f++) {
+    const x = f * W;
+    p.rect(x, 7, W, H - 7, "#2a1c0c");
+    p.rect(x + 1, 8, 3, H - 8, f < 2 ? "#fffbea" : "#b3ac85");
+    p.rect(x + 3, 9, 1, H - 9, f < 2 ? "#dccfa3" : "#8b8762");
+    if (f < 2) p.rect(x + 1, 8, 3, 1, "#ffe9a8");
+    p.rect(x + 2, 6, 1, 2, "#2a1c0c");
+    if (f === 2) continue;
+    p.rect(x + 1, 3, 3, 3, "#ffc651");
+    p.rect(x + 2, f, 1, 3, "#e8742c");
+    p.rect(x + 1 + f, 2, 2 - f, 1, "#e8742c");
+    p.rect(x + 2, 4, 1, 3, "#fff3bf");
+  }
+  return p;
+}
+
+/** Candlelight on the back of the alcove, brightest along the sill. */
+function candlelight(colour: string, strength: number) {
+  const p = new Picture(8, 26);
+  for (let y = 0; y < p.height; y++)
+    for (let x = 0; x < p.width; x++)
+      if (dither(x, y, (y / p.height) ** 2 * strength)) p.set(x, y, colour);
+  return p;
+}
+
+/** The wooden sign that holds the answer, cut into nine: an iron strap at each end. */
+function sign() {
+  const [END, TOP, FOOT, WIDE, TALL] = [11, 4, 5, 32, 14];
+  const p = new Picture(2 * END + WIDE, TOP + TALL + FOOT);
+  for (let y = 0; y < p.height; y++)
+    for (let x = 0; x < p.width; x++) {
+      const grain = Math.sin(((x - END) / WIDE) * Math.PI * 2 + (y % 7) * 2.4);
+      let colour = dither(x, y, 0.35 + grain * 0.3) ? WOOD.dark : WOOD.mid;
+      if ((y - TOP) % 14 === 13) colour = WOOD.line;
+      const end = Math.min(x, p.width - 1 - x);
+      if (y === 1) colour = WOOD.light;
+      if (y >= p.height - 3) colour = WOOD.dark;
+      if (end >= 3 && end <= 8) {
+        colour = "#22382c";
+        if (end === 3 || y === 1) colour = "#48634f";
+        if (end === 8) colour = "#101c15";
+        if ((end === 5 || end === 6) && (y - TOP + 14) % 14 >= 6 && (y - TOP + 14) % 14 < 8)
+          colour = "#eab03f";
+      }
+      if (y === 0 || y === p.height - 1 || end === 0) colour = WOOD.line;
+      p.set(x, y, colour);
+    }
+  return p;
+}
+
+/** Two links of the chains the sign hangs from. */
+function chain() {
+  const p = new Picture(4, 8);
+  p.rect(0, 0, 4, 5, "#0d1711");
+  p.rect(1, 0, 2, 4, "#a5a67f");
+  p.rect(1, 1, 2, 2, "#0d1711");
+  p.rect(1, 4, 2, 4, "#0d1711");
+  p.rect(1, 4, 1, 4, "#5d7059");
+  return p;
+}
+
 mkdirSync(OUT, { recursive: true });
 for (const [name, c] of [
   ["night", NIGHT],
@@ -170,7 +274,14 @@ for (const [name, c] of [
   cornice(c).save(`${OUT}/cornice-${name}.png`);
   window(c, false).save(`${OUT}/window-left-${name}.png`);
   window(c, true).save(`${OUT}/window-right-${name}.png`);
+  frame(c).save(`${OUT}/frame-${name}.png`);
+  keystone(c).save(`${OUT}/keystone-${name}.png`);
 }
 torch().save(`${OUT}/torch.png`);
 glow("#8a7434", 0.85).save(`${OUT}/glow-night.png`);
 glow("#e6cf8a", 0.7).save(`${OUT}/glow-day.png`);
+candle().save(`${OUT}/candle.png`);
+candlelight("#8a7434", 0.55).save(`${OUT}/candlelight-night.png`);
+candlelight("#ffe3a0", 0.9).save(`${OUT}/candlelight-day.png`);
+sign().save(`${OUT}/sign.png`);
+chain().save(`${OUT}/chain.png`);

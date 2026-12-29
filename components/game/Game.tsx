@@ -8,7 +8,7 @@ import { Hall } from "./Hall";
 import { PositionBoard } from "./PositionBoard";
 import { Stage } from "./Stage";
 import { TextAnswer } from "./TextAnswer";
-import { Timer, TimerBar } from "./Timer";
+import { Candles, Timer } from "./Timer";
 import { useGame } from "./useGame";
 
 /** Never ends a line between a move's number and the move, as in "3. Bc4". */
@@ -73,86 +73,61 @@ export function Game() {
       </Hall>
     );
 
+  if (!inQuestion || !active)
+    return (
+      <Hall state={state}>
+        <section role="alert" className="alcove">
+          <h1 className="font-display text-4xl leading-[1.05] sm:text-5xl">The game paused</h1>
+          <p className="mt-4 max-w-[48ch] text-lg">{game.error} Your progress is saved.</p>
+          <button type="button" className="btn btn-gold my-7" onClick={game.retry}>
+            Reconnect
+          </button>
+        </section>
+      </Hall>
+    );
+
   return (
-    <Hall state={state} wide={inQuestion && !!board} banner>
-      <div
-        className={
-          inQuestion && board
-            ? "sm:grid sm:grid-cols-[20rem_1fr] sm:gap-x-9 xl:grid-cols-[30rem_1fr] xl:gap-x-12"
-            : ""
-        }
-      >
-        {inQuestion && active && (
-          <>
-            <div>
-              <div className="flex items-end justify-between gap-4 pb-3 roomy:pb-4">
-                <p
-                  className="font-display text-3xl leading-[0.8] roomy:text-5xl roomy:leading-[0.8]"
-                  data-testid="question-number"
-                >
-                  <span className="sr-only">Question </span>
-                  {active.index + 1}
-                  <span aria-hidden>/</span>
-                  <span className="sr-only"> of </span>
-                  {QUESTIONS_PER_CHALLENGE}
-                </p>
-                <Timer remaining={game.remaining} />
-              </div>
-              <TimerBar remaining={game.remaining} />
-            </div>
-
-            <section aria-labelledby="prompt" className="contents">
-              <h1
-                id="prompt"
-                tabIndex={-1}
-                className={`pt-5 font-display text-[2rem] leading-[1.02] roomy:pt-7 ${board ? "roomy:text-4xl roomy:lg:text-5xl" : "roomy:text-5xl roomy:lg:pt-9 roomy:lg:text-[4rem] roomy:lg:leading-none"}`}
-                aria-live="polite"
-              >
-                {keepMovesWhole(active.question.prompt)}
-              </h1>
-              {board && (
-                <PositionBoard
-                  placement={board}
-                  className="mx-auto mt-4 w-60 sm:col-start-1 sm:row-span-3 sm:row-start-1 sm:mt-0 sm:w-full"
-                />
-              )}
-              <div className={`mt-5 roomy:mt-7 ${board ? "" : "roomy:lg:mt-9"}`}>
-                <TextAnswer
-                  key={active.index}
-                  label={active.question.kind === "move" ? "Your move" : "Your answer"}
-                  disabled={state === "SUBMITTING"}
-                  onType={game.type}
-                  onSubmit={game.answer}
-                >
-                  {game.wrong ? (
-                    <p role="alert" className="min-w-0 break-words text-brick" data-testid="wrong">
-                      <s className="decoration-2">{game.wrong}</s> Try again
-                    </p>
-                  ) : (
-                    game.notice && (
-                      <p role="alert" className="min-w-0 text-brick">
-                        {game.notice}
-                      </p>
-                    )
-                  )}
-                </TextAnswer>
-              </div>
-            </section>
-          </>
+    <Hall state={state} wide={!!board}>
+      <section aria-labelledby="prompt" className="hall-set">
+        <div className="alcove">
+          <p className="question-number" data-testid="question-number">
+            <span className="sr-only">Question </span>
+            {active.index + 1}
+            <span aria-hidden>/</span>
+            <span className="sr-only"> of </span>
+            {QUESTIONS_PER_CHALLENGE}
+          </p>
+          <Timer remaining={game.remaining} />
+          <h1 id="prompt" tabIndex={-1} className="question" aria-live="polite">
+            {keepMovesWhole(active.question.prompt)}
+          </h1>
+          <Candles remaining={game.remaining} />
+        </div>
+        {board && (
+          <div className="hall-picture">
+            <PositionBoard placement={board} className="w-full" />
+          </div>
         )}
-
-        {state === "ERROR" && (
-          <section role="alert">
-            <h1 className="font-display text-5xl leading-[1.05]">The game paused</h1>
-            <p className="mt-4 max-w-[48ch] text-lg text-ink-soft">
-              {game.error} Your progress is saved.
+        <TextAnswer
+          key={active.index}
+          label={active.question.kind === "move" ? "Your move" : "Your answer"}
+          disabled={state === "SUBMITTING"}
+          onType={game.type}
+          onSubmit={game.answer}
+        >
+          {game.wrong ? (
+            <p role="alert" className="answer-note" data-wrong data-testid="wrong">
+              <s className="decoration-2">{game.wrong}</s> Try again
             </p>
-            <button type="button" className="btn btn-gold btn-large mt-8" onClick={game.retry}>
-              Reconnect
-            </button>
-          </section>
-        )}
-      </div>
+          ) : (
+            game.notice && (
+              <p role="alert" className="answer-note">
+                {game.notice}
+              </p>
+            )
+          )}
+        </TextAnswer>
+      </section>
     </Hall>
   );
 }

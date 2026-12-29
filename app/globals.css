@@ -155,19 +155,30 @@
     pointer-events: none;
   }
 
-  /* The hall inside the castle. The question is on a banner that nearly fills it. */
+  /* The hall inside the castle. Everything the player needs is part of the room: the
+     question is cut into an alcove, its keystone and candles count down, and the answer goes on a
+     wooden sign. */
   .hall-page {
     --px: 2px;
     --floor: 30;
-    --banner: 100%;
+    --set: 100%;
     --color-page: #f5ecd0;
     --color-stone: #ddcfa5;
     --color-accent: #a34f1b;
     --color-brick: #a5281f;
     --box: #fffaea;
     --box-line: #202820;
-    --trim: #c98a22;
+    --recess: #d6cda4;
+    --recess-shade: #a39c72;
+    --cut: 0 2px 0 rgb(255 251 234 / 0.65);
+    --stone-line: #2c4a38;
+    --stone-dark: #a08f68;
+    --stone-mid: #dccfa3;
+    --stone-light: #fffbea;
     --cornice: url("./hall/cornice-day.png");
+    --frame: url("./hall/frame-day.png");
+    --keystone: url("./hall/keystone-day.png");
+    --candlelight: url("./hall/candlelight-day.png");
     --glow: url("./hall/glow-day.png");
     --window-left: url("./hall/window-left-day.png");
     --window-right: url("./hall/window-right-day.png");
@@ -184,7 +195,17 @@
     --color-brick: #ff9b80;
     --box: #0d1711;
     --box-line: #ffc651;
+    --recess: #1a3025;
+    --recess-shade: #0f1a14;
+    --cut: 0 3px 0 #0d1711;
+    --stone-line: #14261c;
+    --stone-dark: #5d7059;
+    --stone-mid: #b3ac85;
+    --stone-light: #f5ecd0;
     --cornice: url("./hall/cornice-night.png");
+    --frame: url("./hall/frame-night.png");
+    --keystone: url("./hall/keystone-night.png");
+    --candlelight: url("./hall/candlelight-night.png");
     --glow: url("./hall/glow-night.png");
     --window-left: url("./hall/window-left-night.png");
     --window-right: url("./hall/window-right-night.png");
@@ -195,23 +216,24 @@
     .hall-page {
       --px: 3px;
       --floor: 40;
-    }
-  }
-  @media (min-width: 75rem) {
-    .hall-page {
-      --banner: min(62rem, 100vw - 23rem);
+      --set: min(46rem, 100% - 3rem);
     }
     .hall-page[data-wide] {
-      --banner: min(78rem, 100vw - 6rem);
+      --set: min(46rem, 100% - 3rem);
+    }
+  }
+  @media (min-width: 64rem), (min-width: 40rem) and (max-height: 899px) {
+    .hall-page[data-wide] {
+      --set: min(72rem, 100% - 3rem);
     }
   }
   @media (min-width: 100rem) and (min-height: 940px) {
     .hall-page {
       --px: 4px;
-      --banner: 68rem;
+      --set: 60rem;
     }
     .hall-page[data-wide] {
-      --banner: 80rem;
+      --set: 86rem;
     }
   }
   .hall-header {
@@ -220,7 +242,7 @@
     z-index: 1;
     background: #14261c;
   }
-  /* The banner hangs just below the ceiling, and lower where there is height to spare. */
+  /* The alcove starts just below the ceiling, and lower where there is height to spare. */
   .hall-main {
     padding-top: calc(14 * var(--px) + clamp(0.75rem, 18dvh - 7.5rem, 8rem));
   }
@@ -232,20 +254,278 @@
     background: var(--cornice) 50% 0 / calc(20 * var(--px)) repeat-x;
     pointer-events: none;
   }
-  .banner {
+  .hall-set {
+    display: grid;
     width: 100%;
-    max-width: var(--banner);
-    padding: 1.25rem;
-    background: var(--color-page);
-    color: var(--color-ink);
+    max-width: var(--set);
+    gap: calc(16 * var(--px)) calc(11 * var(--px));
+  }
+  .alcove {
+    position: relative;
+    isolation: isolate;
+    align-self: start;
+    width: 100%;
+    margin-top: calc(8 * var(--px));
+    padding: calc(5 * var(--px)) calc(8 * var(--px)) 0;
+    border: calc(8 * var(--px)) solid transparent;
+    border-bottom: 0;
+    border-image: var(--frame) 8 repeat;
+    background: var(--recess) padding-box;
     box-shadow:
-      0 0 0 3px var(--trim),
-      0 0 0 6px #0d1711,
-      0 calc(6px + 3 * var(--px)) 0 6px rgb(13 23 17 / 0.35);
+      inset calc(3 * var(--px)) 0 0 var(--recess-shade),
+      inset 0 calc(3 * var(--px)) 0 var(--recess-shade);
+    text-shadow: var(--cut);
+  }
+  .hall-main > .alcove {
+    align-self: center;
+    max-width: var(--set);
+  }
+  /* The sill, like the ones under the windows. */
+  .alcove::after {
+    content: "";
+    position: absolute;
+    inset: 100% calc(-12 * var(--px)) auto;
+    height: calc(8 * var(--px));
+    background: linear-gradient(
+      var(--stone-light) calc(3 * var(--px)),
+      var(--stone-mid) 0 calc(5 * var(--px)),
+      var(--stone-dark) 0
+    );
+    box-shadow:
+      inset 0 0 0 var(--px) var(--stone-line),
+      0 calc(3 * var(--px)) 0 rgb(13 23 17 / 0.25);
+  }
+  .question-number {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    line-height: 1;
+  }
+  .keystone {
+    position: absolute;
+    top: calc(-16 * var(--px));
+    left: calc(50% - 19 * var(--px));
+    display: grid;
+    width: calc(38 * var(--px));
+    height: calc(27 * var(--px));
+    padding-bottom: calc(2 * var(--px));
+    place-items: center;
+    background: var(--keystone) 0 0 / 100% 100%;
+    color: #202820;
+    font-family: var(--font-display);
+    font-size: calc(22 * var(--px));
+    font-variant-numeric: lining-nums tabular-nums;
+    line-height: 1;
+    text-shadow: 0 var(--px) 0 rgb(255 251 234 / 0.6);
+  }
+  .keystone[data-urgent] {
+    color: #96201a;
+  }
+  .question {
+    padding-top: calc(4 * var(--px));
+    font-family: var(--font-display);
+    font-size: 1.875rem;
+    line-height: 1.02;
+  }
+  .candles {
+    position: relative;
+    display: flex;
+    margin-top: calc(5 * var(--px));
+    justify-content: space-between;
+    overflow: clip;
+    overflow-clip-margin: 0;
+  }
+  .candles::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: auto auto 0 0;
+    width: calc(var(--burning) * 4%);
+    height: 100%;
+    background: var(--candlelight) 0 100% / calc(8 * var(--px)) repeat-x;
+  }
+  .candles span {
+    width: calc(5 * var(--px));
+    height: calc(17 * var(--px));
+    background: url("./hall/candle.png") 0 0 / 300% 100%;
+  }
+  .candles span[data-out] {
+    background-position-x: 100%;
+  }
+  /* No two neighbours have burned down equally far. */
+  .candles span:nth-child(3n + 2) {
+    margin-block: calc(3 * var(--px)) calc(-3 * var(--px));
+  }
+  .candles span:nth-child(4n + 1) {
+    margin-block: calc(1 * var(--px)) calc(-1 * var(--px));
+  }
+  /* The position hangs beside the question like a painting. */
+  .hall-picture {
+    width: calc(15rem + 6 * var(--px));
+    margin: calc(4 * var(--px)) auto 0;
+    padding: calc(3 * var(--px));
+    background: #14261c;
+    color: var(--color-ivory);
+    box-shadow:
+      0 0 0 var(--px) #2a1c0c,
+      0 0 0 calc(3 * var(--px)) #a8743a,
+      0 0 0 calc(4 * var(--px)) #2a1c0c,
+      0 calc(7 * var(--px)) 0 rgb(13 23 17 / 0.25);
+  }
+  .answer-sign {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-self: start;
+    gap: 0.75rem 1.25rem;
+    padding: calc(3 * var(--px)) calc(2 * var(--px));
+    border: solid transparent;
+    border-width: calc(4 * var(--px)) calc(11 * var(--px)) calc(5 * var(--px));
+    border-image: url("./hall/sign.png") 4 11 5 11 fill repeat;
+  }
+  .answer-sign::before,
+  .answer-sign::after {
+    content: "";
+    position: absolute;
+    top: calc(-12 * var(--px));
+    left: calc(6 * var(--px));
+    width: calc(4 * var(--px));
+    height: calc(8 * var(--px));
+    background: url("./hall/chain.png") 0 0 / 100% 100%;
+  }
+  .answer-sign::after {
+    right: calc(6 * var(--px));
+    left: auto;
+  }
+  .answer-sign .answer-box {
+    flex: 1 1 12rem;
+  }
+  .answer-row {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 1rem;
+  }
+  .answer-row .btn:disabled {
+    --lit: #d0a75c;
+    --shaded: #94702f;
+    background: #bd9348;
+    color: #3d2a10;
+    opacity: 1;
+  }
+  .answer-note {
+    min-width: 0;
+    padding: 0.35rem 0.75rem 0.45rem;
+    background: var(--color-page);
+    box-shadow: 0 0 0 3px #0d1711;
+    color: var(--color-brick);
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
   }
   @media (min-width: 40rem) and (min-height: 600px) {
-    .banner {
-      padding: clamp(1.5rem, 8dvh - 2.4rem, 2.25rem) 2.75rem;
+    .question-number {
+      font-size: 2.25rem;
+    }
+    .question {
+      font-size: 3rem;
+    }
+    .hall-page[data-wide] .question {
+      font-size: 2.5rem;
+    }
+    .answer-row .btn {
+      min-height: 4.25rem;
+      padding-inline: 1.75rem;
+      font-size: 1.75rem;
+    }
+    .answer-note {
+      position: absolute;
+      top: calc(100% + 8 * var(--px));
+      left: 0;
+      font-size: 1.75rem;
+    }
+  }
+  /* Moves are short, so the sign needs one row. With no room left for a note, a wrong answer
+     stays in the empty box until the player types. */
+  @media (max-width: 39.99rem) {
+    .hall-page[data-wide] .answer-sign {
+      flex-wrap: nowrap;
+    }
+    .hall-page[data-wide] .answer-row .btn {
+      padding-inline: 1rem;
+    }
+    .hall-page[data-wide] .answer-note {
+      position: absolute;
+      bottom: calc(100% + 5 * var(--px));
+      left: 0;
+    }
+    .hall-page[data-wide] .answer-note[data-wrong] {
+      inset: calc(3 * var(--px)) auto auto calc(2 * var(--px));
+      display: flex;
+      max-width: calc(100% - 7.5rem);
+      height: 3.5rem;
+      padding: 0 0.75rem 0.15rem 2rem;
+      align-items: center;
+      gap: 0.4em;
+      background: none;
+      box-shadow: none;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .hall-page[data-wide] .answer-note[data-wrong] s {
+      overflow: hidden;
+      min-width: 0;
+      text-overflow: ellipsis;
+    }
+    .hall-page[data-wide]
+      .answer-box:not(:placeholder-shown)
+      ~ .answer-row
+      .answer-note[data-wrong] {
+      visibility: hidden;
+    }
+  }
+  @media (min-width: 40rem) {
+    .hall-picture {
+      width: calc(20rem + 6 * var(--px));
+    }
+  }
+  @media (min-width: 64rem), (min-width: 40rem) and (max-height: 899px) {
+    .hall-page[data-wide] .hall-set {
+      grid-template: auto 1fr / auto minmax(0, 1fr);
+    }
+    .hall-picture {
+      margin: calc(4 * var(--px));
+      align-self: start;
+      grid-row: 1 / 3;
+      grid-column: 1;
+    }
+    .hall-page[data-wide] :is(.alcove, .answer-sign) {
+      grid-column: 2;
+    }
+  }
+  @media (min-width: 75rem) and (min-height: 680px) {
+    .hall-picture {
+      width: calc(166 * var(--px));
+    }
+  }
+  @media (min-width: 100rem) and (min-height: 940px) {
+    .question-number {
+      font-size: 3rem;
+    }
+    .question {
+      font-size: 4rem;
+    }
+    .answer-sign .answer-box {
+      height: 5.5rem;
+      font-size: 3.25rem;
+    }
+    .answer-row .btn {
+      min-height: 5.5rem;
+      padding-inline: 2.25rem;
+      font-size: 2.25rem;
+    }
+    .hall-page[data-wide] .question {
+      font-size: 3.25rem;
     }
   }
   /* A phone on its side, or with its keyboard open, has no height to give away. */
@@ -256,8 +536,40 @@
     .hall-main {
       padding-top: 0.75rem;
     }
-    .banner {
-      padding-block: 0.75rem 1rem;
+    .hall-set {
+      row-gap: calc(12 * var(--px));
+    }
+    .answer-sign {
+      flex-wrap: nowrap;
+    }
+    .answer-row .btn {
+      padding-inline: 0.75rem;
+    }
+    .answer-note {
+      position: absolute;
+      bottom: calc(100% + 5 * var(--px));
+      left: 0;
+    }
+    .answer-note[data-wrong] {
+      inset: calc(3 * var(--px)) auto auto calc(2 * var(--px));
+      display: flex;
+      max-width: calc(100% - 7.5rem);
+      height: 3.5rem;
+      padding: 0 0.75rem 0.15rem 2rem;
+      align-items: center;
+      gap: 0.4em;
+      background: none;
+      box-shadow: none;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .answer-note[data-wrong] s {
+      overflow: hidden;
+      min-width: 0;
+      text-overflow: ellipsis;
+    }
+    .answer-box:not(:placeholder-shown) ~ .answer-row .answer-note[data-wrong] {
+      visibility: hidden;
     }
   }
   /* Only seen when the next question takes its time. */
@@ -275,7 +587,7 @@
     z-index: -1;
     top: 5rem;
     bottom: 0;
-    width: calc((100% - var(--banner)) / 2);
+    width: calc((100% - var(--set)) / 2);
     padding-top: calc(24 * var(--px));
     container-type: inline-size;
   }
@@ -326,7 +638,19 @@
       display: block;
     }
   }
-  /* The rest of the hall below the banner. The pawn shows where all of it fits. */
+  @container (min-width: 17rem) {
+    .hall-side-inner {
+      display: flex;
+      align-items: center;
+    }
+    .hall-side-right .hall-side-inner {
+      flex-direction: row-reverse;
+    }
+    .hall-window {
+      margin-bottom: 0;
+    }
+  }
+  /* The rest of the hall below the sign. The pawn shows where all of it fits. */
   .hall-floor {
     position: absolute;
     inset: 0;
@@ -355,8 +679,14 @@
     animation: hall-light 420ms steps(6);
   }
   @media (prefers-reduced-motion: no-preference) {
-    .banner {
-      animation: banner-unroll 260ms steps(8);
+    .candles span:not([data-out]) {
+      animation: candle-flicker 700ms steps(1) infinite;
+    }
+    .candles span:nth-child(3n) {
+      animation-delay: -230ms;
+    }
+    .candles span:nth-child(5n + 2) {
+      animation-delay: -450ms;
     }
     .hall-torch {
       animation: torch-burn 640ms steps(4) infinite;
@@ -371,6 +701,7 @@
   .answer-box {
     display: block;
     width: 100%;
+    min-width: 0;
     height: 3.5rem;
     padding: 0 1rem 0.15rem;
     background: var(--box);
@@ -389,9 +720,9 @@
   }
   @media (min-width: 40rem) and (min-height: 600px) {
     .answer-box {
-      height: 5rem;
-      padding-inline: 1.5rem;
-      font-size: 3rem;
+      height: 4.25rem;
+      padding-inline: 1.25rem;
+      font-size: 2.5rem;
     }
   }
 
@@ -518,13 +849,6 @@
       -3px 0 0 var(--frame),
       3px 0 0 var(--frame);
   }
-  @media (min-width: 40rem) and (min-height: 600px) {
-    .btn-large {
-      min-height: 4rem;
-      padding-inline: 2.5rem;
-      font-size: 2rem;
-    }
-  }
   .btn-primary {
     background: var(--color-button);
     color: var(--color-ivory);
@@ -577,12 +901,9 @@
   }
 }
 
-@keyframes banner-unroll {
-  from {
-    clip-path: inset(-1rem -1rem 100%);
-  }
-  to {
-    clip-path: inset(-1rem -1rem -2rem);
+@keyframes candle-flicker {
+  50% {
+    background-position-x: 50%;
   }
 }
 

@@ -2,7 +2,7 @@
 
 import { useId, useRef, useState, type ReactNode } from "react";
 
-/** Free recall only: no suggestions, and the browser's own autofill is turned off. */
+/** A wooden sign to write on. Free recall only: no suggestions, and the browser's own autofill is turned off. */
 export function TextAnswer({
   label,
   disabled,
@@ -16,7 +16,7 @@ export function TextAnswer({
   onType: (text: string) => void;
   /** Resolves to true when the answer was wrong and can be replaced by another. */
   onSubmit: (answer: string) => Promise<boolean>;
-  /** What to say about the last attempt, beside the button. */
+  /** What to say about the last attempt, on a note by the sign. */
   children?: ReactNode;
 }) {
   const id = useId();
@@ -34,6 +34,7 @@ export function TextAnswer({
   };
   return (
     <form
+      className="answer-sign"
       onSubmit={(e) => {
         e.preventDefault();
         void submit();
@@ -48,6 +49,8 @@ export function TextAnswer({
         name="chessillion-answer"
         className="answer-box"
         value={value}
+        // Blank, but it lets the styles tell an empty box from one in use.
+        placeholder=" "
         onChange={(e) => change(e.target.value)}
         readOnly={disabled}
         autoFocus
@@ -60,10 +63,10 @@ export function TextAnswer({
         data-1p-ignore
         data-lpignore="true"
       />
-      <div className="mt-5 flex items-center gap-5 font-display text-2xl leading-tight roomy:mt-7 roomy:gap-7 roomy:text-3xl">
+      <div className="answer-row">
         <button
           type="submit"
-          className="btn btn-gold btn-large shrink-0"
+          className="btn btn-gold shrink-0"
           disabled={disabled || !value.trim()}
         >
           Submit
