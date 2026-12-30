@@ -74,3 +74,32 @@ test("every page opens from its own address", async ({ page }) => {
   expect(missing).toEqual([]);
   expect((await page.goto("nowhere"))!.status()).toBe(404);
 });
+
+test("the start button works on a page that was opened before the site was updated", async ({
+  page,
+}) => {
+  const documents: string[] = [];
+  page.on("request", (r) => {
+    if (r.isNavigationRequest()) documents.push(new URL(r.url()).pathname);
+  });
+  // Next compares builds, and loads the whole page when they differ.
+  await page.route(/\/play\/.*\.txt/, async (route) => {
+    const response = await route.fetch();
+    const body = (await response.text()).replace(/"b":"[^"]+"/g, '"b":"another-build"');
+    await route.fulfill({ response, body });
+  });
+  await page.goto("./");
+  await page.getByRole("link", { name: "Start today’s challenge" }).click();
+  await expect(game(page)).toHaveAttribute("data-state", "QUESTION_ACTIVE", { timeout: 10_000 });
+  expect(documents).toEqual(["/Chessillion/", "/Chessillion/play/"]);
+});
+
+test("the game's address leads to the title screen, also right after a press was used", async ({
+  page,
+}) => {
+  await page.goto("./play/");
+  await expect(page.getByRole("link", { name: "Start today’s challenge" })).toBeVisible();
+  await page.getByRole("link", { name: "Start today’s challenge" }).click();
+  await expect(game(page)).toHaveAttribute("data-state", "QUESTION_ACTIVE", { timeout: 10_000 });
+  expect(await page.evaluate(() => sessionStorage.length)).toBe(0);
+});
