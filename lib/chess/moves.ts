@@ -97,17 +97,20 @@ function read(notation: string): Reading[] {
     const [, piece, , file, rank, to, promotion] = match;
     readings.push({ piece: piece ?? (file && rank ? undefined : "p"), file, rank, to, promotion });
   }
-  // A lower-case b is a file before it is a bishop: "bxc8" and "b4" are pawn moves.
+  // A b can be a file or a bishop. The case only says which to try first: "bxc8" is a pawn move and
+  // "Bxc8" a bishop move, but either counts if the other makes no sense.
   const asPawn = /^([a-h])([1-8])?([a-h][1-8])(?:=?([qrbnk])~?)?$/.exec(compact);
-  if (asPawn && !asPawn[2] && !/^B/.test(text)) {
+  if (asPawn && !asPawn[2]) {
     const [, file, , to, promotion] = asPawn;
-    readings.unshift({ piece: "p", file, to, promotion });
+    const pawn = { piece: "p", file, to, promotion };
+    if (/^B/.test(text)) readings.push(pawn);
+    else readings.unshift(pawn);
   }
   // "b2b3" names two squares, whatever stands on the first.
   const squares = /^([a-h])([1-8])([a-h][1-8])([qrbn])?$/.exec(compact);
   if (squares) {
     const [, file, rank, to, promotion] = squares;
-    readings.unshift({ file, rank, to, promotion });
+    return [{ file, rank, to, promotion }];
   }
   return readings;
 }
@@ -118,24 +121,25 @@ export function looksLikeMove(notation: string): boolean {
 }
 
 /**
- * Every legal move the text could mean, using the first reading that fits. Usually one, but "Nd2"
- * can fit two knights. A promotion without a piece means a queen.
+ * The legal moves the text could mean, for each way of reading it that fits, the likeliest first.
+ * Usually one of one, but "Nd2" can fit two knights, and "bxc3" a pawn and a bishop. A promotion
+ * without a piece means a queen.
  */
-export function readMoves(fen: string, notation: string): Move[] {
+export function readMoves(fen: string, notation: string): Move[][] {
   const legal = legalMoves(fen);
-  for (const reading of read(notation)) {
-    const found = legal.filter((m) =>
-      reading.castle
-        ? reading.castle === "k"
-          ? m.isKingsideCastle()
-          : m.isQueensideCastle()
-        : m.to === reading.to &&
-          (!reading.piece || m.piece === reading.piece) &&
-          (!reading.file || m.from[0] === reading.file) &&
-          (!reading.rank || m.from[1] === reading.rank) &&
-          m.promotion === (reading.promotion ?? (m.promotion && "q")),
-    );
-    if (found.length) return found;
-  }
-  return [];
+  return read(notation)
+    .map((reading) =>
+      legal.filter((m) =>
+        reading.castle
+          ? reading.castle === "k"
+            ? m.isKingsideCastle()
+            : m.isQueensideCastle()
+          : m.to === reading.to &&
+            (!reading.piece || m.piece === reading.piece) &&
+            (!reading.file || m.from[0] === reading.file) &&
+            (!reading.rank || m.from[1] === reading.rank) &&
+            m.promotion === (reading.promotion ?? (m.promotion && "q")),
+      ),
+    )
+    .filter((moves) => moves.length > 0);
 }

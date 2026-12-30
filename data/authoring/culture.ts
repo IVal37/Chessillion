@@ -61,10 +61,21 @@ const POKIMANE = "Pokimane | Imane Anys";
 const TYLER1 = "Tyler1 | Tyler 1 | Loltyler1";
 const XQC = "xQc | xQcOW | Felix Lengyel";
 const CRITIKAL = "MoistCr1TiKaL | Moist Critikal | penguinz0 | Charlie White | Cr1TiKaL | Critikal";
+const WITTY = "Witty Alien | WittyAlien | Volen Dyulgerov";
 const OTHER_GMS =
-  "Yasser Seirawan | Yaz; Maurice Ashley; Nihal Sarin; Niclas Huschenbeth; Jan Gustafsson; Krikor Mekhitarian | Krikor; Rafael Leitão | Rafael Leitao; Jesse Kraai; Irina Krush; Judit Polgár | Judit Polgar; Susan Polgar; Peter Svidler; Cristian Chirila; David Howell; Arjun Erigaisi; Gukesh Dommaraju | Gukesh; Sam Shankland; Alexandra Kosteniuk; R Praggnanandhaa | Pragg; Vladimir Kramnik; Alireza Firouzja; Ian Nepomniachtchi | Nepo; Levon Aronian; Aryan Tari; Jon Ludvig Hammer; Benjamin Bok; Andrew Tang | penguingim1; Raunak Sadhwani; Surya Shekhar Ganguly";
+  "Yasser Seirawan | Yaz; Maurice Ashley; Nihal Sarin; Niclas Huschenbeth; Jan Gustafsson; Krikor Mekhitarian | Krikor; Rafael Leitão | Rafael Leitao; Jesse Kraai; Irina Krush; Judit Polgár | Judit Polgar; Susan Polgar; Peter Svidler; Cristian Chirila; David Howell; Arjun Erigaisi; Gukesh Dommaraju | Gukesh; Sam Shankland; Alexandra Kosteniuk; R Praggnanandhaa | Pragg; Vladimir Kramnik; Alireza Firouzja; Ian Nepomniachtchi | Nepo; Levon Aronian; Aryan Tari; Jon Ludvig Hammer; Benjamin Bok; Andrew Tang | penguingim1; Raunak Sadhwani; Surya Shekhar Ganguly; Matthew Sadler; Arturs Neiksans; Sergey Shipov | Sergei Shipov; Elisabeth Pähtz | Elisabeth Paehtz";
 const NOT_GMS =
   "thechesswebsite | The Chess Website | Kevin Butler; Chess Vibes | Nelson Lopez; Kostya Kavutskiy | ChessDojo | Chess Dojo; David Pruess; Jonathan Schrantz; James Canty | James Canty III; Jennifer Shahade; Saint Louis Chess Club | St Louis Chess Club; Kingscrusher | Tryfon Gavriel; Mato Jelic; Andras Toth; Alex Banzea; Fiona Steil-Antoni; Kevin Bordi | Blitzstream; The Big Greek | Georgios Souleidis; Raffael Chess | Rafael Santos; Yosha Iglesias; Jovanka Houska; Almira Skripchenko; Lula Roberts; Julien Song; Lawrence Trent; Coffee Chess | CoffeeChess; Chess Talk | Jeetendra Advani; Chessable; ChessBase; Robert Ramirez; Will Taylor";
+
+/** From published rankings of chess channels, and from Chess.com's own list of streamers. */
+const MORE_NOT_GMS =
+  "Chess Simp | ChessSimp; Epic Chess | James Gardner; The Chess Nerd | Chess Nerd | Zachary Saine; KaspaChess | Kaspa Chess | Kaspa; Volclus; Molton; ViperKing | Viper King; The Chess Giant | Chess Giant | Solomon Ruddell; King Takes King; Chess with Akeem | Akeem; Alessia Santeramo; GJ Chess; Biswa Kalyan Rath | Biswa; Tanmay Bhat; Disguised Toast; Hafu; Forsen; Voyboy; Myth; Rubius | El Rubius; Sardoche; Anna-Maja Kazarian; Keti Tsatsalashvili; Josefine Heinemann; Jesse February; Carissa Yip; Caleb Denby; Can Kabadayi | Dr Can's Chess Clinic | Dr Can; Jesse James | Complete Chess; Tamara Chess | Tamara; Chess Centurion; Professor Chess; The Checkmate Corner | Checkmate Corner; Stellar Chess; Zefcatt | Sara Herman; Advice Cabinet; Roderick Nava; Deniel Causo | Biyaherong Chess Coach; Jules Gambit; Marc Quenehen; Joachim Mouhamad; Kamryn; Shakkilinna | ChessCastle Shakkilinna; MRFchess | MRF Chess; bobabeadss | bobabeads; sadisticTushi; Dr. Mike Chess | Dr Mike; Zach Slag; Daniel Greiner | KingsBishopChess; Evergreen Chess; liveAthena; ItsMrSkyChess; GreigoChess | Greigo; SoutaChess | Souta Chess; Rachangel";
+/** Channels with a team behind them. */
+const TEAMS =
+  "Take Take Take; chess24; FIDE | FIDE Chess; Lichess; Levitov Chess | Ilya Levitov; Charlotte Chess Center";
+/** Part of many channel names, and no answer by themselves. */
+const TOO_LITTLE =
+  "Chess; Chess Channel; Coach; Chess Coach; Center; Clinic; Corner; Doctor; Club; Website";
 
 const influencers = [
   q({
@@ -113,9 +124,13 @@ const influencers = [
       CHESSNETWORK,
       DIVIS,
       CUENCA,
+      WITTY,
       OTHER_GMS,
+      MORE_NOT_GMS,
+      TEAMS,
       NOT_GMS,
     ].join(";"),
+    rejects: TOO_LITTLE,
   }),
   q({
     id: "chess-youtubers",
@@ -158,9 +173,13 @@ const influencers = [
       GIRI,
       DIVIS,
       CUENCA,
+      WITTY,
       OTHER_GMS,
+      MORE_NOT_GMS,
+      TEAMS,
       NOT_GMS,
     ].join(";"),
+    rejects: TOO_LITTLE,
   }),
   q({
     id: "chess-twitch-kick",
@@ -203,9 +222,13 @@ const influencers = [
       REY,
       DIVIS,
       CUENCA,
+      WITTY,
       OTHER_GMS,
+      MORE_NOT_GMS,
+      TEAMS,
       NOT_GMS,
     ].join(";"),
+    rejects: TOO_LITTLE,
   }),
   q({
     id: "influencer-grandmasters",
@@ -264,13 +287,16 @@ const influencers = [
       REY,
       CHESSNETWORK,
       DIVIS,
+      WITTY,
+      MORE_NOT_GMS,
       NOT_GMS.replace("Saint Louis Chess Club | St Louis Chess Club; ", "").replace(
         "Chessable; ChessBase; ",
         "",
       ),
     ].join(";"),
     rejects:
-      "Hikaru Nakamura; Hikaru; Nakamura; Magnus Carlsen; Magnus; Carlsen; Daniel Naroditsky; Naroditsky; Danya; Ben Finegold; Finegold; Eric Hansen; Hansen; Hans Niemann; Niemann; Aman Hambleton; Hambleton; Simon Williams",
+      TOO_LITTLE +
+      "; Hikaru Nakamura; Hikaru; Nakamura; Magnus Carlsen; Magnus; Carlsen; Daniel Naroditsky; Naroditsky; Danya; Ben Finegold; Finegold; Eric Hansen; Hansen; Hans Niemann; Niemann; Aman Hambleton; Hambleton; Simon Williams",
   }),
 ];
 

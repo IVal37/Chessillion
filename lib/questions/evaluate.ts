@@ -30,10 +30,16 @@ export function evaluateAnswer(question: Question, raw: string): Verdict {
 function evaluateMove(question: MoveQuestion, raw: string): Verdict {
   if (!looksLikeMove(raw)) return { outcome: "unreadable" };
   const submitted = raw.trim();
-  // "Ne7" may fit two knights. Whichever reading counts is taken, the most common one first.
-  const [best] = readMoves(question.fen, raw)
-    .flatMap((move) => acceptedMove(question, move) ?? [])
-    .sort((a, b) => TIERS.indexOf(a.tier) - TIERS.indexOf(b.tier));
+  // "Ne7" may fit two knights, and "bxc3" a pawn and a bishop. Whichever counts is taken, the most
+  // common one first.
+  const best = readMoves(question.fen, raw)
+    .map(
+      (moves) =>
+        moves
+          .flatMap((move) => acceptedMove(question, move) ?? [])
+          .sort((a, b) => TIERS.indexOf(a.tier) - TIERS.indexOf(b.tier))[0],
+    )
+    .find((answer) => answer !== undefined);
   return best
     ? { outcome: "correct", answer: best, submitted, meant: respellMove(submitted) }
     : { outcome: "incorrect", submitted };

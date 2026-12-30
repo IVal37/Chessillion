@@ -94,6 +94,24 @@ describe("matchTextAnswer", () => {
     }),
   );
 
+  it("does not care about capitals", () => {
+    for (const question of localContent().questions.values()) {
+      if (question.kind === "text") {
+        for (const { canonical, aliases } of question.answers)
+          for (const name of [canonical, ...aliases])
+            for (const text of [name.toLowerCase(), name.toUpperCase()])
+              if (normalizeAnswer(text) !== normalizeAnswer(name)) expect(text).toBe(name);
+      } else
+        for (const { canonical } of question.answers)
+          for (const text of [canonical.toLowerCase(), canonical.toUpperCase()])
+            expect(evaluateAnswer(question, text), `${question.id}: ${text}`).toMatchObject({
+              outcome: "correct",
+              answer: { canonical },
+              meant: null,
+            });
+    }
+  });
+
   it("accepts its own corrections when they are sent again", () => {
     let corrected = 0;
     for (const question of localContent().questions.values()) {
@@ -179,6 +197,10 @@ describe("the real question bank", () => {
     ["chess-pieces", "horse", "Knight"],
     ["chess-pieces", "checkers", "incorrect"],
     ["chess-player", "magnus", "Magnus Carlsen"],
+    ["chess-streamers", "witty alien", "Witty Alien"],
+    ["chess-player", "witty alien", "Witty Alien"],
+    ["chess-streamers", "Witty_Alien", "Witty Alien"],
+    ["chess-streamers", "chess", "incorrect"],
     ["chess-player", "hikaru", "Hikaru Nakamura"],
     ["chess-player", "gotham chess", "Levy Rozman"],
     ["piece-materials", "wooden", "Wood"],

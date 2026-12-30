@@ -67,7 +67,10 @@ test("every page opens from its own address", async ({ page }) => {
   const missing = watch(page);
   await page.goto("./");
   await expect(page.getByRole("heading", { name: "Chessillion" })).toBeVisible();
-  for (const path of ["play", "how-to-play", "leaderboard", "stats", "auth", "results"]) {
+  // The game's own address leads back to the title screen.
+  await page.goto("play");
+  await expect(page.getByRole("link", { name: "Start today’s challenge" })).toBeVisible();
+  for (const path of ["how-to-play", "leaderboard", "stats", "auth", "results"]) {
     await page.goto(path);
     await expect(page.getByRole("link", { name: "Chessillion, home" }).first()).toBeVisible();
   }

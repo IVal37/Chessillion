@@ -30,6 +30,7 @@ Write questions the way chess players and chess books do. Look a term up before 
 ## Other standing rules
 
 - One format: a question and a typed answer box. No draggable board. When a question sets up pieces on named squares, show them in a still picture (`board`) and leave the squares out of the text.
+- Capital letters never matter, in names or in moves.
 - Spelling gets a little help: small typos, and names written as they sound. The corrected answer replaces what is in the answer box, with a small "Is this what you meant?", and counts once the player submits it again. Only an answer that would be accepted is ever corrected. Never say that a guess was close, or accept an unfinished name.
 - The title screen always comes first, with the button "Start today's challenge". Opening or reloading `/play` leads back to it unless a question's clock is running.
 - That button sends the pawn up the path and through the castle gate, with the camera following. The doors shut behind it and the first question starts, not before. Any key or click skips the walk, and reduced motion leaves it out. "Continue today's challenge" and the start buttons on other pages go straight to the question. There is no ready screen.

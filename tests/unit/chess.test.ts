@@ -11,7 +11,7 @@ const CASTLE = "r3k2r/pppq1ppp/2npbn2/2b1p3/2B1P3/2NPBN2/PPPQ1PPP/R3K2R w KQkq -
 const EN_PASSANT = "rnbqkbnr/ppp1p1pp/8/3pPp2/8/8/PPPP1PPP/RNBQKBNR w KQkq f6 0 3";
 const PROMOTE = "r1b3k1/1P3ppp/8/8/8/8/5PPP/6K1 w - - 0 1";
 const uci = (fen: string, notation: string) => {
-  const moves = readMoves(fen, notation).map(toUci);
+  const moves = (readMoves(fen, notation)[0] ?? []).map(toUci);
   return moves.length > 1 ? moves : (moves[0] ?? null);
 };
 const qualifying = (fen: string, condition: MoveCondition) =>
@@ -33,7 +33,7 @@ describe("resolving moves", () => {
     for (const m of ["O-O-O", "0-0-0", "e1c1"]) expect(uci(CASTLE, m)).toBe("e1c1");
   });
   it("handles en passant", () => {
-    expect(readMoves(EN_PASSANT, "exf6")[0]?.isEnPassant()).toBe(true);
+    expect(readMoves(EN_PASSANT, "exf6")[0]?.[0]?.isEnPassant()).toBe(true);
     expect(uci(EN_PASSANT, "exf6 e.p.")).toBe("e5f6");
     expect(uci(EN_PASSANT, "exd6")).toBeNull();
   });
@@ -128,6 +128,22 @@ describe("move questions from the bank", () => {
       expect(judge("defend-knight", move).outcome, move).toBe("correct");
     for (const move of ["Qb2", "Rh5", "Ne5"])
       expect(judge("defend-knight", move).outcome, move).toBe("incorrect");
+  });
+  it("lets a b be a pawn or a bishop, whatever its case", () => {
+    const question = localContent().questions.get("defend-knight")!;
+    if (question.kind !== "move") throw new Error("not a move question");
+    // Both the pawn on b2 and the bishop on d2 can take on c3, and only one of them counts.
+    const fen = "4k3/8/8/8/8/2p5/1P1B4/4K3 w - - 0 1";
+    const only = (key: string, canonical: string) => ({
+      ...question,
+      fen,
+      validation: { mode: "LISTED_MOVES" as const },
+      answers: [{ ...question.answers[0]!, key, canonical }],
+    });
+    for (const text of ["bxc3", "Bxc3", "BXC3"]) {
+      expect(evaluateAnswer(only("b2c3", "bxc3"), text).outcome, text).toBe("correct");
+      expect(evaluateAnswer(only("d2c3", "Bxc3"), text).outcome, text).toBe("correct");
+    }
   });
   it("accepts every legal move when the question says so", () => {
     for (const m of legalMoves(START)) expect(judge("first-move", m.san).outcome).toBe("correct");

@@ -545,7 +545,7 @@ const anybody: Omit<PeopleQuestion, "family">[] = [
     difficulty: 1,
     where: () => true,
     // Streamers and other famous names that the snapshot leaves out.
-    also: `${FAME.filter((line) => !line.startsWith("Philidor")).join("; ")}; Samay Raina | Samay; agadmator | Antonio Radić; John Bartholomew; Stjepan Tomić | Hanging Pawns; Rey Enigma; Marc Esserman; Marcel Duchamp; Josh Waitzkin | Joshua Waitzkin; Bodhana Sivanandan; Danny Rensch | Daniel Rensch; Phiona Mutesi; James Canty | James Canty III; Beth Harmon`,
+    also: `${FAME.filter((line) => !line.startsWith("Philidor")).join("; ")}; Samay Raina | Samay; Witty Alien | WittyAlien | Volen Dyulgerov; agadmator | Antonio Radić; John Bartholomew; Stjepan Tomić | Hanging Pawns; Rey Enigma; Marc Esserman; Marcel Duchamp; Josh Waitzkin | Joshua Waitzkin; Bodhana Sivanandan; Danny Rensch | Daniel Rensch; Phiona Mutesi; James Canty | James Canty III; Beth Harmon`,
     alsoAt: 990,
   },
 ];
