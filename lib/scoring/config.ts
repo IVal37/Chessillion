@@ -27,14 +27,14 @@ export const SCORING_CONFIGS = {
 export type ScoringVersion = keyof typeof SCORING_CONFIGS;
 export const CURRENT_SCORING_VERSION: ScoringVersion = "v1";
 
-export const QUESTIONS_PER_CHALLENGE = 5;
+export const QUESTIONS_PER_CHALLENGE = 7;
 export const QUESTION_SECONDS = 40;
 /** Fewer than this leaves too little to think of, and too little to be rare. */
 export const MIN_ANSWERS = 10;
 /** The days that were played before MIN_ANSWERS. They run once, and the rest repeat without them. */
 export const PLAYED_ONCE = 2;
-/** Five kings. The database checks the same limit. */
-export const MAX_DISTANCE = 500;
+/** Seven kings. The database checks the same limit. */
+export const MAX_DISTANCE = 700;
 
 /** Absorbs network latency on a submission sent before the visible clock reached zero. */
 export const SUBMISSION_GRACE_MS = 1_500;

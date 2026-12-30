@@ -126,7 +126,7 @@ describe("database security and integrity", () => {
     const versions = (await new SupabaseRepository(postgrest(pg), new Map()).challengeForDate(
       "2027-03-01",
     ))!.questions.map((q) => q.question.version);
-    expect(versions).toEqual([2, 1, 1, 1, 1]);
+    expect(versions).toEqual([2, 1, 1, 1, 1, 1, 1]);
   });
 
   it("enforces one session per player and day, and one attempt per question", async () => {
@@ -213,7 +213,7 @@ describe("local persistence", () => {
     const clock = () => new Date("2026-12-29T12:00:00Z");
     const { id } = await new GameService(fileRepository(at), clock).start(player);
     // As it was saved before the questions changed.
-    writeFileSync(at, readFileSync(at, "utf8").replaceAll("2026-12-29-r1", "2026-12-29"));
+    writeFileSync(at, readFileSync(at, "utf8").replaceAll("2026-12-29-r2", "2026-12-29-r1"));
     const after = new GameService(fileRepository(at), clock);
     expect(await after.current(player)).toBeNull();
     const again = await after.start(player);

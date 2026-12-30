@@ -69,7 +69,7 @@ create table public.daily_challenge_questions (
   id uuid primary key default gen_random_uuid(),
   challenge_id uuid not null references public.daily_challenges (id) on delete restrict,
   question_version_id uuid not null references public.question_versions (id) on delete restrict,
-  question_order smallint not null check (question_order between 0 and 4),
+  question_order smallint not null check (question_order between 0 and 6),
   unique (challenge_id, question_order),
   unique (challenge_id, question_version_id)
 );
@@ -80,15 +80,15 @@ create table public.game_sessions (
   player_id uuid not null references public.profiles (id) on delete cascade,
   challenge_id uuid not null references public.daily_challenges (id) on delete restrict,
   status text not null default 'in_progress' check (status in ('in_progress', 'completed')),
-  current_question_index smallint not null default 0 check (current_question_index between 0 and 5),
-  total_distance smallint not null default 0 check (total_distance between 0 and 500),
+  current_question_index smallint not null default 0 check (current_question_index between 0 and 7),
+  total_distance smallint not null default 0 check (total_distance between 0 and 700),
   started_at timestamptz not null default now(),
   completed_at timestamptz,
   updated_at timestamptz not null default now(),
   -- One ranked session per player per challenge.
   unique (player_id, challenge_id),
   check ((status = 'completed') = (completed_at is not null)),
-  check ((status = 'completed') = (current_question_index = 5))
+  check ((status = 'completed') = (current_question_index = 7))
 );
 create index game_sessions_leaderboard on public.game_sessions (challenge_id, total_distance desc) where status = 'completed';
 create index game_sessions_recent on public.game_sessions (player_id, started_at desc);
@@ -173,8 +173,8 @@ declare
   v_digest text;
   v_order integer := 0;
 begin
-  if jsonb_array_length(p_questions) <> 5 then
-    raise exception 'a challenge needs exactly five questions';
+  if jsonb_array_length(p_questions) <> 7 then
+    raise exception 'a challenge needs exactly seven questions';
   end if;
   -- Serialise publishers so two servers cannot create the same day or version at once.
   perform pg_advisory_xact_lock(hashtext('chessillion.publish'));
@@ -309,12 +309,12 @@ begin
     is_correct = p_correct, rarity_tier = p_tier, distance_awarded = p_distance, idempotency_key = p_key
   where id = v_attempt.id returning * into v_attempt;
 
-  v_total := least(500, v_session.total_distance + p_distance);
+  v_total := least(700, v_session.total_distance + p_distance);
   update public.game_sessions set
     total_distance = v_total,
     current_question_index = p_index + 1,
-    status = case when p_index = 4 then 'completed' else 'in_progress' end,
-    completed_at = case when p_index = 4 then p_now end,
+    status = case when p_index = 6 then 'completed' else 'in_progress' end,
+    completed_at = case when p_index = 6 then p_now end,
     updated_at = p_now
   where id = p_session returning * into v_session;
 

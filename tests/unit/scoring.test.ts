@@ -45,9 +45,9 @@ describe("rarity tiers", () => {
   });
 
   it("never exceeds the maximum or moves backwards", () => {
-    expect(addDistance(450, 100)).toBe(MAX_DISTANCE);
+    expect(addDistance(650, 100)).toBe(MAX_DISTANCE);
     expect(addDistance(10, -3)).toBe(10);
-    expect([100, 100, 100, 100, 100].reduce(addDistance, 0)).toBe(MAX_DISTANCE);
+    expect([100, 100, 100, 100, 100, 100, 100].reduce(addDistance, 0)).toBe(MAX_DISTANCE);
   });
 });
 
@@ -57,12 +57,12 @@ describe("score distribution", () => {
   it("spreads scores evenly from one end of the chart to the other", () => {
     expect(scorePosition(0)).toBe(0);
     expect(scorePosition(MAX_DISTANCE)).toBe(1);
-    expect(scorePosition(250)).toBe(0.5);
+    expect(scorePosition(350)).toBe(0.5);
   });
 
   it("is an estimated bell curve until enough people have played", () => {
     const few = [{ score: MAX_DISTANCE, players: MIN_PLAYERS - 1 }];
-    const { curve, beaten, estimated } = distributionFor(75, few);
+    const { curve, beaten, estimated } = distributionFor(240, few);
     expect(estimated).toBe(true);
     expect(curve).toHaveLength(CURVE_STEPS + 1);
     expect(total(curve)).toBeCloseTo(1);
@@ -73,9 +73,9 @@ describe("score distribution", () => {
 
   it("puts an ordinary day near the middle and a rare one near the top", () => {
     const beaten = (score: number) => distributionFor(score, []).beaten;
-    expect(beaten(65)).toBeGreaterThan(0.3);
-    expect(beaten(65)).toBeLessThan(0.5);
-    expect(beaten(195)).toBeGreaterThan(0.95);
+    expect(beaten(230)).toBeGreaterThan(0.4);
+    expect(beaten(230)).toBeLessThan(0.55);
+    expect(beaten(450)).toBeGreaterThan(0.95);
   });
 
   it("never falls as the score rises, and starts at nobody", () => {

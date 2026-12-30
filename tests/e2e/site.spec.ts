@@ -50,7 +50,7 @@ for (const colorScheme of ["light", "dark"] as const)
     await expectReveal(page, "bishop");
     await audit(page);
     await page.getByRole("button", { name: "Next question" }).click();
-    await missAll(page, 3);
+    await missAll(page, 5);
     await expect(page.getByLabel("Your move")).toBeVisible();
     await audit(page);
     await missAll(page, 1);

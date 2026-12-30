@@ -37,9 +37,11 @@ Write questions the way chess players and chess books do. Look a term up before 
 - A wrong answer clears the box, says "Incorrect, try again" and can be retried until time runs out. The first accepted answer counts. When time runs out, whatever is in the answer box is sent as one last guess: its spelling is corrected without asking, and if it is still not accepted it earns 0 points.
 - A turn has two separate full screens: the question with its answer box, then the board with the pawn climbing. Never show both at once.
 - After an accepted answer, show the answer, the piece and the next button. No explanations.
+- Each day has seven questions. The last is always a move.
 - Each question has 40 seconds.
-- Points are 10, 15, 30, 60, 85 and 100 from pawn to king, so five questions make 500 at most. On the board screen the score is in the upper left, and what the answer earned pops up large beside it. No numbers on the board itself.
+- Points are 10, 15, 30, 60, 85 and 100 from pawn to king, so seven questions make 700 at most. On the board screen the score is in the upper left, and what the answer earned pops up large beside it. No numbers on the board itself.
 - The question screen is the hall inside the castle: stone walls, arched windows, torches, and a chequered floor with the gold path and the pawn on it. Everything the player needs is part of that room, never a card in front of it: the question is cut into a stone alcove framed like the windows, the seconds are on its keystone, 20 candles on its sill go out one by one, the answer goes on a wooden sign hanging below, and a position hangs beside it like a painting. Keep the windows, torches and pawn in view wherever they fit. Daylight in light mode, moonlight in dark mode.
+- On a phone with its keyboard open, the clock, the question, any position and the answer box all stay in view, on small phones too. The header makes way and a position moves beside its question. The keyboard stays open after an incorrect answer.
 - The board screen shows the whole climb, with the six turned pieces waiting on their squares, in pixels. Squares light up gold as the piece passes.
 - Keep the interface minimal.
 - The look is original pixel art in Chessillion's greens, ivory and gold, in the spirit of Krillion and its spinoffs without copying them. The title screen is a place: a pawn on a chessboard, facing a castle built from the back rank.

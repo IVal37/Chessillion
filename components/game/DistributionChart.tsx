@@ -2,7 +2,7 @@ import { CURVE_STEPS, scorePosition, type Distribution } from "@/lib/game/distri
 import { formatPoints } from "@/lib/game/points";
 import { MAX_DISTANCE } from "@/lib/scoring/config";
 
-const TICKS = [0, 100, 200, 300, 400, MAX_DISTANCE];
+const TICKS = [0, 100, 200, 300, 400, 500, 600, MAX_DISTANCE];
 const HEIGHT = 100;
 /** Headroom above the peak, so the marker always rises past the curve. */
 const PEAK = 88;

@@ -261,10 +261,7 @@ export class GameService {
       } else if (kind === "timeout") {
         outcome = { status: "timeout", ...miss, submittedAnswer: rawAnswer };
       } else if (verdict.outcome === "unreadable") {
-        throw new GameError(
-          "NOT_A_MOVE",
-          "That is not a chess move. The ? explains how to write one.",
-        );
+        throw new GameError("NOT_A_MOVE", "That is not a chess move. Write it like e4 or Nf3.");
       } else {
         const { submitted } = verdict;
         await this.repo.recordMiss({ sessionId: input.sessionId, index: input.index, submitted });

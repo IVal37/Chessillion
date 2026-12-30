@@ -6,7 +6,7 @@ import "@fontsource-variable/hanken-grotesk/index.css";
 import "./globals.css";
 import { THEME_SCRIPT } from "@/lib/theme";
 
-const DESCRIPTION = "Five chess questions a day. The rarer your answer, the better your piece.";
+const DESCRIPTION = "Seven chess questions a day. The rarer your answer, the better your piece.";
 
 export const metadata: Metadata = {
   title: { default: "Chessillion, the daily chess knowledge game", template: "%s | Chessillion" },

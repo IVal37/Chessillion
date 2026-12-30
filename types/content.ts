@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { QUESTIONS_PER_CHALLENGE } from "../lib/scoring/config";
 
 /** Rarity is a chess piece: a pawn is what most people say, a king is what almost nobody does. */
 export const TIERS = ["pawn", "knight", "bishop", "rook", "queen", "king"] as const;
@@ -110,6 +111,9 @@ export type Question = z.infer<typeof questionSchema>;
 export const bankSchema = z.object({ questions: z.array(questionSchema) });
 
 export const rotationSchema = z.array(
-  z.object({ slot: z.number().int().min(1), questionIds: z.array(z.string()).length(5) }),
+  z.object({
+    slot: z.number().int().min(1),
+    questionIds: z.array(z.string()).length(QUESTIONS_PER_CHALLENGE),
+  }),
 );
 export type Rotation = z.infer<typeof rotationSchema>;

@@ -1,6 +1,6 @@
 # Chessillion
 
-A daily chess knowledge game. Everyone gets the same five questions, and the rarer your correct answer, the better the piece you earn for it, from a pawn (10 points) to a king (100). A perfect day is 500.
+A daily chess knowledge game. Everyone gets the same seven questions, and the rarer your correct answer, the better the piece you earn for it, from a pawn (10 points) to a king (100). A perfect day is 700.
 
 **Play it: https://ival37.github.io/Chessillion/**
 
@@ -133,7 +133,7 @@ Supabase          (immutable once published)
 | 0.1% to 1% | Queen | 85 |
 | Under 0.1% | King | 100 |
 
-Every question starts again from nothing. The day's score is the sum of the five.
+Every question starts again from nothing. The day's score is the sum of the seven.
 
 - **Measured (22 questions).** Shares come from 121,332 rated Lichess games played in January 2013. The whole month was counted, so a move that never appears really was never played. The share is of the games in which a qualifying move was played, matched by exact move order.
 - **Curated (221 questions).** Editorial judgement. Answers are listed best known first and split into pieces by position. Players outside the hand-ordered list follow by how many Wikipedia editions cover them. How to play says so.
@@ -142,9 +142,9 @@ Thresholds live in `lib/scoring/config.ts` and are versioned. Each challenge rec
 
 ### The score distribution
 
-The results page shows where a score landed among everyone who finished that day. Until 100 people have finished, there is too little data, so it draws a normal curve (mean 77, standard deviation 51) and labels it **Estimated**. After that it uses the real scores. Both numbers are in `lib/game/distribution.ts`.
+The results page shows where a score landed among everyone who finished that day. Until 100 people have finished, there is too little data, so it draws a normal curve (mean 240, standard deviation 100) and labels it **Estimated**. After that it uses the real scores. Both numbers are in `lib/game/distribution.ts`.
 
-The curve comes from `npm run scores:estimate`, which has 60,000 simulated players each play a day from the rotation. Their ratings follow a random sample of 399 Chess.com rapid ratings (`data/fixtures/player-ratings.json`). Which answers a player of a given rating would know is an assumption, set in `MODEL` in `scripts/estimate-scores.ts`. Run it again after changing the questions or the points.
+Those two numbers are set by hand until there is player data. `npm run scores:estimate` has 60,000 simulated players each play a day from the rotation, with ratings that follow a random sample of 399 Chess.com rapid ratings (`data/fixtures/player-ratings.json`), but it puts the average far below what testers score. Which answers a player of a given rating would know is an assumption, set in `MODEL` in `scripts/estimate-scores.ts`.
 
 ## Tests
 

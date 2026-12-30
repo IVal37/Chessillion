@@ -32,6 +32,10 @@ export function TextAnswer({
   return (
     <form
       className="answer-sign"
+      // Only the box takes the focus. Losing it, even to Submit, would close a phone's keyboard.
+      onMouseDown={(e) => {
+        if (e.target !== input.current) e.preventDefault();
+      }}
       onSubmit={(e) => {
         e.preventDefault();
         void submit();
@@ -48,11 +52,12 @@ export function TextAnswer({
         value={value}
         // Blank, but it lets the styles tell an empty box from one in use.
         placeholder=" "
+        // Not made read-only while a guess is judged: that too would close the keyboard.
         onChange={(e) => {
+          if (disabled) return;
           setValue(e.target.value);
           onType(e.target.value);
         }}
-        readOnly={disabled}
         autoFocus
         maxLength={120}
         autoComplete="off"

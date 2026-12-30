@@ -45,7 +45,12 @@ export type LocalStore = {
  * Days whose questions were replaced after they had begun, and how often. Games on the old
  * questions stay in the store but no longer count, so that everyone can play the new ones.
  */
-const REVISED: Record<string, number> = { "2026-12-29": 1 };
+const REVISED: Record<string, number> = {
+  "2026-12-27": 1,
+  "2026-12-28": 1,
+  "2026-12-29": 2,
+  "2026-12-30": 1,
+};
 const idFor = (date: string) => `local-${date}${REVISED[date] ? `-r${REVISED[date]}` : ""}`;
 const dateOf = (challengeId: string) =>
   challengeId.slice("local-".length, "local-0000-00-00".length);

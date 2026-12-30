@@ -20,7 +20,7 @@ export default function Home() {
         <div className="flex w-full flex-col items-center px-4 pt-4 pb-4">
           <PlayLink />
           <p className="mt-4 text-balance leading-snug sm:text-lg">
-            Five chess questions a day. The rarer your answer, the better your piece.
+            Seven chess questions a day. The rarer your answer, the better your piece.
           </p>
           <div className="mt-2 flex flex-wrap items-center justify-center gap-x-6 text-sm text-ivory/85">
             <NextChallenge />

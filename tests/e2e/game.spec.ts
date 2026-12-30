@@ -53,29 +53,35 @@ test("a guest plays a whole challenge and shares the result", async ({ page, con
   await expectReveal(page, "knight");
   await next(page).click();
 
+  for (const index of [4, 5]) {
+    await answerText(page, answerFor(index, "pawn"));
+    await expectReveal(page, "pawn");
+    await next(page).click();
+  }
+
   // Moves are typed too.
   await expect(page.getByLabel("Your move")).toBeFocused();
-  await answerText(page, answerFor(4, "queen"));
+  await answerText(page, answerFor(6, "queen"));
   await expectReveal(page, "queen");
   await next(page).click();
 
   await expect(page).toHaveURL(/\/results/);
-  await expect(page.getByTestId("total")).toHaveText("195");
-  await expect(page.getByTestId("answer-row")).toHaveCount(5);
+  await expect(page.getByTestId("total")).toHaveText("215");
+  await expect(page.getByTestId("answer-row")).toHaveCount(7);
   await expect(page.getByTestId("distribution")).toContainText("Estimated");
-  await expect(page.getByTestId("percentile")).toHaveText("98%");
+  await expect(page.getByTestId("percentile")).toHaveText("38%");
   await page.getByRole("button", { name: "Share result" }).click();
   await expect(page.getByRole("button", { name: "Copied" })).toBeVisible();
   const shared = (await page.evaluate(() => navigator.clipboard.readText())).replaceAll(
     "\r\n",
     "\n",
   );
-  expect(shared).toBe("Chessillion #001\n195/500\n♛ · \u265F\uFE0E ♞ ♛");
+  expect(shared).toBe("Chessillion #001\n215/700\n♛ · \u265F\uFE0E ♞ \u265F\uFE0E \u265F\uFE0E ♛");
 
   // The day is over: playing again leads back to the same result.
   await page.goto("/play");
   await expect(page).toHaveURL(/\/results/);
-  await expect(page.getByTestId("total")).toHaveText("195");
+  await expect(page.getByTestId("total")).toHaveText("215");
   await page.goto("/");
   await expect(page.getByRole("link", { name: /See today/ })).toBeVisible();
 });
@@ -249,7 +255,7 @@ test("a described position is shown as a picture, and points add up", async ({ p
   await setServerTime(context, DAY_TWO);
   await begin(page);
   await expect(page.getByTestId("position")).toHaveCount(0);
-  await missAll(page, 4);
+  await missAll(page, 6);
   await expect(page.getByRole("heading")).toHaveText("Name a move for White that gives check.");
   await expect(
     page.getByRole("img", { name: /^White has a king on g1, a rook on e2/ }),
@@ -263,10 +269,10 @@ test("a described position is shown as a picture, and points add up", async ({ p
 
 test("text that is not a move does not use up the attempt", async ({ page }) => {
   await begin(page);
-  await missAll(page, 4);
+  await missAll(page, 6);
   await answerText(page, "no idea");
   await expect(page.getByRole("alert").filter({ hasText: "not a chess move" })).toBeVisible();
-  await answerText(page, answerFor(4, "pawn"));
+  await answerText(page, answerFor(6, "pawn"));
   await expectReveal(page, "pawn");
 });
 
@@ -308,7 +314,7 @@ test("a player can report an answer, rename themselves and see their statistics"
   await begin(page);
   await answerText(page, "Someone Else");
   await expect(page.getByTestId("wrong")).toBeVisible();
-  await missAll(page, 5);
+  await missAll(page, 7);
   await page.getByRole("button", { name: "This should have counted" }).click();
   await page.getByLabel(/Why should it count/).fill("They were a real player");
   await page.getByRole("button", { name: "Send" }).click();
@@ -326,7 +332,7 @@ test("a player can report an answer, rename themselves and see their statistics"
   await page.goto("/stats");
   await expect(page.getByText("Morphy Fan")).toBeVisible();
   await page.getByRole("link", { name: /#001/ }).click();
-  await expect(page.getByTestId("answer-row")).toHaveCount(5);
+  await expect(page.getByTestId("answer-row")).toHaveCount(7);
 });
 
 test("a lost connection can be resumed", async ({ page }) => {

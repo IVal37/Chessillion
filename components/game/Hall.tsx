@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { cameThroughGate } from "./entrance";
 import { GameHeader } from "./GameHeader";
+import { useRoom } from "./useRoom";
 import type { GameState } from "@/lib/game/machine";
 
 /** Inside the castle: the question is part of the wall, and the pawn waits on the path below it. */
@@ -18,8 +19,11 @@ export function Hall({
 }) {
   // The walk through the gate ends in the dark, so the hall lights up from there.
   const [dark] = useState(cameThroughGate);
+  const hall = useRef<HTMLDivElement>(null);
+  useRoom(hall);
   return (
     <div
+      ref={hall}
       className="hall-page relative isolate flex min-h-dvh flex-col overflow-hidden"
       data-testid="game"
       data-state={state}
@@ -38,7 +42,7 @@ export function Hall({
       ))}
       <main className="hall-main flex flex-1 flex-col items-center px-3 sm:px-6">
         {children}
-        <div className="relative min-h-5 w-full flex-1" aria-hidden>
+        <div className="hall-rest" aria-hidden>
           <div className="hall-floor">
             <div className="hall-pawn" />
           </div>

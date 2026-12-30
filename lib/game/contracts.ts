@@ -1,12 +1,17 @@
 /** Request schemas and response shapes shared by the API routes and the browser. */
 import { z } from "zod";
+import { QUESTIONS_PER_CHALLENGE } from "@/lib/scoring/config";
 import type { Tier } from "@/types/content";
 import type { AttemptStatus, DailyRow, OverallRow } from "@/lib/repositories/types";
 import type { Distribution } from "./distribution";
 import type { PlayerStats } from "./stats";
 
 const sessionId = z.uuid();
-const index = z.number().int().min(0).max(4);
+const index = z
+  .number()
+  .int()
+  .min(0)
+  .max(QUESTIONS_PER_CHALLENGE - 1);
 const idempotencyKey = z.uuid();
 
 export const openQuestionRequest = z.object({ sessionId, index });

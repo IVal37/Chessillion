@@ -115,11 +115,11 @@ describe.each(["local", "supabase"] as const)("a daily game on the %s adapter", 
   it("shows the pieces of a described position, and nothing more", async () => {
     at("2026-12-28T12:00:00Z");
     const { id } = await service.start(player);
-    for (const index of [0, 1, 2, 3]) {
+    for (const index of [0, 1, 2, 3, 4, 5]) {
       await service.openQuestion(player, id, index);
       await runOut(player, { sessionId: id, index, idempotencyKey: key() });
     }
-    expect(await service.openQuestion(player, id, 4)).toMatchObject({
+    expect(await service.openQuestion(player, id, 6)).toMatchObject({
       active: {
         question: {
           prompt: "Name a move for White that gives check.",
@@ -134,7 +134,7 @@ describe.each(["local", "supabase"] as const)("a daily game on the %s adapter", 
     await repo.ensurePlayer(player);
     const challenge = await service.todaysChallenge();
     const session = await repo.startSession(player, challenge.id, now);
-    for (const index of [0, 1, 2, 3, 4]) {
+    for (const index of [0, 1, 2, 3, 4, 5, 6]) {
       const base = { sessionId: session.id, index, now };
       await repo.openAttempt({ ...base, deadline: new Date(now.getTime() + 40_000) });
       await repo.finalizeAttempt({
@@ -148,7 +148,7 @@ describe.each(["local", "supabase"] as const)("a daily game on the %s adapter", 
         idempotencyKey: key(),
       });
     }
-    expect((await repo.findSession(player, challenge.id))?.totalDistance).toBe(500);
+    expect((await repo.findSession(player, challenge.id))?.totalDistance).toBe(700);
   });
 
   it("scores a correct answer by rarity and lets a wrong one be retried", async () => {
@@ -248,7 +248,9 @@ describe.each(["local", "supabase"] as const)("a daily game on the %s adapter", 
     });
 
     // Text that is no move at all is simply a miss, because there is no time left to fix it.
-    expect(await last(4, "hello")).toMatchObject({
+    await last(4, "");
+    await last(5, "");
+    expect(await last(6, "hello")).toMatchObject({
       attempt: { status: "timeout", distance: 0, submitted: "hello" },
       session: { status: "completed", totalDistance: 30 },
     });
@@ -332,36 +334,36 @@ describe.each(["local", "supabase"] as const)("a daily game on the %s adapter", 
 
   it("keeps the attempt open when the text is not a move", async () => {
     const { id } = await service.start(player);
-    for (const index of [0, 1, 2, 3]) {
+    for (const index of [0, 1, 2, 3, 4, 5]) {
       await service.openQuestion(player, id, index);
       await runOut(player, { sessionId: id, index, idempotencyKey: key() });
     }
-    await service.openQuestion(player, id, 4);
+    await service.openQuestion(player, id, 6);
     await expect(
-      service.answer(player, { sessionId: id, index: 4, idempotencyKey: key(), answer: "hello" }),
+      service.answer(player, { sessionId: id, index: 6, idempotencyKey: key(), answer: "hello" }),
     ).rejects.toMatchObject({ code: "NOT_A_MOVE" });
     expect(
       (
         await settle(player, {
           sessionId: id,
-          index: 4,
+          index: 6,
           idempotencyKey: key(),
-          answer: scheduledQuestions(DAY)![4]!.answers[0]!.key,
+          answer: scheduledQuestions(DAY)![6]!.answers[0]!.key,
         })
       ).attempt.correct,
     ).toBe(true);
   });
 
-  it("completes after five questions and cannot be replayed", async () => {
-    const done = await play(player, [6, 4, 0, 1, 4]);
+  it("completes after seven questions and cannot be replayed", async () => {
+    const done = await play(player, [6, 4, 0, 1, 4, 0, 0]);
     expect(done).toMatchObject({
       status: "completed",
-      currentIndex: 5,
+      currentIndex: 7,
       totalDistance: 230,
     });
-    expect(done.attempts.map((a) => a.distance)).toEqual([100, 60, 0, 10, 60]);
+    expect(done.attempts.map((a) => a.distance)).toEqual([100, 60, 0, 10, 60, 0, 0]);
     expect(await service.start(player)).toMatchObject({ id: done.id, status: "completed" });
-    await expect(service.openQuestion(player, done.id, 5)).rejects.toMatchObject({
+    await expect(service.openQuestion(player, done.id, 7)).rejects.toMatchObject({
       code: "WRONG_QUESTION",
     });
     expect(await service.results(player)).toMatchObject({
@@ -415,7 +417,7 @@ describe.each(["local", "supabase"] as const)("a daily game on the %s adapter", 
   it("keeps a finished game and its streak when the player travels west", async () => {
     at("2027-01-03T16:00:00Z"); // Already the 4th in Tokyo.
     service = new GameService(repo, () => now, "Asia/Tokyo");
-    await play(player, [1, 1, 0, 0, 0], "2027-01-04");
+    await play(player, [1, 1, 0, 0, 0, 0, 0], "2027-01-04");
     service = new GameService(repo, () => now, "America/Los_Angeles");
     wait(2 * 60 * 60 * 1000);
     expect((await service.results(player, "2027-01-04")).session.totalDistance).toBe(20);
@@ -428,9 +430,9 @@ describe.each(["local", "supabase"] as const)("a daily game on the %s adapter", 
   it("ranks ties equally and ignores unfinished games", async () => {
     const [a, b, c, d] = [player, await newPlayer(), await newPlayer(), await newPlayer()];
     for (const [who, score] of [
-      [a, [5, 5, 0, 0, 0]],
-      [b, [4, 4, 0, 0, 0]],
-      [c, [4, 4, 0, 0, 0]],
+      [a, [5, 5, 0, 0, 0, 0, 0]],
+      [b, [4, 4, 0, 0, 0, 0, 0]],
+      [c, [4, 4, 0, 0, 0, 0, 0]],
       [d, [5, 5]],
     ] as const)
       await play(who, [...score]);
@@ -452,9 +454,9 @@ describe.each(["local", "supabase"] as const)("a daily game on the %s adapter", 
   });
 
   it("adds up lifetime totals, streaks and history across days", async () => {
-    await play(player, [1, 1, 1, 0, 0]);
+    await play(player, [1, 1, 1, 0, 0, 0, 0]);
     at("2027-01-04T08:00:00Z");
-    await play(player, [5, 5, 0, 0, 0], "2027-01-04");
+    await play(player, [5, 5, 0, 0, 0, 0, 0], "2027-01-04");
     const stats = await service.stats(player);
     expect(stats).toMatchObject({
       gamesPlayed: 2,
@@ -463,7 +465,7 @@ describe.each(["local", "supabase"] as const)("a daily game on the %s adapter", 
       personalBest: 170,
       currentStreak: 2,
     });
-    expect(stats.tiers).toMatchObject({ pawn: 3, queen: 2, miss: 5 });
+    expect(stats.tiers).toMatchObject({ pawn: 3, queen: 2, miss: 9 });
     const { rows } = await repo.overallLeaderboard({ limit: 10, offset: 0, viewerId: player });
     expect(rows).toEqual([
       expect.objectContaining({
@@ -478,7 +480,7 @@ describe.each(["local", "supabase"] as const)("a daily game on the %s adapter", 
   });
 
   it("keeps names and accepts reports only from the player who answered", async () => {
-    const done = await play(player, [1, 0, 0, 0, 0]);
+    const done = await play(player, [1, 0, 0, 0, 0, 0, 0]);
     await repo.renamePlayer(player, "Zugzwang Zoe");
     expect((await repo.ensurePlayer(player)).displayName).toBe("Zugzwang Zoe");
     await service.report(player, done.attempts[1]!.attemptId, "Should have counted");

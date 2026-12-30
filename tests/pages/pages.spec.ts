@@ -32,7 +32,7 @@ test("a whole day is played, saved and shown without a server", async ({ page })
   await page.reload();
   await expect(field(page)).toBeVisible();
 
-  const tiers: Tier[] = ["pawn", "knight", "bishop", "pawn", "queen"];
+  const tiers: Tier[] = ["pawn", "knight", "bishop", "pawn", "pawn", "pawn", "queen"];
   for (const [index, tier] of tiers.entries()) {
     if (index === 1) {
       // Typed but never sent. It counts when the clock runs out.
@@ -43,7 +43,7 @@ test("a whole day is played, saved and shown without a server", async ({ page })
     await next(page).click();
   }
   await expect(page).toHaveURL(/\/Chessillion\/results/);
-  await expect(page.getByTestId("total")).toHaveText("150");
+  await expect(page.getByTestId("total")).toHaveText("170");
   await expect(page.getByTestId("distribution")).toContainText("Estimated");
 
   await page.goto("./");

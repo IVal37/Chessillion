@@ -7,28 +7,45 @@ import type { AuthoredQuestion } from "./types";
  * are not used anywhere else.
  */
 const PLAYED = [
-  "surname-c queen-blind-spots openings-letter-c champions-before-1980 good-kings-knight",
-  "countries-many-gms terms-a gambits-d4 women-players check-three-pieces",
-  "chess-streamers piece-materials openings-e4 tournaments defend-knight",
-  "chess-sites rook-from-a1 openings-people won-us-championship mate-queen-two-rooks",
+  "surname-c queen-blind-spots openings-letter-c champions-before-1980 women-champions club-2700-asia good-kings-knight",
+  "countries-many-gms terms-a gambits-d4 women-players chess-twitch-kick gm-france-low-countries check-three-pieces",
+  "chess-streamers piece-materials openings-e4 tournaments chess-authors famous-games defend-knight",
+  "chess-sites rook-from-a1 openings-people won-us-championship born-since-2000 online-variants mate-queen-two-rooks",
 ].map((ids) => ids.split(" "));
 
 /** Kept together and dealt last. Day #003 began with these, until its questions were replaced. */
 const LAST =
-  "played-before-1990 chess-pieces openings-flank number-one target-f7-queen-and-rook".split(" ");
+  "played-before-1990 chess-pieces openings-flank number-one gm-caucasus two-knights target-f7-queen-and-rook".split(
+    " ",
+  );
 
 type Slots = AuthoredQuestion["category"][][];
 /** What a day is made of, in playing order. A slot takes any of its categories. */
-const USUAL: Slots = [["trivia"], ["knowledge", "position"], ["openings"], ["trivia"], ["move"]];
+const USUAL: Slots = [
+  ["trivia"],
+  ["knowledge", "position"],
+  ["openings"],
+  ["trivia"],
+  ["openings", "trivia", "knowledge"],
+  ["move", "position", "knowledge", "trivia"],
+  ["move"],
+];
 /** Every sixth day rests the openings and has chess words and board vision instead. */
-const NO_OPENING: Slots = [["trivia"], ["knowledge"], ["position"], ["trivia"], ["move"]];
+const NO_OPENING: Slots = [
+  ["trivia"],
+  ["knowledge"],
+  ["position"],
+  ["trivia"],
+  ["trivia", "knowledge"],
+  ["move", "knowledge", "trivia"],
+  ["move"],
+];
 const slotsFor = (day: number) => (day % 6 === 5 ? NO_OPENING : USUAL);
 /** Questions of one family stay at least this many days apart where the numbers allow. */
 const IDEAL_GAP = 6;
 
 /** Families that would feel like the same subject twice in a day. */
-const subject = (q: AuthoredQuestion) =>
-  ["openings", "position", "move"].includes(q.category) ? q.category : q.family;
+const subject = (q: AuthoredQuestion) => (q.category === "position" ? q.category : q.family);
 
 /** A small seeded generator, so the same questions always give the same calendar. */
 function random(seed: number) {
@@ -41,7 +58,7 @@ function random(seed: number) {
 }
 
 /**
- * Deals questions into days: five a day, one per slot, spreading each family evenly over the
+ * Deals questions into days: seven a day, one per slot, spreading each family evenly over the
  * calendar. Days run out when a slot can no longer be filled; the rest is kept in reserve.
  */
 export function buildRotation(

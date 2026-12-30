@@ -23,7 +23,7 @@ export default function HowToPlayPage() {
   return (
     <Page title="How to play">
       <p className="max-w-[46ch] font-serif text-xl leading-snug">
-        Five questions a day, {QUESTION_SECONDS} seconds each. Guess until one counts. The fewer
+        Seven questions a day, {QUESTION_SECONDS} seconds each. Guess until one counts. The fewer
         people who would say it, the better your piece.
       </p>
       <table className="mt-8 w-full border-collapse">

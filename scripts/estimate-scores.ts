@@ -10,7 +10,11 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { distanceForTier, scoringConfig } from "../lib/scoring/score";
-import { CURRENT_SCORING_VERSION, MAX_DISTANCE } from "../lib/scoring/config";
+import {
+  CURRENT_SCORING_VERSION,
+  MAX_DISTANCE,
+  QUESTIONS_PER_CHALLENGE,
+} from "../lib/scoring/config";
 import { TIERS, type Question, type Rotation, type Tier } from "../types/content";
 import { FIXTURES } from "./lib";
 
@@ -149,7 +153,9 @@ function simulate(model: Model, players = 60_000) {
     sd,
     quantiles: [0.1, 0.25, 0.5, 0.75, 0.9, 0.99].map(at),
     beaten: (score: number) => scores.filter((s) => s < score).length / players,
-    outcomes: [null, ...TIERS].map((t) => (outcomes.get(t) ?? 0) / players / 5),
+    outcomes: [null, ...TIERS].map(
+      (t) => (outcomes.get(t) ?? 0) / players / QUESTIONS_PER_CHALLENGE,
+    ),
   };
 }
 
@@ -161,8 +167,8 @@ function fitNormal(beaten: (score: number) => number) {
   const scores = Array.from({ length: MAX_DISTANCE / 5 + 1 }, (_, i) => i * 5);
   const target = scores.map(beaten);
   let best = { mean: 0, sd: 0, error: Infinity, worst: 0 };
-  for (let mean = 40; mean <= 200; mean++)
-    for (let sd = 15; sd <= 100; sd++) {
+  for (let mean = 40; mean <= 300; mean++)
+    for (let sd = 15; sd <= 150; sd++) {
       const heights = scores.map((s) => Math.exp(-((s - mean) ** 2) / (2 * sd * sd)));
       const total = heights.reduce((a, b) => a + b, 0);
       let below = 0;
