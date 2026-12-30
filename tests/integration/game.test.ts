@@ -41,7 +41,7 @@ describe.each(["local", "supabase"] as const)("a daily game on the %s adapter", 
   };
   /** Waits until the time is up. */
   const runOut = (who: string, input: Parameters<GameService["timeout"]>[1]) => {
-    wait(25_000);
+    wait(40_000);
     return service.timeout(who, input);
   };
   const play = async (who: string, worth: number[], date = DAY) => {
@@ -88,18 +88,18 @@ describe.each(["local", "supabase"] as const)("a daily game on the %s adapter", 
     expect(new Set(both.map((s) => s.id))).toEqual(new Set([first.id]));
   });
 
-  it("fixes a 25-second deadline that reopening cannot extend", async () => {
+  it("fixes a 40-second deadline that reopening cannot extend", async () => {
     const { id } = await service.start(player);
     const opened = await service.openQuestion(player, id, 0);
     expect(opened).toMatchObject({
       state: "active",
-      active: { deadlineAt: `${DAY}T12:00:25.000Z` },
+      active: { deadlineAt: `${DAY}T12:00:40.000Z` },
     });
     wait(10_000);
     expect(await service.openQuestion(player, id, 0)).toMatchObject({
-      active: { deadlineAt: `${DAY}T12:00:25.000Z` },
+      active: { deadlineAt: `${DAY}T12:00:40.000Z` },
     });
-    expect((await service.current(player))?.active?.deadlineAt).toBe(`${DAY}T12:00:25.000Z`);
+    expect((await service.current(player))?.active?.deadlineAt).toBe(`${DAY}T12:00:40.000Z`);
   });
 
   it("never leaks answers with an open question", async () => {
@@ -136,7 +136,7 @@ describe.each(["local", "supabase"] as const)("a daily game on the %s adapter", 
     const session = await repo.startSession(player, challenge.id, now);
     for (const index of [0, 1, 2, 3, 4]) {
       const base = { sessionId: session.id, index, now };
-      await repo.openAttempt({ ...base, deadline: new Date(now.getTime() + 25_000) });
+      await repo.openAttempt({ ...base, deadline: new Date(now.getTime() + 40_000) });
       await repo.finalizeAttempt({
         ...base,
         status: "answered",
@@ -175,7 +175,7 @@ describe.each(["local", "supabase"] as const)("a daily game on the %s adapter", 
     // The clock keeps its original deadline.
     expect(await service.openQuestion(player, id, 1)).toMatchObject({
       state: "active",
-      active: { deadlineAt: `${DAY}T12:00:25.000Z` },
+      active: { deadlineAt: `${DAY}T12:00:40.000Z` },
     });
     const retried = await service.answer(player, {
       sessionId: id,
@@ -242,7 +242,7 @@ describe.each(["local", "supabase"] as const)("a daily game on the %s adapter", 
     await service.openQuestion(player, id, 3);
     const input = { sessionId: id, index: 3, idempotencyKey: key(), answer: answerWorth(3, 5) };
     await expect(service.timeout(player, input)).rejects.toMatchObject({ code: "TOO_EARLY" });
-    wait(27_000);
+    wait(42_000);
     expect(await service.timeout(player, input)).toMatchObject({
       attempt: { status: "timeout", distance: 0 },
     });
@@ -292,7 +292,7 @@ describe.each(["local", "supabase"] as const)("a daily game on the %s adapter", 
     await expect(
       service.timeout(player, { sessionId: id, index: 0, idempotencyKey: key() }),
     ).rejects.toMatchObject({ code: "TOO_EARLY" });
-    wait(25_900);
+    wait(40_900);
     expect(
       (
         await settle(player, {
@@ -304,7 +304,7 @@ describe.each(["local", "supabase"] as const)("a daily game on the %s adapter", 
       ).attempt.distance,
     ).toBe(10);
     await service.openQuestion(player, id, 1);
-    wait(27_000);
+    wait(42_000);
     expect(
       await service.answer(player, {
         sessionId: id,

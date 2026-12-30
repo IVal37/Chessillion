@@ -4,7 +4,7 @@ A daily chess knowledge game. Everyone gets the same five questions, and the rar
 
 **Play it: https://ival37.github.io/Chessillion/**
 
-Every question is typed into one answer box, including moves (`Nf3` or "knight to f3"). A wrong answer is marked wrong and can be retried until the 25 seconds run out; the first accepted answer counts. Whatever is still in the box when time runs out is sent as one last guess. Questions about a set-up position show a still picture of it. The **?** button explains chess notation.
+Every question is typed into one answer box, including moves (`Nf3` or "knight to f3"). A wrong answer is marked wrong and can be retried until the 40 seconds run out; the first accepted answer counts. Whatever is still in the box when time runs out is sent as one last guess. Questions about a set-up position show a still picture of it. The **?** button explains chess notation.
 
 ## Quick start
 

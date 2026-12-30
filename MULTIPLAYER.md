@@ -37,7 +37,7 @@ LOBBY → COUNTDOWN → ROUND_OPEN → ROUND_REVEAL → (next round) → FINISHE
 
 1. The host creates a room. The server picks and freezes the question sequence, avoiding today's daily questions.
 2. Players join by code and mark themselves ready. The host starts.
-3. The server writes `opens_at` about three seconds ahead and `deadline_at` 25 seconds after that, then broadcasts both with the question. The question arrives early and every client reveals it at `opens_at`.
+3. The server writes `opens_at` about three seconds ahead and `deadline_at` 40 seconds after that, then broadcasts both with the question. The question arrives early and every client reveals it at `opens_at`.
 4. Players submit over HTTP. The server judges and stores each answer, and broadcasts only that the player has answered.
 5. The round closes when everyone has answered or the deadline plus grace has passed. Only then are answers, pieces and points broadcast, so nobody can copy.
 6. After the last round, players are ranked by total points. Equal totals share a rank, as they do in the daily game.

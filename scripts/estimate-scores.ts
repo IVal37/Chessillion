@@ -33,7 +33,7 @@ type Model = {
   perDifficulty: number;
   /** How gradually knowledge grows with rating. */
   spread: number;
-  /** Chance of one, two or three ideas in 25 seconds. The rarest one is submitted. */
+  /** Chance of one, two or three ideas before time runs out. The rarest one is submitted. */
   ideas: [number, number, number];
   /** Chance of drawing a blank, misspelling, or running out of time despite knowing an answer. */
   blank: number;

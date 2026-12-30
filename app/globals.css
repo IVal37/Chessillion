@@ -339,7 +339,7 @@
     position: absolute;
     z-index: -1;
     inset: auto auto 0 0;
-    width: calc(var(--burning) * 4%);
+    width: calc(var(--burning) * 5%);
     height: 100%;
     background: var(--candlelight) 0 100% / calc(8 * var(--px)) repeat-x;
   }

@@ -39,7 +39,7 @@ test("a guest plays a whole challenge and shares the result", async ({ page, con
   await expect(field(page)).toBeFocused();
   // The clock is the only way past a question.
   await expect(page.getByRole("button", { name: /skip/i })).toHaveCount(0);
-  await advanceServer(context, 23_000);
+  await advanceServer(context, 38_000);
   await page.reload();
   await expect(page.getByTestId("reveal")).toHaveText("Out of timenonsense", { timeout: 6_000 });
   await expectReveal(page, "miss");
@@ -88,7 +88,7 @@ test("the pawn walks through the gate before the clock starts", async ({ page })
   await expect(page.locator(".title-walk")).toBeVisible();
   expect(opened).toBe(0);
   // The whole walk is seen, and the question gets its full time.
-  await expect(page.getByTestId("timer")).toHaveText("25", { timeout: 10_000 });
+  await expect(page.getByTestId("timer")).toHaveText("40", { timeout: 10_000 });
   await expect(page.locator(".title-walk")).toHaveCount(0);
   await expect(field(page)).toBeFocused();
 });
@@ -124,9 +124,9 @@ test("refreshing keeps the original deadline, and time runs out on schedule", as
   await page.reload();
   await expect(game(page)).toHaveAttribute("data-state", "QUESTION_ACTIVE");
   expect(await deadline()).toBe(before);
-  expect(Number(await page.getByTestId("timer").textContent())).toBeLessThanOrEqual(15);
+  expect(Number(await page.getByTestId("timer").textContent())).toBeLessThanOrEqual(30);
 
-  await advanceServer(context, 12_500);
+  await advanceServer(context, 27_500);
   await page.reload();
   await expect(page.getByTestId("reveal")).toContainText("Out of time", { timeout: 6_000 });
   await expectReveal(page, "miss");
@@ -218,7 +218,7 @@ test("a misspelled answer is corrected in the box and counts once confirmed", as
 
 test("an answer still being typed counts when time runs out", async ({ page, context }) => {
   await begin(page);
-  await advanceServer(context, 20_000);
+  await advanceServer(context, 35_000);
   await page.reload();
   // One letter too many, so the spelling help has to work on a last guess as well.
   const answer = answerFor(0, "bishop");
@@ -228,7 +228,7 @@ test("an answer still being typed counts when time runs out", async ({ page, con
   await next(page).click();
 
   await expect(game(page)).toHaveAttribute("data-state", "QUESTION_ACTIVE");
-  await advanceServer(context, 20_000);
+  await advanceServer(context, 35_000);
   await page.reload();
   await field(page).fill("half an ans");
   await expect(page.getByTestId("reveal")).toHaveText("Out of timehalf an ans", { timeout: 9_000 });
@@ -239,7 +239,7 @@ test("time runs out after a wrong guess", async ({ page, context }) => {
   await begin(page);
   await answerText(page, "wrong one");
   await expect(page.getByTestId("wrong")).toBeVisible();
-  await advanceServer(context, 23_000);
+  await advanceServer(context, 38_000);
   await page.reload();
   await expect(page.getByTestId("reveal")).toHaveText("Out of timewrong one", { timeout: 6_000 });
   await expectReveal(page, "miss");

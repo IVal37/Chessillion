@@ -28,7 +28,7 @@ export type ScoringVersion = keyof typeof SCORING_CONFIGS;
 export const CURRENT_SCORING_VERSION: ScoringVersion = "v1";
 
 export const QUESTIONS_PER_CHALLENGE = 5;
-export const QUESTION_SECONDS = 25;
+export const QUESTION_SECONDS = 40;
 /** Fewer than this leaves too little to think of, and too little to be rare. */
 export const MIN_ANSWERS = 10;
 /** The days that were played before MIN_ANSWERS. They run once, and the rest repeat without them. */

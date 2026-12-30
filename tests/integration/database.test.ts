@@ -203,7 +203,7 @@ describe("local persistence", () => {
     await before.openQuestion(player, id, 0);
     expect(await new GameService(fileRepository(at), clock).current(player)).toMatchObject({
       id,
-      active: { deadlineAt: "2027-01-03T12:00:25.000Z" },
+      active: { deadlineAt: "2027-01-03T12:00:40.000Z" },
     });
   });
 

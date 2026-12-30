@@ -322,11 +322,11 @@ const smallPositions = [
   }),
   small({
     id: "defend-knight",
-    fen: "8/3k4/2R1p3/B7/3N4/1K6/2P1Q3/8 w - - 0 1",
+    fen: "8/5k2/1p6/2r5/2N5/4K3/3P4/Q2B3R w - - 0 1",
     ask: "defends the knight",
     difficulty: 1,
-    condition: { type: "defends", square: "d4" },
-    ranked: "Qe3 c3 Qd2 Kc3 Kc4 Qd3 Rc4 Bc3 Qe4 Bb6 Qd1 Qc4 Qf2 Qe5 Qg4 Rd6+".split(" "),
+    condition: { type: "defends", square: "c4" },
+    ranked: "d3 Kd3 Bb3 Be2 Qc3 Kd4 Rh4 Qa4 Qc1 Qd4 Qa2 Qa6".split(" "),
   }),
   small({
     id: "target-c7",

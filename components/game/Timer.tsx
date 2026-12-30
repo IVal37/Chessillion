@@ -2,6 +2,8 @@ import type { CSSProperties } from "react";
 import { QUESTION_SECONDS } from "@/lib/scoring/config";
 
 const URGENT_SECONDS = 5;
+/** As many candles as fit on the sill of a phone. */
+const CANDLES = 20;
 
 /** The seconds, cut into the keystone above the question. */
 export function Timer({ remaining }: { remaining: number | null }) {
@@ -23,13 +25,13 @@ export function Timer({ remaining }: { remaining: number | null }) {
   );
 }
 
-/** One candle for each second. They go out one by one. */
+/** The candles go out one by one until time is up. */
 export function Candles({ remaining }: { remaining: number | null }) {
-  const seconds = Math.ceil((remaining ?? 0) / 1000);
+  const burning = Math.ceil(((remaining ?? 0) / 1000 / QUESTION_SECONDS) * CANDLES);
   return (
-    <div className="candles" style={{ "--burning": seconds } as CSSProperties} aria-hidden>
-      {Array.from({ length: QUESTION_SECONDS }, (_, i) => (
-        <span key={i} data-out={i >= seconds || undefined} />
+    <div className="candles" style={{ "--burning": burning } as CSSProperties} aria-hidden>
+      {Array.from({ length: CANDLES }, (_, i) => (
+        <span key={i} data-out={i >= burning || undefined} />
       ))}
     </div>
   );

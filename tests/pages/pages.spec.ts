@@ -37,7 +37,7 @@ test("a whole day is played, saved and shown without a server", async ({ page })
     if (index === 1) {
       // Typed but never sent. It counts when the clock runs out.
       await field(page).fill(answerFor(index, tier));
-      await page.clock.runFor(25_500);
+      await page.clock.runFor(40_500);
     } else await answerText(page, answerFor(index, tier));
     await expectReveal(page, tier);
     await next(page).click();

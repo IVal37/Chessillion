@@ -124,9 +124,9 @@ describe("move questions from the bank", () => {
     expect(judge("target-f7", "Re3").outcome).toBe("incorrect");
   });
   it("counts a piece as defended by the piece that just moved", () => {
-    for (const move of ["c3", "queen to e3", "Rc4", "Kc3"])
+    for (const move of ["d3", "queen to c3", "Rh4", "Kd3"])
       expect(judge("defend-knight", move).outcome, move).toBe("correct");
-    for (const move of ["Qh5", "Rc3", "Nf3"])
+    for (const move of ["Qb2", "Rh5", "Ne5"])
       expect(judge("defend-knight", move).outcome, move).toBe("incorrect");
   });
   it("accepts every legal move when the question says so", () => {
